@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="412" viewBox="0 0 960 412">
+<rect width="960" height="412" fill="#FFFFFF"/>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#0EA5E9"/></marker></defs>
+<text x="480" y="26" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="16" font-weight="600" fill="#0F172A" text-anchor="middle">图 R-3  开发过程：16 轮迭代与 16 次门禁</text>
+<g transform="translate(0,40)">
+<rect x="28.0" y="52.0" width="442.0" height="132.0" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<rect x="28.0" y="52.0" width="442.0" height="34.0" rx="8" fill="#F8FAFC" stroke="none" stroke-width="1"/>
+<rect x="28.0" y="74.0" width="442.0" height="12.0" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1"/>
+<line x1="28.0" y1="86.0" x2="470.0" y2="86.0" stroke="#E2E8F0" stroke-width="1"/>
+<circle cx="49.0" cy="69.0" r="10" fill="#0EA5E9" stroke="none" stroke-width="0"/>
+<text x="49.0" y="73.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+<text x="65.0" y="74.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="13" font-weight="700" fill="#0F172A" text-anchor="start">阶段一  需求与分析</text>
+<text x="456.0" y="73.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="11" font-weight="normal" fill="#64748B" text-anchor="end">6 轮 · 10-18 ~ 10-29</text>
+<text x="44.0" y="106.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="11.5" font-weight="700" fill="#0EA5E9" text-anchor="start">0</text>
+<text x="61.0" y="106.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="11.5" font-weight="normal" fill="#0F172A" text-anchor="start">需求规格 · 17 条 FR、30 条 AC</text>
+<text x="44.0" y="127.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="11.5" font-weight="700" fill="#0EA5E9" text-anchor="start">1</text>
+<text x="61.0" y="127.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="11.5" font-weight="normal" fill="#0F172A" text-anchor="start">模块与对象 · 16 模块、49 对象</text>
+<text x="44.0" y="148.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="11.5" font-weight="700" fill="#0EA5E9" text-anchor="start">2</text>
+<text x="61.0" y="148.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="11.5" font-weight="normal" fill="#0F172A" text-anchor="start">职责与关系 · 66 条关系</text>
+<text x="256.0" y="106.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="11.5" font-weight="700" fill="#0EA5E9" text-anchor="start">3</text>
+<text x="273.0" y="106.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="11.5" font-weight="normal" fill="#0F172A" text-anchor="start">类图 · 单图 3703 px 过宽</text>
+<text x="256.0" y="127.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="11.5" font-weight="700" fill="#0EA5E9" text-anchor="start">4</text>
+<text x="273.0" y="127.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="11.5" font-weight="normal" fill="#0F172A" text-anchor="start">时序图 · 三张撤为一张</text>
+<text x="256.0" y="148.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="11.5" font-weight="700" fill="#0EA5E9" text-anchor="start">5</text>
+<text x="273.0" y="148.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="11.5" font-weight="normal" fill="#0F172A" text-anchor="start">状态机 · 动作与判定顺序</text>
+<line x1="44.0" y1="158.0" x2="454.0" y2="158.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
+<circle cx="48.0" cy="168.0" r="3.2" fill="#F59E0B" stroke="none" stroke-width="0"/>
+<text x="57.0" y="172.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="11" font-weight="normal" fill="#B45309" text-anchor="start">4 轮一次通过，2 轮返工（图幅与呈现）</text>
+<rect x="490.0" y="52.0" width="442.0" height="132.0" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<rect x="490.0" y="52.0" width="442.0" height="34.0" rx="8" fill="#F8FAFC" stroke="none" stroke-width="1"/>
+<rect x="490.0" y="74.0" width="442.0" height="12.0" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1"/>
+<line x1="490.0" y1="86.0" x2="932.0" y2="86.0" stroke="#E2E8F0" stroke-width="1"/>
+<circle cx="511.0" cy="69.0" r="10" fill="#0EA5E9" stroke="none" stroke-width="0"/>
+<text x="511.0" y="73.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+<text x="527.0" y="74.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="13" font-weight="700" fill="#0F172A" text-anchor="start">阶段二  系统设计</text>
+<text x="918.0" y="73.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="11" font-weight="normal" fill="#64748B" text-anchor="end">4 轮 · 10-30 ~ 10-31</text>
+<text x="506.0" y="106.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="11.5" font-weight="700" fill="#0EA5E9" text-anchor="start">6</text>
+<text x="523.0" y="106.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="11.5" font-weight="normal" fill="#0F172A" text-anchor="start">系统设计 · 十二章 + 四张图</text>
+<text x="506.0" y="127.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="11.5" font-weight="700" fill="#0EA5E9" text-anchor="start">7</text>
+<text x="523.0" y="127.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="11.5" font-weight="normal" fill="#0F172A" text-anchor="start">设计修订 · 14 条问题逐条改</text>
+<text x="718.0" y="106.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="11.5" font-weight="700" fill="#0EA5E9" text-anchor="start">8</text>
+<text x="735.0" y="106.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="11.5" font-weight="normal" fill="#0F172A" text-anchor="start">复查 · 11 项，P0 三项最致命</text>
+<text x="718.0" y="127.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="11.5" font-weight="700" fill="#0EA5E9" text-anchor="start">9</text>
+<text x="735.0" y="127.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="11.5" font-weight="normal" fill="#0F172A" text-anchor="start">整改 · 拆图、补日志、修 7 条</text>
+<line x1="506.0" y1="158.0" x2="916.0" y2="158.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
+<circle cx="510.0" cy="168.0" r="3.2" fill="#F59E0B" stroke="none" stroke-width="0"/>
+<text x="519.0" y="172.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="11" font-weight="normal" fill="#B45309" text-anchor="start">2 轮返工，整改后全部关闭</text>
+<rect x="28.0" y="202.0" width="442.0" height="132.0" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<rect x="28.0" y="202.0" width="442.0" height="34.0" rx="8" fill="#F8FAFC" stroke="none" stroke-width="1"/>
+<rect x="28.0" y="224.0" width="442.0" height="12.0" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1"/>
+<line x1="28.0" y1="236.0" x2="470.0" y2="236.0" stroke="#E2E8F0" stroke-width="1"/>
+<circle cx="49.0" cy="219.0" r="10" fill="#0EA5E9" stroke="none" stroke-width="0"/>
+<text x="49.0" y="223.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+<text x="65.0" y="224.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="13" font-weight="700" fill="#0F172A" text-anchor="start">阶段三  前端实现</text>
+<text x="456.0" y="223.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="11" font-weight="normal" fill="#64748B" text-anchor="end">3 轮 · 10-31 ~ 11-01</text>
+<text x="44.0" y="256.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="11.5" font-weight="700" fill="#0EA5E9" text-anchor="start">10</text>
+<text x="61.0" y="256.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="11.5" font-weight="normal" fill="#0F172A" text-anchor="start">视觉层 · 令牌/玻璃/外壳/组件</text>
+<text x="44.0" y="277.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="11.5" font-weight="700" fill="#0EA5E9" text-anchor="start">11</text>
+<text x="61.0" y="277.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="11.5" font-weight="normal" fill="#0F172A" text-anchor="start">视图迁移 · 六页真实视图</text>
+<text x="256.0" y="256.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="11.5" font-weight="700" fill="#0EA5E9" text-anchor="start">12</text>
+<text x="273.0" y="256.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="11.5" font-weight="normal" fill="#0F172A" text-anchor="start">花园与聚合 · M14 + B02</text>
+<line x1="44.0" y1="308.0" x2="454.0" y2="308.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
+<circle cx="48.0" cy="318.0" r="3.2" fill="#15803D" stroke="none" stroke-width="0"/>
+<text x="57.0" y="322.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="11" font-weight="normal" fill="#15803D" text-anchor="start">69 项 + 81 项断言，全部 FAIL 0</text>
+<rect x="490.0" y="202.0" width="442.0" height="132.0" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<rect x="490.0" y="202.0" width="442.0" height="34.0" rx="8" fill="#F8FAFC" stroke="none" stroke-width="1"/>
+<rect x="490.0" y="224.0" width="442.0" height="12.0" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1"/>
+<line x1="490.0" y1="236.0" x2="932.0" y2="236.0" stroke="#E2E8F0" stroke-width="1"/>
+<circle cx="511.0" cy="219.0" r="10" fill="#0EA5E9" stroke="none" stroke-width="0"/>
+<text x="511.0" y="223.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+<text x="527.0" y="224.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="13" font-weight="700" fill="#0F172A" text-anchor="start">阶段四  终检收尾</text>
+<text x="918.0" y="223.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="11" font-weight="normal" fill="#64748B" text-anchor="end">3 轮 · 11-01</text>
+<text x="506.0" y="256.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="11.5" font-weight="700" fill="#0EA5E9" text-anchor="start">13</text>
+<text x="523.0" y="256.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="11.5" font-weight="normal" fill="#0F172A" text-anchor="start">类图重排 · 6 → 11 张，8.0–9.8 pt</text>
+<text x="506.0" y="277.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="11.5" font-weight="700" fill="#0EA5E9" text-anchor="start">14</text>
+<text x="523.0" y="277.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="11.5" font-weight="normal" fill="#0F172A" text-anchor="start">NFR · 首屏 158–245 ms</text>
+<text x="718.0" y="256.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="11.5" font-weight="700" fill="#0EA5E9" text-anchor="start">15</text>
+<text x="735.0" y="256.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="11.5" font-weight="normal" fill="#0F172A" text-anchor="start">全矩阵 · 108 组合 67 → 0</text>
+<line x1="506.0" y1="308.0" x2="916.0" y2="308.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
+<circle cx="510.0" cy="318.0" r="3.2" fill="#15803D" stroke="none" stroke-width="0"/>
+<text x="519.0" y="322.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="11" font-weight="normal" fill="#15803D" text-anchor="start">D‑06 闭环，全矩阵无问题</text>
+<text x="28.0" y="358.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="11.5" font-weight="normal" fill="#94A3B8" text-anchor="start">橙点＝当轮验收不通过、当轮返工；绿点＝一次通过。返工几乎都落在「图幅」与「文档一致性」上——先出图再目检，比先自查再出图更容易发现问题。</text>
+</g>
+</svg>

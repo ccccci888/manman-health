@@ -1,0 +1,58 @@
+﻿@startuml
+title 图 6-2 植物状态机图\nUC18 / FR-18
+
+skinparam defaultFontName "Microsoft YaHei"
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam nodesep 35
+skinparam ranksep 42
+skinparam state {
+  BackgroundColor #F0F9FF
+  BorderColor #94A3B8
+  FontColor #0F172A
+  FontSize 14
+}
+skinparam ArrowColor #0EA5E9
+skinparam ArrowFontSize 12
+skinparam ArrowFontColor #0369A1
+skinparam noteBackgroundColor #FFFBEB
+skinparam noteBorderColor #F59E0B
+skinparam noteFontSize 12
+
+state "健康" as H
+H : water ≥ 60
+H : 且 3 天内有记录
+
+state "口渴" as T
+T : 30 ≤ water ≤ 59
+
+state "生病" as S
+S : water 10–29
+S : 或连续 3 天无记录
+S : 衰减 −30/天
+
+state "枯萎" as W
+W : water < 10
+W : 或连续 7 天无记录
+
+[*] --> H : 初始 water = 60\n首启视为满足「3 天内有记录」
+H --> T : 日结算后 water 落入 30–59
+H --> S : 连续 3 天无记录
+T --> H : 浇水 +30 后 water ≥ 60\n且 3 天内有记录
+T --> S : water ≤ 29\n或连续 3 天无记录
+S --> T : 前一日 2 条记录\n+ 浇水 1 次，次日解除
+S --> W : water < 10\n或连续 7 天无记录
+W --> T : 连续 3 天各浇水 1 次\n且当日有记录
+
+note bottom of W
+  状态由 C13 私有方法 evaluateStatus() 逐日判定，经 E08.setStatus() 写入（R28）；
+  判定顺序：生病/枯萎先看恢复出口，其余先看连续无记录天数，再按水分区间；
+  生病与枯萎为锁存态，恢复条件达成前不因水分回升自动降级；
+  健康 → 枯萎不画：连续 7 天无记录必先在第 3 天进入生病，故只画相邻迁移。
+end note
+@enduml
+
+
+
+
+

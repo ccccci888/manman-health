@@ -1,0 +1,23 @@
+sequenceDiagram
+  autonumber
+  participant M as main.js
+  participant S as C02 存储
+  participant T as C14 设置
+  participant R as C01 路由
+  participant A as B01 外壳
+  participant H as B02 首页
+  participant G as C13 花园
+  participant I as C11 指数
+  M->>S: ensureDefaults()
+  S-->>M: 9 个键已就绪
+  M->>T: get() + applyTheme()
+  M->>R: init() / register(ROUTES)
+  R->>A: mount("#35;/home")
+  A->>H: render()
+  H->>G: onHomeEnter() → settle()
+  G-->>H: GardenView
+  H->>I: calcDaily(today)
+  I-->>H: HealthIndexResult
+  H->>G: grantForIndex(result)
+  G-->>H: 水滴已发放
+  H-->>A: 首屏内容就绪

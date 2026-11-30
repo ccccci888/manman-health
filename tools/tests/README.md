@@ -1,0 +1,54 @@
+# 验收脚本
+
+这十五个脚本是 04-design 12.2 / 12.3 里那些数字的来源。全部用 Chrome DevTools Protocol 直连浏览器，不依赖 npm 包、不启动服务器——脚本自己用 `file://` 打开 `index.html`，测的就是双击运行的真实路径。
+
+## 运行前提
+
+- Node 18 及以上（用到内置 `fetch` 与 `WebSocket`）。
+- Microsoft Edge（Chromium 内核）。脚本顶部有一行 `EDGE`，换 Chrome 只需改这一行。
+- 每个脚本用独立的临时 `--user-data-dir`，不会碰本机浏览器的真实数据。
+
+## 脚本清单
+
+| 脚本 | 覆盖内容 | 断言 / 输出 | 端口 |
+|---|---|---|---|
+| `test-views2.mjs` | 九路由切换、四类记录增删改、打卡覆盖、历史筛选与趋势、跨页编辑交接、宽度无溢出 | 36 项断言 + 截图 | 9353 |
+| `test-garden.mjs` | 花园状态机 12 条边界、阶段推进、衰减、三项上限、打卡发滴、品种切换、七档宽度 | 81 项断言 + 截图 | 9361 |
+| `test-settings.mjs` | 主题切换、目标睡眠、品种、导出、清空（测 `tools/settings-preview.html`） | 断言 + 截图 | 9354 |
+| `probe-import.mjs` | 真实应用设置页的导入：非本应用备份被拒、取消不写入、确认后覆盖九键、形态不符的键跳过 | 26 项断言 | 9367 |
+| `probe-seed.mjs` | `tools/demo-seed.html` 按当天造数，跳转首页后指数与花园状态正确 | 14 项断言 | 9368 |
+| `probe-art.mjs` | 植物插画是否真的生效：DOM 里是 `<img>` 还是 SVG、图片是否解码出像素 | 9 项打印 | 9379 |
+| `shot-online.mjs` | 对线上发布地址核验：构建号、标题、首屏、卡皮巴拉与插画加载（含症状页，空库时先造一条慢病）、毛玻璃生效、路由切换，并截图 | 截图 + 打印 | 9381 |
+| `probe-value-objects.mjs` | V03 / V04 / V05 是否冻结、方法是否在原型、`JSON.stringify` 是否混入方法、`ratio` 与 `checkinSummary` 口径、历史页文案 | 26 项断言 | 9366 |
+| `probe-nfr.mjs` | 造 1000 条记录后测首屏、历史 120 天渲染、单次操作、存储占用、花园结算幂等、非本地请求数 | 指标打印 | 9362 |
+| `probe-media.mjs` | 图片压缩（三种源图）、超软上限写入被拒、损坏 JSON 自愈 | 指标打印 | 9364 |
+| `probe-quota-ui.mjs` | 软上限压低后保存被拦、旧数据不变、弹出「存储空间不足」、恢复上限后可写入 | 6 项断言 | 9365 |
+| `test-matrix.mjs` | 九页 × 六档宽度 × 双主题共 108 组合：横向溢出、文字截断、主题生效、窄屏触控 44px；另抽 36 组合算文字对比度 | 组合统计 + `PASS/FAIL` 结论，加 `--shots` 出 36 张截图 | 9371 |
+| `shot-report.mjs` | 造演示数据（3 条慢病、3 种药品、14 天记录与打卡、花园逐日推进）后截九页，并拼成图 R-1 / R-2 交给 `docs/07-report.md` | 20 张截图 + 2 张拼图 | 9372 |
+| `probe-fixes.mjs` | 数据落盘与刷新后仍在、药品用量 / 次数 / 时机控件、三个品种图标、关于页无课程字样、饮食保存后右侧同步、饮食与睡眠页插画 | 61 项断言 | 9385 |
+| `probe-symptom.mjs` | 症状页侧栏插画、保存后右侧同步（双模式）、编辑态跟手、刷新回落、删空回落、移动端；顺带出 2 张截图 | 31 项断言 | 9387 |
+| `shot-medicine.mjs` | 药品表单桌面与移动端截图，用于人工确认新控件观感 | 2 张截图 | 9389 |
+
+`test-*` 会往 `screenshots/` 写截图（`test-matrix` 只在带 `--shots` 时写 `screenshots/matrix/`）；`probe-*` 只打印指标，不落文件。
+
+## 运行
+
+```bash
+node tools/tests/test-views2.mjs
+node tools/tests/test-garden.mjs
+node tools/tests/probe-nfr.mjs
+```
+
+脚本互相独立，退出码不区分 PASS / FAIL，看最后一行的 `FAIL 数` 或指标输出。端口各不相同，可以并行跑。
+
+**造数时间不要写死。** 早期几个脚本把「今天」的记录写成 `今天 14:10` 这种固定时刻，白天跑没事，凌晨跑就全成了未来时间，被实体校验拒掉，表现为「今日记录数少了几条」这种莫名其妙的失败。现在统一按「此刻之前」反推分钟数，跨零点也能跑。写新脚本时请照抄这个写法，别再用固定时刻。
+
+## 口径说明
+
+- **首屏**：从 `Page.navigate` 到「`readyState === 'complete'` 且 `CHealth.controllers` 存在且首个可见视图有子节点」，含 CDP 往返误差。
+- **历史渲染**：点「查询」按钮到 `refreshList` 同步结束的 `performance.now()` 差，包含数据构建与 DOM 生成，不含浏览器绘制。
+- **断网**：用 CDP `Network.emulateNetworkConditions({ offline: true })`。该模式会让 `file://` 的脚本请求也走 network service 重试，首屏数字明显偏高，因此只用来证明「非本地请求 0 个」，不用于首屏指标。
+- **软上限**：`probe-quota-ui` 通过临时压低 `LIMITS.STORAGE_SOFT_LIMIT` 模拟「已写满」，不改产品代码；真实配额在 `file://` 下较难稳定触发。
+- **文字截断**：元素有直接文字子节点，且 `scrollWidth > clientWidth + 1`；省略号、`overflow-x: hidden|clip`、单行 `nowrap` 竖向裁切三种都算。
+- **对比度**：把文字色与祖先链上的 `background-color` 逐层做 alpha 合成，再按 WCAG 公式算比值；毛玻璃卡片是半透明的，只看元素自身背景会算错。正文需 ≥4.5，大字（≥24px，或 ≥18.66px 加粗）≥3。
+- **触控目标**：仅在 <768px 的档位检查，要求可点元素宽高**都** ≥44px；正文行内链接豁免。

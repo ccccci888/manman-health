@@ -1,0 +1,60 @@
+flowchart TB
+  U["用户"]
+  subgraph L1["表现层"]
+    B01["B01 AppShell<br/>应用外壳"]
+    C01["C01 RouterController<br/>Hash 路由"]
+    B02["B02–B07、B09–B11<br/>九个路由视图"]
+    B08["B08 CheckinPanel<br/>内嵌打卡面板"]
+    B12["B12 FormDialog<br/>全局表单弹窗"]
+  end
+  subgraph L2["业务层"]
+    C03["C03–C07<br/>台账与三类日志"]
+    C08["C08 药品检索"]
+    C09["C09 服药打卡"]
+    C10["C10 历史查询"]
+    C11["C11 健康指数"]
+    C12["C12 统计图表"]
+    C13["C13 健康花园"]
+    C14["C14 设置与主题"]
+  end
+  subgraph L3["领域层"]
+    E["E01–E11<br/>持久化实体 + 只读药品库条目"]
+    V["V01–V06<br/>值对象"]
+  end
+  subgraph L4["基础层"]
+    C02["C02 StorageController<br/>唯一存储入口"]
+    UT["U01–U06<br/>校验 / 日期 / 聚合 / 图片 / 通知 / ID"]
+    LS[("localStorage<br/>9 个 chealth.* 键")]
+    LIB["data/medicine-library.js<br/>只读演示库"]
+  end
+  U --> B01
+  B01 <--> C01
+  B01 --> B02
+  B01 --> B08
+  B02 --> B08
+  B02 --> B12
+  B02 --> C03
+  B02 --> C10
+  B02 --> C11
+  B02 --> C12
+  B02 --> C13
+  C03 --> C02
+  C08 --> LIB
+  C09 --> C03
+  C09 --> C02
+  C10 --> C03
+  C10 --> C09
+  C10 --> C11
+  C11 --> C03
+  C11 --> C14
+  C12 --> C11
+  C13 --> C11
+  C13 --> C14
+  C14 --> C02
+  C03 --> E
+  C10 --> V
+  C11 --> V
+  C12 --> V
+  C13 --> V
+  C03 --> UT
+  C02 --> LS

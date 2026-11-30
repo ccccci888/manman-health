@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="884" height="610" viewBox="0 0 884 610">
+<rect width="884" height="610" fill="#FFFFFF"/>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#0EA5E9"/></marker><marker id="aro" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#0EA5E9" stroke-width="1.4" stroke-linecap="round"/></marker><marker id="aroS" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M 9 1 L 1 5 L 9 9" fill="none" stroke="#0EA5E9" stroke-width="1.4" stroke-linecap="round"/></marker></defs>
+<text x="442" y="26" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="16" font-weight="600" fill="#0F172A" text-anchor="middle">图 2-2  启动、首屏与跨日刷新时序</text>
+<g transform="translate(0,40)">
+<rect x="16.0" y="56.0" width="96.0" height="40.0" rx="6" fill="#F0F9FF" stroke="#94A3B8" stroke-width="1"/>
+<text x="64.0" y="80.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="11" font-weight="600" fill="#0F172A" text-anchor="middle">main.js</text>
+<path d="M 64.0 96.0 L 64.0 562.0" fill="none" stroke="#CBD5E1" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 4"/>
+<rect x="122.0" y="56.0" width="96.0" height="40.0" rx="6" fill="#F0F9FF" stroke="#94A3B8" stroke-width="1"/>
+<text x="170.0" y="74.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="11" font-weight="600" fill="#0F172A" text-anchor="middle">C02</text>
+<text x="170.0" y="88.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="9.5" font-weight="normal" fill="#64748B" text-anchor="middle">存储</text>
+<path d="M 170.0 96.0 L 170.0 562.0" fill="none" stroke="#CBD5E1" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 4"/>
+<rect x="228.0" y="56.0" width="96.0" height="40.0" rx="6" fill="#F0F9FF" stroke="#94A3B8" stroke-width="1"/>
+<text x="276.0" y="74.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="11" font-weight="600" fill="#0F172A" text-anchor="middle">C14</text>
+<text x="276.0" y="88.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="9.5" font-weight="normal" fill="#64748B" text-anchor="middle">设置</text>
+<path d="M 276.0 96.0 L 276.0 562.0" fill="none" stroke="#CBD5E1" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 4"/>
+<rect x="334.0" y="56.0" width="96.0" height="40.0" rx="6" fill="#F0F9FF" stroke="#94A3B8" stroke-width="1"/>
+<text x="382.0" y="74.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="11" font-weight="600" fill="#0F172A" text-anchor="middle">C01</text>
+<text x="382.0" y="88.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="9.5" font-weight="normal" fill="#64748B" text-anchor="middle">路由</text>
+<path d="M 382.0 96.0 L 382.0 562.0" fill="none" stroke="#CBD5E1" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 4"/>
+<rect x="440.0" y="56.0" width="96.0" height="40.0" rx="6" fill="#F0F9FF" stroke="#94A3B8" stroke-width="1"/>
+<text x="488.0" y="74.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="11" font-weight="600" fill="#0F172A" text-anchor="middle">B01</text>
+<text x="488.0" y="88.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="9.5" font-weight="normal" fill="#64748B" text-anchor="middle">外壳</text>
+<path d="M 488.0 96.0 L 488.0 562.0" fill="none" stroke="#CBD5E1" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 4"/>
+<rect x="546.0" y="56.0" width="96.0" height="40.0" rx="6" fill="#F0F9FF" stroke="#94A3B8" stroke-width="1"/>
+<text x="594.0" y="74.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="11" font-weight="600" fill="#0F172A" text-anchor="middle">B02</text>
+<text x="594.0" y="88.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="9.5" font-weight="normal" fill="#64748B" text-anchor="middle">首页</text>
+<path d="M 594.0 96.0 L 594.0 562.0" fill="none" stroke="#CBD5E1" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 4"/>
+<rect x="652.0" y="56.0" width="96.0" height="40.0" rx="6" fill="#F0F9FF" stroke="#94A3B8" stroke-width="1"/>
+<text x="700.0" y="74.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="11" font-weight="600" fill="#0F172A" text-anchor="middle">C13</text>
+<text x="700.0" y="88.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="9.5" font-weight="normal" fill="#64748B" text-anchor="middle">花园</text>
+<path d="M 700.0 96.0 L 700.0 562.0" fill="none" stroke="#CBD5E1" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 4"/>
+<rect x="758.0" y="56.0" width="96.0" height="40.0" rx="6" fill="#F0F9FF" stroke="#94A3B8" stroke-width="1"/>
+<text x="806.0" y="74.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="11" font-weight="600" fill="#0F172A" text-anchor="middle">C11</text>
+<text x="806.0" y="88.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="9.5" font-weight="normal" fill="#64748B" text-anchor="middle">指数</text>
+<path d="M 806.0 96.0 L 806.0 562.0" fill="none" stroke="#CBD5E1" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 4"/>
+<path d="M 64.0 128.0 L 170.0 128.0" fill="none" stroke="#94A3B8" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar)"/>
+<text x="74.0" y="121.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="10.5" font-weight="normal" fill="#0369A1" text-anchor="start">ensureDefaults()</text>
+<path d="M 170.0 160.0 L 64.0 160.0" fill="none" stroke="#94A3B8" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3" marker-end="url(#aro)"/>
+<text x="74.0" y="153.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="10.5" font-weight="normal" fill="#64748B" text-anchor="start">9 个键已就绪</text>
+<path d="M 64.0 192.0 L 276.0 192.0" fill="none" stroke="#94A3B8" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar)"/>
+<text x="74.0" y="185.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="10.5" font-weight="normal" fill="#0369A1" text-anchor="start">get() + applyTheme()</text>
+<path d="M 64.0 224.0 L 382.0 224.0" fill="none" stroke="#94A3B8" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar)"/>
+<text x="74.0" y="217.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="10.5" font-weight="normal" fill="#0369A1" text-anchor="start">init() / register(ROUTES)</text>
+<path d="M 382.0 256.0 L 488.0 256.0" fill="none" stroke="#94A3B8" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar)"/>
+<text x="392.0" y="249.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="10.5" font-weight="normal" fill="#0369A1" text-anchor="start">mount("#/home")</text>
+<path d="M 488.0 288.0 L 594.0 288.0" fill="none" stroke="#94A3B8" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar)"/>
+<text x="498.0" y="281.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="10.5" font-weight="normal" fill="#0369A1" text-anchor="start">render()</text>
+<path d="M 594.0 320.0 L 700.0 320.0" fill="none" stroke="#94A3B8" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar)"/>
+<text x="604.0" y="313.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="10.5" font-weight="normal" fill="#0369A1" text-anchor="start">onHomeEnter() → settle()</text>
+<path d="M 700.0 352.0 L 594.0 352.0" fill="none" stroke="#94A3B8" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3" marker-end="url(#aro)"/>
+<text x="604.0" y="345.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="10.5" font-weight="normal" fill="#64748B" text-anchor="start">GardenView</text>
+<path d="M 594.0 384.0 L 806.0 384.0" fill="none" stroke="#94A3B8" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar)"/>
+<text x="604.0" y="377.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="10.5" font-weight="normal" fill="#0369A1" text-anchor="start">calcDaily(today)</text>
+<path d="M 806.0 416.0 L 594.0 416.0" fill="none" stroke="#94A3B8" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3" marker-end="url(#aro)"/>
+<text x="604.0" y="409.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="10.5" font-weight="normal" fill="#64748B" text-anchor="start">HealthIndexResult</text>
+<path d="M 594.0 448.0 L 700.0 448.0" fill="none" stroke="#94A3B8" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar)"/>
+<text x="604.0" y="441.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="10.5" font-weight="normal" fill="#0369A1" text-anchor="start">grantForIndex(result)</text>
+<path d="M 700.0 480.0 L 594.0 480.0" fill="none" stroke="#94A3B8" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3" marker-end="url(#aro)"/>
+<text x="604.0" y="473.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="10.5" font-weight="normal" fill="#64748B" text-anchor="start">水滴已发放</text>
+<path d="M 594.0 512.0 L 488.0 512.0" fill="none" stroke="#94A3B8" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3" marker-end="url(#aro)"/>
+<text x="498.0" y="505.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="10.5" font-weight="normal" fill="#64748B" text-anchor="start">首屏内容就绪</text>
+<text x="16.0" y="558.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="9" font-weight="normal" fill="#64748B" text-anchor="start">① 实线 = 调用，虚线 = 返回；② 步骤 5–7 在 B02.render() 内依次执行</text>
+</g>
+</svg>

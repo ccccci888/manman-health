@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="green" data-build="202611301739">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="个人慢性病综合健康日志管理系统：纯前端、本地存储、离线可用的健康记录工具。">
+  <title>首页 · 慢慢健康</title>
+  <link rel="stylesheet" href="css/tokens.css?v=202611301739">
+  <link rel="stylesheet" href="css/background.css?v=202611301739">
+  <link rel="stylesheet" href="css/glass.css?v=202611301739">
+  <link rel="stylesheet" href="css/shell.css?v=202611301739">
+  <link rel="stylesheet" href="css/components.css?v=202611301739">
+  <link rel="stylesheet" href="css/home.css?v=202611301739">
+  <link rel="stylesheet" href="css/record-forms.css?v=202611301739">
+  <link rel="stylesheet" href="css/history.css?v=202611301739">
+  <link rel="stylesheet" href="css/disease.css?v=202611301739">
+  <link rel="stylesheet" href="css/medicine.css?v=202611301739">
+  <link rel="stylesheet" href="css/settings.css?v=202611301739">
+  <link rel="stylesheet" href="css/about.css?v=202611301739">
+  <link rel="stylesheet" href="css/app.css?v=202611301739">
+</head>
+<body>
+  <a class="skip-link" href="#view">跳到主要内容</a>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v9a2 2 0 0 1-2 2h-4v-7H9v7H5a2 2 0 0 1-2-2Z"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></symbol>
+    <symbol id="i-bowl" viewBox="0 0 24 24"><path d="M3 11h18a9 9 0 0 1-18 0Z"/><path d="M8 7c0-2 2-2 2-4m3 4c0-2 2-2 2-4m3 4c0-2 2-2 2-4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></symbol>
+    <symbol id="i-pill" viewBox="0 0 24 24"><path d="m10.5 4.5 9 9a5 5 0 0 1-7 7l-8-8a5 5 0 0 1 7-7Z"/><path d="m8.5 16.5 7-7"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-2.8 2.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2h-4V21a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L4.2 17l.1-.1a1.7 1.7 0 0 0 .3-1.9A1.7 1.7 0 0 0 3 14H2.8v-4H3a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9L4.2 7 7 4.2l.1.1A1.7 1.7 0 0 0 9 4.6 1.7 1.7 0 0 0 10 3v-.2h4V3a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1L19.8 7l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.2v4H21a1.7 1.7 0 0 0-1.6 1Z"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10h.01"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 2s7 8 7 13a7 7 0 0 1-14 0c0-5 7-13 7-13Z"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9Z"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="m21 16-5-5-6 6"/></symbol>
+  </svg>
+
+  <div class="shell">
+    <aside class="shell__sidebar glass glass--nav" aria-label="主导航">
+      <a class="shell__brand" href="#/home"><span class="shell__brand-mark" aria-hidden="true"></span><span class="shell__brand-text">慢慢健康</span></a>
+      <nav class="shell__nav">
+        <div class="shell__nav-group">
+          <span class="shell__nav-label">总览</span>
+          <a class="shell__nav-item" href="#/home" data-route="home" data-label="首页"><svg class="shell__icon"><use href="#i-home"/></svg><span class="shell__nav-text">首页</span></a>
+        </div>
+        <div class="shell__nav-group">
+          <span class="shell__nav-label">记录</span>
+          <a class="shell__nav-item" href="#/symptom" data-route="symptom" data-label="症状"><svg class="shell__icon"><use href="#i-heart"/></svg><span class="shell__nav-text">症状</span></a>
+          <a class="shell__nav-item" href="#/diet" data-route="diet" data-label="饮食"><svg class="shell__icon"><use href="#i-bowl"/></svg><span class="shell__nav-text">饮食</span></a>
+          <a class="shell__nav-item" href="#/sleep" data-route="sleep" data-label="睡眠"><svg class="shell__icon"><use href="#i-moon"/></svg><span class="shell__nav-text">睡眠</span></a>
+        </div>
+        <div class="shell__nav-group">
+          <span class="shell__nav-label">台账</span>
+          <a class="shell__nav-item" href="#/disease" data-route="disease" data-label="慢病"><svg class="shell__icon"><use href="#i-folder"/></svg><span class="shell__nav-text">慢病</span></a>
+          <a class="shell__nav-item" href="#/medicine" data-route="medicine" data-label="药品"><svg class="shell__icon"><use href="#i-pill"/></svg><span class="shell__nav-text">药品</span></a>
+        </div>
+        <div class="shell__nav-group">
+          <span class="shell__nav-label">回顾</span>
+          <a class="shell__nav-item" href="#/history" data-route="history" data-label="历史"><svg class="shell__icon"><use href="#i-clock"/></svg><span class="shell__nav-text">历史与趋势</span></a>
+        </div>
+        <div class="shell__nav-group">
+          <span class="shell__nav-label">系统</span>
+          <a class="shell__nav-item" href="#/settings" data-route="settings" data-label="设置"><svg class="shell__icon"><use href="#i-settings"/></svg><span class="shell__nav-text">设置</span></a>
+          <a class="shell__nav-item" href="#/about" data-route="about" data-label="关于"><svg class="shell__icon"><use href="#i-info"/></svg><span class="shell__nav-text">关于</span></a>
+        </div>
+      </nav>
+      <div class="shell__sidebar-footer"><span class="shell__local-dot" aria-hidden="true"></span><span class="shell__sidebar-footer-text">记录只保存在这台设备</span></div>
+    </aside>
+
+    <main class="shell__main" id="view">
+      <header class="shell__topbar glass glass--nav">
+        <div>
+          <h2 class="shell__topbar-title" data-page-title>首页</h2>
+          <span class="shell__topbar-subtitle" data-page-subtitle>今天也不必着急，慢慢记录就好</span>
+        </div>
+        <div class="shell__topbar-actions">
+          <span class="shell__date"><svg class="shell__icon" style="width:16px;height:16px"><use href="#i-calendar"/></svg><span data-page-date>—</span></span>
+          <button class="shell__theme" type="button" data-theme-toggle aria-label="切换主题">晨雾绿</button>
+        </div>
+      </header>
+
+      <header class="shell__mobile-topbar glass glass--nav">
+        <a class="shell__brand" href="#/home"><span class="shell__brand-mark" aria-hidden="true"></span><span class="shell__brand-text" data-mobile-title>首页</span></a>
+        <button class="shell__theme" type="button" data-theme-toggle aria-label="切换主题">晨雾绿</button>
+      </header>
+
+      <div class="shell__content">
+        <section class="view" data-view="home" aria-labelledby="view-home-title">
+          <!-- 首页用问候语当标题，这份页头只留给屏幕阅读器与路由聚焦 -->
+          <header class="view__head view__head--home">
+            <p class="view__eyebrow">总览</p>
+            <h1 class="view__title" id="view-home-title" data-view-title>首页</h1>
+            <p class="view__desc">今天的状态、健康指数与花园，以及本周的四项指标。</p>
+          </header>
+          <div data-view-body></div>
+        </section>
+
+        <section class="view" data-view="symptom" aria-labelledby="view-symptom-title" hidden>
+          <header class="view__head">
+            <p class="view__eyebrow">记录</p>
+            <h1 class="view__title" id="view-symptom-title" data-view-title>症状日志</h1>
+            <p class="view__desc">把不舒服写下来，它就不那么模糊了。</p>
+          </header>
+          <div data-view-body></div>
+        </section>
+
+        <section class="view" data-view="diet" aria-labelledby="view-diet-title" hidden>
+          <header class="view__head">
+            <p class="view__eyebrow">记录</p>
+            <h1 class="view__title" id="view-diet-title" data-view-title>饮食记录</h1>
+            <p class="view__desc">吃了什么，身体会记得。</p>
+          </header>
+          <div data-view-body></div>
+        </section>
+
+        <section class="view" data-view="sleep" aria-labelledby="view-sleep-title" hidden>
+          <header class="view__head">
+            <p class="view__eyebrow">记录</p>
+            <h1 class="view__title" id="view-sleep-title" data-view-title>睡眠记录</h1>
+            <p class="view__desc">昨夜睡得怎么样，跨天也没关系。</p>
+          </header>
+          <div data-view-body></div>
+        </section>
+
+        <section class="view" data-view="disease" aria-labelledby="view-disease-title" hidden>
+          <header class="view__head">
+            <p class="view__eyebrow">台账</p>
+            <h1 class="view__title" id="view-disease-title" data-view-title>慢性病管理</h1>
+            <p class="view__desc">先有一份档案，症状与忌口才有归属。</p>
+          </header>
+          <div data-view-body></div>
+        </section>
+
+        <section class="view" data-view="medicine" aria-labelledby="view-medicine-title" hidden>
+          <header class="view__head">
+            <p class="view__eyebrow">台账</p>
+            <h1 class="view__title" id="view-medicine-title" data-view-title>药品台账</h1>
+            <p class="view__desc">固定清单，每天打卡；用法用量以医嘱为准。</p>
+          </header>
+          <div data-view-body></div>
+        </section>
+
+        <section class="view" data-view="history" aria-labelledby="view-history-title" hidden>
+          <header class="view__head">
+            <p class="view__eyebrow">回顾</p>
+            <h1 class="view__title" id="view-history-title" data-view-title>历史与趋势</h1>
+            <p class="view__desc">回头看看，变化是慢慢发生的。</p>
+          </header>
+          <div data-view-body></div>
+        </section>
+
+        <section class="view" data-view="settings" aria-labelledby="view-settings-title" hidden>
+          <header class="view__head">
+            <p class="view__eyebrow">系统</p>
+            <h1 class="view__title" id="view-settings-title" data-view-title>设置</h1>
+            <p class="view__desc">外观、目标与本地数据。这里的改动会真的写进 chealth.settings。</p>
+          </header>
+          <div data-view-body></div>
+        </section>
+
+        <section class="view" data-view="about" aria-labelledby="view-about-title" hidden>
+          <header class="view__head">
+            <p class="view__eyebrow">系统</p>
+            <h1 class="view__title" id="view-about-title" data-view-title>关于</h1>
+            <p class="view__desc">这个应用怎么用、数据存在哪、以及免责说明。</p>
+          </header>
+          <div data-view-body></div>
+        </section>
+      </div>
+    </main>
+
+    <nav class="shell__tabbar glass glass--nav" aria-label="移动端主导航">
+      <a class="shell__tab" href="#/home" data-route="home"><svg class="shell__icon"><use href="#i-home"/></svg><span class="shell__tabbar-label">首页</span></a>
+      <a class="shell__tab" href="#/history" data-route="history"><svg class="shell__icon"><use href="#i-clock"/></svg><span class="shell__tabbar-label">历史</span></a>
+      <button class="shell__quick-add" type="button" aria-label="记一笔" aria-haspopup="dialog" data-sheet-open><svg class="shell__icon"><use href="#i-plus"/></svg></button>
+      <a class="shell__tab" href="#/symptom" data-route="symptom"><svg class="shell__icon"><use href="#i-list"/></svg><span class="shell__tabbar-label">记录</span></a>
+      <a class="shell__tab" href="#/settings" data-route="settings"><svg class="shell__icon"><use href="#i-user"/></svg><span class="shell__tabbar-label">我的</span></a>
+    </nav>
+
+    <div class="shell-sheet" hidden data-sheet>
+      <button class="shell-sheet__backdrop" type="button" aria-label="关闭记录面板" data-sheet-close></button>
+      <section class="shell-sheet__panel glass glass--solid" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+        <div class="shell-sheet__handle" aria-hidden="true"></div>
+        <h2 class="shell-sheet__title" id="sheet-title">今天想记下什么？</h2>
+        <p class="shell-sheet__desc">不用一次写完整，先留下一点线索也很好。</p>
+        <div class="shell-sheet__actions">
+          <button class="shell-sheet__action" type="button" data-sheet-route="symptom"><svg class="shell__icon"><use href="#i-heart"/></svg>记症状</button>
+          <button class="shell-sheet__action" type="button" data-sheet-route="diet"><svg class="shell__icon"><use href="#i-bowl"/></svg>记饮食</button>
+          <button class="shell-sheet__action" type="button" data-sheet-route="sleep"><svg class="shell__icon"><use href="#i-moon"/></svg>记睡眠</button>
+        </div>
+        <button class="shell-sheet__cancel" type="button" data-sheet-close>取消</button>
+      </section>
+    </div>
+  </div>
+
+  <p class="visually-hidden" aria-live="polite" data-route-live></p>
+  <div class="toast-region" aria-live="polite" aria-atomic="true" data-toast-region></div>
+
+  <script src="js/config/constants.js?v=202611301739"></script>
+  <script src="js/utils/date-utils.js?v=202611301739"></script>
+  <script src="js/utils/id-utils.js?v=202611301739"></script>
+  <script src="js/utils/dom-utils.js?v=202611301739"></script>
+  <script src="js/storage/storage-controller.js?v=202611301739"></script>
+
+  <script src="js/entities/entity-kit.js?v=202611301739"></script>
+  <script src="js/entities/disease.js?v=202611301739"></script>
+  <script src="js/entities/symptom-log.js?v=202611301739"></script>
+  <script src="js/entities/diet-log.js?v=202611301739"></script>
+  <script src="js/entities/sleep-log.js?v=202611301739"></script>
+  <script src="js/entities/medicine.js?v=202611301739"></script>
+  <script src="js/entities/checkin-record.js?v=202611301739"></script>
+  <script src="js/entities/garden-state.js?v=202611301739"></script>
+  <script src="js/entities/water-wallet.js?v=202611301739"></script>
+  <script src="js/valueObjects/health-index-result.js?v=202611301739"></script>
+  <script src="js/valueObjects/weekly-metrics.js?v=202611301739"></script>
+  <script src="js/valueObjects/chart-dataset.js?v=202611301739"></script>
+  <script src="js/valueObjects/history-group.js?v=202611301739"></script>
+  <script src="js/valueObjects/checkin-summary.js?v=202611301739"></script>
+  <script src="js/valueObjects/garden-view.js?v=202611301739"></script>
+
+  <script src="js/controllers/disease-controller.js?v=202611301739"></script>
+  <script src="js/controllers/symptom-controller.js?v=202611301739"></script>
+  <script src="js/controllers/diet-controller.js?v=202611301739"></script>
+  <script src="js/controllers/sleep-controller.js?v=202611301739"></script>
+  <script src="js/controllers/medicine-controller.js?v=202611301739"></script>
+  <script src="js/controllers/medicine-search-controller.js?v=202611301739"></script>
+  <script src="js/controllers/checkin-controller.js?v=202611301739"></script>
+  <script src="js/controllers/index-controller.js?v=202611301739"></script>
+  <script src="js/controllers/settings-controller.js?v=202611301739"></script>
+  <script src="js/controllers/garden-controller.js?v=202611301739"></script>
+  <script src="js/controllers/history-controller.js?v=202611301739"></script>
+  <script src="js/data/medicine-library.js?v=202611301739"></script>
+
+  <script src="js/views/feedback-view.js?v=202611301739"></script>
+  <script src="js/views/components/record-kit.js?v=202611301739"></script>
+  <script src="js/views/components/plant-scene.js?v=202611301739"></script>
+  <script src="js/views/home-view.js?v=202611301739"></script>
+  <script src="js/views/disease-view.js?v=202611301739"></script>
+  <script src="js/views/symptom-view.js?v=202611301739"></script>
+  <script src="js/views/diet-view.js?v=202611301739"></script>
+  <script src="js/views/sleep-view.js?v=202611301739"></script>
+  <script src="js/views/medicine-view.js?v=202611301739"></script>
+  <script src="js/views/history-view.js?v=202611301739"></script>
+  <script src="js/views/settings-view.js?v=202611301739"></script>
+  <script src="js/views/about-view.js?v=202611301739"></script>
+  <script src="js/views/placeholder-view.js?v=202611301739"></script>
+  <script src="js/router/router-controller.js?v=202611301739"></script>
+  <script src="js/main.js?v=202611301739"></script>
+
+  <!--
+    线上部署的资源由网关鉴权：访问带 ?sharecode= 的链接会种下会话，
+    之后的样式与脚本才会放行。若有人直接输入域名打开，这里会拿到一个没有样式的页面。
+    样式没生效时给一句说明，而不是让人对着白屏发呆。
+    这段必须内联：它要判断的 css 本身可能就是 403，放进 js/ 就永远跑不到。
+  -->
+  <script>
+    (function () {
+      var token = getComputedStyle(document.documentElement).getPropertyValue('--canvas').trim();
+      if (token) return;
+      var tip = document.createElement('div');
+      tip.setAttribute('role', 'status');
+      tip.style.cssText = 'padding:16px 20px;margin:16px;border:1px solid #d8d2c6;border-radius:14px;' +
+        'background:#fffdf8;color:#4a463f;font:14px/1.9 "Microsoft YaHei",system-ui,sans-serif';
+      tip.textContent = '这个页面需要通过分享链接打开（链接里带 ?sharecode= 参数）。' +
+        '直接输入域名会因为缺少授权而加载不到样式与脚本。';
+      document.body.insertBefore(tip, document.body.firstChild);
+    }());
+  </script>
+</body>
+</html>

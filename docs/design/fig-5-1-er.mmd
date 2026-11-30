@@ -1,0 +1,95 @@
+erDiagram
+    DISEASE {
+        string id PK "dis_ 前缀"
+        string name "1-20 字，未归档内唯一"
+        string tabooTags "JSON 字符串数组，0-10 个"
+        boolean archived
+        string createdAt "YYYY-MM-DDTHH:mm:ss"
+    }
+
+    SYMPTOM_LOG {
+        string id PK "sym_ 前缀"
+        string diseaseId FK "指向 DISEASE.id"
+        number severity "整数 1-10"
+        string description "1-50 字"
+        string recordedAt "YYYY-MM-DDTHH:mm"
+    }
+
+    DIET_LOG {
+        string id PK "diet_ 前缀"
+        string mealType "breakfast, lunch, dinner, snack"
+        string content "1-50 字"
+        string note "0-100 字，可为空"
+        string recordedAt "YYYY-MM-DDTHH:mm"
+        string tabooTags "JSON 字符串数组，快照"
+    }
+
+    SLEEP_LOG {
+        string id PK "sleep_ 前缀"
+        string bedTime "YYYY-MM-DDTHH:mm"
+        string wakeTime "YYYY-MM-DDTHH:mm"
+        string sleepDate "YYYY-MM-DD，入睡日"
+        number durationMinutes "整数 0-2879"
+        number rating "整数 1-5"
+        string note "0-100 字，可为空"
+    }
+
+    MEDICINE {
+        string id PK "med_ 前缀"
+        string name "1-20 字，未归档内唯一"
+        string dosage "1-20 字"
+        string frequency "1-20 字"
+        string imageData "JPEG base64 或 null"
+        boolean archived
+        string createdAt "YYYY-MM-DDTHH:mm:ss"
+    }
+
+    CHECKIN_RECORD {
+        string id PK "chk_ 前缀"
+        string date "YYYY-MM-DD，全库唯一"
+        array items "内嵌 CHECKIN_ITEM 数组"
+    }
+
+    CHECKIN_ITEM {
+        string medicineId FK "指向 MEDICINE.id"
+        boolean taken
+    }
+
+    GARDEN_STATE {
+        number growthPoints "整数，大于等于 0"
+        number water "整数 0-100"
+        string status "healthy, thirsty, sick, wilted"
+        number wiltCount "整数，大于等于 0"
+        string lastSettleDate "YYYY-MM-DD"
+        string lastRecordDate "YYYY-MM-DD"
+        string lastWaterDate "YYYY-MM-DD 或 null"
+        number waterCountToday "整数 0-3"
+        number waterStreak "整数 0-3"
+    }
+
+    WATER_WALLET {
+        number balance "整数 0-30"
+        string date "YYYY-MM-DD"
+        number earnedToday "整数 0-7"
+        string sources "JSON 字符串数组"
+    }
+
+    SETTINGS {
+        string theme "white 或 blue"
+        number sleepTargetHours "0.5-14，步长 0.5"
+        string plantType "sunflower, pothos, succulent, mint, daisy"
+    }
+
+    MEDICINE_LIBRARY_ITEM {
+        string name "库内唯一"
+        string aliases "JSON 字符串数组"
+        string pinyin "全拼小写"
+        string initials "首字母小写"
+        string defaultDosage
+        string defaultFrequency
+        string category
+    }
+
+    DISEASE ||--o{ SYMPTOM_LOG : "1:N diseaseId"
+    CHECKIN_RECORD ||--|{ CHECKIN_ITEM : "1:N 内嵌 items"
+    CHECKIN_ITEM }o--|| MEDICINE : "N:1 medicineId"

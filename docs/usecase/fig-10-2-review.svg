@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="566" height="800" viewBox="0 0 566 800">
+<rect width="566" height="800" fill="#FFFFFF"/>
+<rect x="134.0" y="18.0" width="414.0" height="764.0" rx="8" fill="#F0F9FF" stroke="#94A3B8" stroke-width="1.2"/>
+<text x="341.0" y="40.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#64748B" text-anchor="middle" font-weight="normal">个人慢性病综合健康日志管理系统 · 打卡、回顾与设置</text>
+<ellipse cx="352.0" cy="82.0" rx="156.0" ry="24.0" fill="#FFFFFF" stroke="#0EA5E9" stroke-width="1.2"/>
+<text x="352.0" y="86.5" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#0F172A" text-anchor="middle" font-weight="normal">归档药品条目</text>
+<ellipse cx="352.0" cy="152.0" rx="156.0" ry="24.0" fill="#FFFFFF" stroke="#0EA5E9" stroke-width="1.2"/>
+<text x="352.0" y="156.5" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#0F172A" text-anchor="middle" font-weight="normal">维护药品台账</text>
+<ellipse cx="352.0" cy="222.0" rx="156.0" ry="24.0" fill="#FFFFFF" stroke="#0EA5E9" stroke-width="1.2"/>
+<text x="352.0" y="226.5" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#0F172A" text-anchor="middle" font-weight="normal">每日服药打卡</text>
+<ellipse cx="352.0" cy="292.0" rx="156.0" ry="24.0" fill="#FFFFFF" stroke="#0EA5E9" stroke-width="1.2"/>
+<text x="352.0" y="296.5" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#0F172A" text-anchor="middle" font-weight="normal">搜索药品库添加药品</text>
+<ellipse cx="352.0" cy="362.0" rx="156.0" ry="24.0" fill="#FFFFFF" stroke="#0EA5E9" stroke-width="1.2"/>
+<text x="352.0" y="366.5" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#0F172A" text-anchor="middle" font-weight="normal">查看今日健康指数</text>
+<ellipse cx="352.0" cy="432.0" rx="156.0" ry="24.0" fill="#FFFFFF" stroke="#0EA5E9" stroke-width="1.2"/>
+<text x="352.0" y="436.5" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#0F172A" text-anchor="middle" font-weight="normal">查看趋势图表</text>
+<ellipse cx="352.0" cy="502.0" rx="156.0" ry="24.0" fill="#FFFFFF" stroke="#0EA5E9" stroke-width="1.2"/>
+<text x="352.0" y="506.5" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#0F172A" text-anchor="middle" font-weight="normal">按日期区间查询历史</text>
+<ellipse cx="352.0" cy="572.0" rx="156.0" ry="24.0" fill="#FFFFFF" stroke="#0EA5E9" stroke-width="1.2"/>
+<text x="352.0" y="576.5" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#0F172A" text-anchor="middle" font-weight="normal">修改主题与目标睡眠</text>
+<ellipse cx="352.0" cy="642.0" rx="156.0" ry="24.0" fill="#FFFFFF" stroke="#0EA5E9" stroke-width="1.2"/>
+<text x="352.0" y="646.5" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#0F172A" text-anchor="middle" font-weight="normal">浇灌养成植物</text>
+<ellipse cx="352.0" cy="712.0" rx="156.0" ry="24.0" fill="#FFFFFF" stroke="#0EA5E9" stroke-width="1.2"/>
+<text x="352.0" y="716.5" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#0F172A" text-anchor="middle" font-weight="normal">查看关于与免责</text>
+<circle cx="62" cy="364.0" r="9" fill="none" stroke="#0F172A" stroke-width="1.4"/>
+<polyline points="62.0,373.0 62.0,398.0" fill="none" stroke="#0F172A" stroke-width="1.4" stroke-linejoin="round"/>
+<polyline points="47.0,382.0 77.0,382.0" fill="none" stroke="#0F172A" stroke-width="1.4" stroke-linejoin="round"/>
+<polyline points="62.0,398.0 49.0,418.0" fill="none" stroke="#0F172A" stroke-width="1.4" stroke-linejoin="round"/>
+<polyline points="62.0,398.0 75.0,418.0" fill="none" stroke="#0F172A" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="62.0" y="438.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12.5" fill="#0F172A" text-anchor="middle" font-weight="700">用户</text>
+<polyline points="84.0,390.0 200.0,82.0" fill="none" stroke="#94A3B8" stroke-width="1.0" stroke-linejoin="round"/>
+<polyline points="84.0,390.0 200.0,152.0" fill="none" stroke="#94A3B8" stroke-width="1.0" stroke-linejoin="round"/>
+<polyline points="84.0,390.0 200.0,222.0" fill="none" stroke="#94A3B8" stroke-width="1.0" stroke-linejoin="round"/>
+<polyline points="84.0,390.0 200.0,292.0" fill="none" stroke="#94A3B8" stroke-width="1.0" stroke-linejoin="round"/>
+<polyline points="84.0,390.0 200.0,362.0" fill="none" stroke="#94A3B8" stroke-width="1.0" stroke-linejoin="round"/>
+<polyline points="84.0,390.0 200.0,432.0" fill="none" stroke="#94A3B8" stroke-width="1.0" stroke-linejoin="round"/>
+<polyline points="84.0,390.0 200.0,502.0" fill="none" stroke="#94A3B8" stroke-width="1.0" stroke-linejoin="round"/>
+<polyline points="84.0,390.0 200.0,572.0" fill="none" stroke="#94A3B8" stroke-width="1.0" stroke-linejoin="round"/>
+<polyline points="84.0,390.0 200.0,642.0" fill="none" stroke="#94A3B8" stroke-width="1.0" stroke-linejoin="round"/>
+<polyline points="84.0,390.0 200.0,712.0" fill="none" stroke="#94A3B8" stroke-width="1.0" stroke-linejoin="round"/>
+<polyline points="196.0,152.0 166.0,152.0 166.0,82.0 196.0,82.0" fill="none" stroke="#64748B" stroke-width="1.0" stroke-linejoin="round" stroke-dasharray="5,4"/>
+<polygon points="196.0,82.0 189.0,85.4 189.0,78.6" fill="#64748B"/>
+<text x="153.0" y="120.5" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="9.5" fill="#64748B" text-anchor="middle" font-weight="normal" transform="rotate(-90 153.0 120.5)">«include»</text>
+<polyline points="508.0,292.0 514.0,292.0 514.0,152.0 508.0,152.0" fill="none" stroke="#64748B" stroke-width="1.0" stroke-linejoin="round" stroke-dasharray="5,4"/>
+<polygon points="508.0,152.0 515.0,148.6 515.0,155.4" fill="#64748B"/>
+<text x="527.0" y="222.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="9.5" fill="#64748B" text-anchor="middle" font-weight="normal" transform="rotate(-90 527.0 222.0)">«extend»</text>
+<polyline points="196.0,222.0 166.0,222.0 166.0,152.0 196.0,152.0" fill="none" stroke="#64748B" stroke-width="1.0" stroke-linejoin="round" stroke-dasharray="5,4"/>
+<polygon points="196.0,152.0 189.0,155.4 189.0,148.6" fill="#64748B"/>
+<text x="153.0" y="190.5" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="9.5" fill="#64748B" text-anchor="middle" font-weight="normal" transform="rotate(-90 153.0 190.5)">«include»</text>
+<polyline points="508.0,362.0 528.0,362.0 528.0,222.0 508.0,222.0" fill="none" stroke="#64748B" stroke-width="1.0" stroke-linejoin="round" stroke-dasharray="5,4"/>
+<polygon points="508.0,222.0 515.0,218.6 515.0,225.4" fill="#64748B"/>
+<text x="541.0" y="292.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="9.5" fill="#64748B" text-anchor="middle" font-weight="normal" transform="rotate(-90 541.0 292.0)">«include»</text>
+<polyline points="196.0,362.0 166.0,362.0 166.0,432.0 196.0,432.0" fill="none" stroke="#64748B" stroke-width="1.0" stroke-linejoin="round" stroke-dasharray="5,4"/>
+<polygon points="196.0,432.0 189.0,435.4 189.0,428.6" fill="#64748B"/>
+<text x="153.0" y="400.5" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="9.5" fill="#64748B" text-anchor="middle" font-weight="normal" transform="rotate(-90 153.0 400.5)">«include»</text>
+</svg>

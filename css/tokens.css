@@ -1,0 +1,230 @@
+/*
+ * CHealth design tokens
+ * 第一层：只定义色彩、字体、尺寸与材质参数，不包含任何页面组件。
+ * 主题名沿用产品语义：green = 晨雾绿，blue = 云朵蓝。
+ */
+
+:root {
+  color-scheme: light;
+
+  /* 字体：完全使用本机字体，离线可用 */
+  --font-sans: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-rounded: ui-rounded, "SF Pro Rounded", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+
+  --fs-display: clamp(40px, 4.2vw, 58px);
+  --fs-h1: clamp(26px, 2.2vw, 32px);
+  --fs-h2: 22px;
+  --fs-h3: 17px;
+  --fs-body: 15px;
+  --fs-small: 13px;
+  --fs-caption: 12px;
+  --lh-display: 1.12;
+  --lh-heading: 1.35;
+  --lh-body: 1.75;
+  --tracking-heading: 0.015em;
+  --tracking-caption: 0.06em;
+
+  /* 4px 基础间距 */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+
+  /* 轻量圆角：卡片、控件与胶囊保持明确层级 */
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius-control: 14px;
+  --radius-card: 18px;
+  --radius-card-lg: 22px;
+  --radius-xl: 28px;
+  --radius-pill: 999px;
+
+  /* 弱阴影：不用阴影代替信息层级 */
+  --shadow-rest: 0 2px 12px rgba(67, 60, 48, 0.035);
+  --shadow-card: 0 12px 40px rgba(67, 60, 48, 0.08);
+  --shadow-float: 0 18px 54px rgba(67, 60, 48, 0.09);
+  --shadow-focus: 0 0 0 4px rgba(126, 155, 136, 0.18);
+
+  /* 后续玻璃材质只消费这些参数 */
+  --blur-nav: 26px;
+  --blur-card: 22px;
+  --blur-mobile: 12px;
+  --glass-saturation: 165%;
+
+  /* 动效：短、轻、可关闭 */
+  --duration-fast: 140ms;
+  --duration-normal: 220ms;
+  --duration-slow: 360ms;
+  --ease-gentle: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+  /* 布局与层级 */
+  --content-max: 1200px;
+  --sidebar-width: 240px;
+  --sidebar-compact: 84px;
+  --touch-target: 44px;
+  --z-background: -2;
+  --z-grain: -1;
+  --z-content: 0;
+  --z-sticky: 20;
+  --z-nav: 30;
+  --z-overlay: 50;
+  --z-toast: 70;
+
+  /* 断点记录：CSS 媒体查询无法读取变量，实现时保持以下数值一致
+     mobile: <= 767px; tablet: 768–1023px;
+     compact desktop: 1024–1279px; wide desktop: >= 1280px */
+}
+
+/* 晨雾绿：默认主题 */
+:root,
+[data-theme="green"] {
+  --theme-name: "晨雾绿";
+
+  /* 基础色板 */
+  --sage-50: #F1F5F0;
+  --sage-100: #E4ECE3;
+  --sage-200: #D2E0D1;
+  --sage-300: #B8CDB9;
+  --sage-400: #9AB39D;
+  --sage-500: #7E9B88;
+  --sage-600: #688572;
+  --sage-700: #55725F;
+  --rose-100: #F5E8E4;
+  --rose-300: #E7C8C2;
+  --apricot-100: #F6EDDE;
+  --apricot-300: #EBD8B8;
+  --lavender-100: #EEEAF3;
+  --lavender-300: #CFC6DD;
+
+  /* 页面与文字 */
+  --canvas: #FBF8F3;
+  --surface-solid: #FFFEFB;
+  --surface-muted: #F4F2EB;
+  --surface-soft: rgba(255, 254, 251, 0.58);
+  --surface-strong: rgba(255, 254, 251, 0.88);
+  --glass-nav-bg: rgba(255, 254, 251, 0.40);
+  --glass-card-bg: rgba(255, 254, 251, 0.50);
+  --glass-solid-bg: rgba(255, 254, 251, 0.96);
+  /* 文字三层：按「最差背景」反推，保证在 canvas / 实心卡 / 雾面底上都 ≥4.5 */
+  --text-primary: #3E4641;    /* 9.2 : 1 */
+  --text-secondary: #5A615C;  /* 5.3 : 1（雾面底最差） */
+  --text-faint: #696E68;      /* 4.7 : 1（雾面底最差） */
+  --text-on-accent: #FFFFFF;
+
+  /* 品牌与状态。带 -ink 的是「作文字时」的用法：
+     同一色相压深到 4.5 以上，纯色版继续用于图形、描边与填充，插画不受影响 */
+  --accent: #7E9B88;
+  --accent-strong: #506B59;
+  --accent-soft: #E4ECE3;
+  --accent-faint: #F1F5F0;
+  --secondary: #C58F86;
+  --secondary-ink: #825E58;
+  --secondary-soft: #F5E8E4;
+  --warm: #B18B51;
+  --warm-ink: #7F643A;
+  --warm-soft: #F6EDDE;
+  --info: #708DA2;
+  --info-ink: #556B7B;
+  --info-soft: #E9F0F4;
+  --success: #536E5A;
+  --success-soft: #E6EFE6;
+  --danger: #905850;
+  --danger-strong: #7F4A41;
+  --danger-soft: #F6E8E4;
+
+  /* 植物：花园是「活物」，两套主题下都保持绿色，不跟着强调色换温 */
+  --plant-leaf: #7E9B88;
+  --plant-leaf-alt: #9AB39D;
+  --plant-leaf-pale: #C7D8C6;
+  --plant-stem: #55725F;
+
+  /* 线条、光与背景 */
+  --border-soft: rgba(80, 91, 80, 0.09);
+  --border-glass: rgba(255, 255, 255, 0.78);
+  --highlight-glass: rgba(255, 255, 255, 0.65);
+  --glow-primary: rgba(120, 158, 132, 0.40);
+  --glow-secondary: rgba(233, 190, 180, 0.44);
+  --glow-warm: rgba(242, 214, 166, 0.36);
+  --grain-opacity: 0.026;
+  --selection: rgba(126, 155, 136, 0.22);
+}
+
+/* 云朵蓝：不是简单替换主色，文字与背景同步换温 */
+[data-theme="blue"] {
+  --theme-name: "云朵蓝";
+
+  --sage-50: #EFF4F8;
+  --sage-100: #E2EBF2;
+  --sage-200: #D2E1EB;
+  --sage-300: #B7CCDC;
+  --sage-400: #98B3C6;
+  --sage-500: #829FB8;
+  --sage-600: #6B89A1;
+  --sage-700: #56738B;
+  --rose-100: #F2EFF7;
+  --rose-300: #D8CFE7;
+  --apricot-100: #F6EEE3;
+  --apricot-300: #E8D7C1;
+  --lavender-100: #EFEDF6;
+  --lavender-300: #CCC5DE;
+
+  --canvas: #F7F9FC;
+  --surface-solid: #FDFEFF;
+  --surface-muted: #EEF2F6;
+  --surface-soft: rgba(253, 254, 255, 0.6);
+  --surface-strong: rgba(253, 254, 255, 0.9);
+  --glass-nav-bg: rgba(253, 254, 255, 0.42);
+  --glass-card-bg: rgba(253, 254, 255, 0.52);
+  --glass-solid-bg: rgba(253, 254, 255, 0.97);
+  --text-primary: #3F4650;
+  --text-secondary: #59616A;
+  --text-faint: #666D74;
+  --text-on-accent: #FFFFFF;
+
+  --accent: #829FB8;
+  --accent-strong: #4D687D;
+  --accent-soft: #E2EBF2;
+  --accent-faint: #EFF4F8;
+  --secondary: #9B8FB7;
+  --secondary-ink: #6C6480;
+  --secondary-soft: #EFEDF6;
+  --warm: #A98657;
+  --warm-ink: #7F6441;
+  --warm-soft: #F6EEE3;
+  --info: #65879F;
+  --info-ink: #516C7F;
+  --info-soft: #E7EFF5;
+  --success: #566F60;
+  --success-soft: #E8F0EB;
+  --danger: #8A5C56;
+  --danger-strong: #7C4943;
+  --danger-soft: #F5EAE8;
+
+  /* 云朵蓝主题下植物略偏冷，但仍是绿色 */
+  --plant-leaf: #84A18D;
+  --plant-leaf-alt: #9DB8A2;
+  --plant-leaf-pale: #C8D9C8;
+  --plant-stem: #5C7C68;
+
+  --border-soft: rgba(70, 85, 100, 0.09);
+  --border-glass: rgba(255, 255, 255, 0.80);
+  --highlight-glass: rgba(255, 255, 255, 0.66);
+  --glow-primary: rgba(126, 158, 190, 0.40);
+  --glow-secondary: rgba(198, 188, 224, 0.44);
+  --glow-warm: rgba(236, 210, 176, 0.34);
+  --grain-opacity: 0.022;
+  --selection: rgba(130, 159, 184, 0.22);
+
+  --shadow-rest: 0 2px 12px rgba(48, 62, 78, 0.035);
+  --shadow-card: 0 12px 40px rgba(48, 62, 78, 0.08);
+  --shadow-float: 0 18px 54px rgba(48, 62, 78, 0.09);
+  --shadow-focus: 0 0 0 4px rgba(130, 159, 184, 0.2);
+}

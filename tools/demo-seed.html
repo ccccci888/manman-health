@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="green">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <title>演示数据 · 慢慢健康</title>
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/background.css">
+  <link rel="stylesheet" href="../css/glass.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <style>
+    .seed {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+    .seed__card {
+      width: min(560px, 100%);
+      padding: 32px;
+      border-radius: var(--radius-lg);
+      display: grid;
+      gap: 18px;
+    }
+    .seed__title { margin: 0; font-size: 1.5rem; color: var(--text-primary); }
+    .seed__desc { margin: 0; color: var(--text-secondary); line-height: 1.8; font-size: .9375rem; }
+    .seed__list { margin: 0; padding-left: 1.2em; color: var(--text-secondary); line-height: 1.9; font-size: .9375rem; }
+    .seed__actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .seed__status { min-height: 1.5em; font-size: .875rem; color: var(--text-secondary); }
+    .seed__status[data-tone="warn"] { color: var(--danger-ink, var(--danger)); }
+  </style>
+</head>
+<body>
+  <main class="seed">
+    <section class="seed__card glass glass--card">
+      <h1 class="seed__title">先生成一批演示数据</h1>
+      <p class="seed__desc">
+        这个页面只做一件事：按<strong>今天</strong>往前推 14 天，写入一份可以直接翻看的样例。
+        它会覆盖浏览器里现有的本地数据，建议先回设置页导出备份。
+      </p>
+      <ul class="seed__list">
+        <li>3 份慢病档案（高血压、2 型糖尿病、慢性胃炎）</li>
+        <li>3 种药品，其中 2 种带示意药盒图</li>
+        <li>14 天的症状、三餐、睡眠与服药打卡</li>
+        <li>花园逐日浇水推进到当前阶段</li>
+      </ul>
+      <div class="seed__actions">
+        <button class="btn btn--primary" type="button" id="seed-go">生成并打开首页</button>
+        <a class="btn btn--ghost" href="../index.html">直接打开空库</a>
+      </div>
+      <p class="seed__status" id="seed-status"></p>
+    </section>
+  </main>
+
+  <!-- 只加载到控制器层：不挂视图与路由，造完数直接跳走 -->
+  <script src="../js/config/constants.js"></script>
+  <script src="../js/utils/date-utils.js"></script>
+  <script src="../js/utils/id-utils.js"></script>
+  <script src="../js/utils/dom-utils.js"></script>
+  <script src="../js/storage/storage-controller.js"></script>
+  <script src="../js/entities/entity-kit.js"></script>
+  <script src="../js/entities/disease.js"></script>
+  <script src="../js/entities/symptom-log.js"></script>
+  <script src="../js/entities/diet-log.js"></script>
+  <script src="../js/entities/sleep-log.js"></script>
+  <script src="../js/entities/medicine.js"></script>
+  <script src="../js/entities/checkin-record.js"></script>
+  <script src="../js/entities/garden-state.js"></script>
+  <script src="../js/entities/water-wallet.js"></script>
+  <script src="../js/valueObjects/health-index-result.js"></script>
+  <script src="../js/valueObjects/weekly-metrics.js"></script>
+  <script src="../js/valueObjects/chart-dataset.js"></script>
+  <script src="../js/valueObjects/history-group.js"></script>
+  <script src="../js/valueObjects/checkin-summary.js"></script>
+  <script src="../js/valueObjects/garden-view.js"></script>
+  <script src="../js/controllers/disease-controller.js"></script>
+  <script src="../js/controllers/symptom-controller.js"></script>
+  <script src="../js/controllers/diet-controller.js"></script>
+  <script src="../js/controllers/sleep-controller.js"></script>
+  <script src="../js/controllers/medicine-controller.js"></script>
+  <script src="../js/controllers/medicine-search-controller.js"></script>
+  <script src="../js/controllers/checkin-controller.js"></script>
+  <script src="../js/controllers/index-controller.js"></script>
+  <script src="../js/controllers/settings-controller.js"></script>
+  <script src="../js/controllers/garden-controller.js"></script>
+  <script src="../js/controllers/history-controller.js"></script>
+  <script src="../js/data/medicine-library.js"></script>
+  <!-- 不引 main.js：它会挂路由与视图，而本页只用到控制器层 -->
+  <script>
+  (function () {
+    'use strict';
+    var C = window.CHealth;
+    var button = document.getElementById('seed-go');
+    var status = document.getElementById('seed-status');
+
+    function say(text, warn) {
+      status.textContent = text;
+      status.setAttribute('data-tone', warn ? 'warn' : 'ok');
+    }
+
+    /* 药盒缩略图：canvas 现画，避免给仓库塞二进制图片 */
+    function boxImage(name, tint) {
+      var canvas = document.createElement('canvas');
+      canvas.width = 360;
+      canvas.height = 240;
+      var x = canvas.getContext('2d');
+      var g = x.createLinearGradient(0, 0, 360, 240);
+      g.addColorStop(0, tint[0]);
+      g.addColorStop(1, tint[1]);
+      x.fillStyle = g;
+      x.fillRect(0, 0, 360, 240);
+      x.fillStyle = '#FFFFFF';
+      x.strokeStyle = 'rgba(120,140,125,.45)';
+      x.lineWidth = 2;
+      var r = 16, bx = 46, by = 46, bw = 268, bh = 148;
+      x.beginPath();
+      x.moveTo(bx + r, by); x.lineTo(bx + bw - r, by);
+      x.quadraticCurveTo(bx + bw, by, bx + bw, by + r);
+      x.lineTo(bx + bw, by + bh - r);
+      x.quadraticCurveTo(bx + bw, by + bh, bx + bw - r, by + bh);
+      x.lineTo(bx + r, by + bh);
+      x.quadraticCurveTo(bx, by + bh, bx, by + bh - r);
+      x.lineTo(bx, by + r);
+      x.quadraticCurveTo(bx, by, bx + r, by);
+      x.closePath();
+      x.fill();
+      x.stroke();
+      x.fillStyle = tint[2];
+      x.fillRect(bx, by, bw, 26);
+      x.beginPath();
+      x.arc(bx + 52, by + 92, 26, 0, Math.PI * 2);
+      x.fillStyle = 'rgba(255,255,255,.9)';
+      x.fill();
+      x.strokeStyle = tint[2];
+      x.lineWidth = 3;
+      x.stroke();
+      x.beginPath();
+      x.moveTo(bx + 34, by + 92);
+      x.lineTo(bx + 70, by + 92);
+      x.strokeStyle = tint[2];
+      x.lineWidth = 2;
+      x.stroke();
+      x.fillStyle = '#3E4641';
+      x.font = '600 23px "Microsoft YaHei", sans-serif';
+      x.fillText(name, bx + 94, by + 86);
+      x.fillStyle = '#69716B';
+      x.font = '15px "Microsoft YaHei", sans-serif';
+      x.fillText('口服 · 请遵医嘱', bx + 94, by + 114);
+      return canvas.toDataURL('image/jpeg', 0.82);
+    }
+
+    function seed() {
+      var date = C.utils.date;
+      C.storage.resetAll();
+      C.storage.ensureDefaults();
+
+      var d1 = C.controllers.disease.create({ name: '高血压', tabooTags: ['高盐', '腌制'] }).value;
+      var d2 = C.controllers.disease.create({ name: '2 型糖尿病', tabooTags: ['高糖', '精制碳水'] }).value;
+      var d3 = C.controllers.disease.create({ name: '慢性胃炎', tabooTags: ['辛辣', '生冷'] }).value;
+
+      /* 前两种走结构化字段（数量 + 单位 + 次数 + 时机），第三种保留自由文本演示旧数据兼容 */
+      var m1 = C.controllers.medicine.create({
+        name: '氨氯地平片', doseAmount: '5', doseUnit: 'mg', timesPerDay: '1', timing: 'after',
+        imageData: boxImage('氨氯地平片', ['#F1F5F0', '#DCE7DB', '#8FA98F'])
+      }).value;
+      var m2 = C.controllers.medicine.create({
+        name: '二甲双胍缓释片', doseAmount: '0.5', doseUnit: 'g', timesPerDay: '2', timing: 'with',
+        imageData: boxImage('二甲双胍缓释片', ['#F2F6F8', '#DDE8EF', '#8AA6B8'])
+      }).value;
+      var m3 = C.controllers.medicine.create({
+        name: '铝碳酸镁咀嚼片', dosage: '1 片 / 次', frequency: '胃部不适时服用'
+      }).value;
+
+      var today = date.todayKey();
+      /*
+       * 今天就往前推「此刻之前」的分钟数取值。
+       * 写死成 08:00 / 14:00 / 00:10~07:40 这类时刻，在凌晨打开这个页面时全是未来时间，
+       * 会被实体校验拒掉，表现为「说好 7 条症状，实际只写进 6 条」。
+       */
+      var nowD = new Date();
+      var midnightD = new Date(nowD.getFullYear(), nowD.getMonth(), nowD.getDate());
+      var elapsedMin = Math.floor((nowD.getTime() - midnightD.getTime()) / 60000);
+      function pad2(n) { return ('0' + n).slice(-2); }
+      function todayAt(backMin) {
+        var total = Math.max(0, elapsedMin - backMin);
+        return today + 'T' + pad2(Math.floor(total / 60)) + ':' + pad2(total % 60);
+      }
+      /* 今天的睡眠：起床不晚于「此刻前 2 分钟」，也不早于今天零点；入睡仍是 7.5 小时前 */
+      var wakeCap = new Date(Math.min(new Date(today + 'T06:40').getTime(), nowD.getTime() - 2 * 60000));
+      var wakeToday = new Date(Math.max(midnightD.getTime(), wakeCap.getTime()));
+      var bedToday = new Date(wakeToday.getTime() - 450 * 60000);
+      var diets = [
+        ['breakfast', '小米粥、水煮蛋、凉拌菠菜'],
+        ['lunch', '杂粮饭、清蒸鲈鱼、蒜蓉西兰花'],
+        ['dinner', '南瓜山药粥、白灼菜心'],
+        ['snack', '一个苹果']
+      ];
+      var syms = [
+        '午后头有点沉，量了血压 138/86',
+        '饭后胃部隐隐发胀',
+        '手指有点发麻，活动后缓解',
+        '早起口干，喝水后好转',
+        '下午乏力，小睡二十分钟'
+      ];
+      var symSeed = 0;
+
+      for (var back = 13; back >= 0; back -= 1) {
+        var day = date.addDays(today, -back);
+        var prev = date.addDays(today, -(back + 1));
+        /* 睡眠归属日 = 入睡日，今天那条必须从今天凌晨入睡，否则今日指数睡眠维度恒为 0 */
+        var bed = back === 0
+          ? date.toInput(bedToday)
+          : prev + 'T' + (22 + (back % 2)) + ':' + (10 + (back % 40));
+        var wake = back === 0
+          ? date.toInput(wakeToday)
+          : day + 'T0' + (6 + (back % 2)) + ':' + (30 + (back % 25));
+        C.controllers.sleep.create({
+          bedTime: bed,
+          wakeTime: wake,
+          rating: 3 + (back % 3 === 0 ? 1 : 0),
+          note: back % 4 === 0 ? '夜里醒了一次，很快又睡着' : ''
+        });
+
+        for (var i = 0; i < diets.length; i += 1) {
+          if (back > 6 && i === 3) continue;
+          var clock = ['08', '12', '18', '15'][i];
+          C.controllers.diet.create({
+            mealType: diets[i][0],
+            content: diets[i][1],
+            note: '',
+            tabooTags: [],
+            recordedAt: back === 0 ? todayAt(i * 3) : day + 'T' + clock + ':' + (10 + (back % 35))
+          });
+        }
+
+        if (back % 2 === 0) {
+          var target = [d1, d2, d3][symSeed % 3];
+          C.controllers.symptom.create({
+            diseaseId: target.id,
+            severity: [2, 3, 2, 4, 3][symSeed % 5],
+            description: syms[symSeed % 5],
+            recordedAt: back === 0 ? todayAt(1) : day + 'T' + (14 + (symSeed % 5)) + ':' + (10 + ((symSeed * 7) % 40))
+          });
+          symSeed += 1;
+        }
+
+        /* 花园必须逐日 settle 再浇：直接跳到今天结算会连续衰减 14 天，水分必然见底 */
+        C.controllers.garden.onLogCreated();
+        C.controllers.garden.settle(day);
+        try { C.controllers.garden.water(); } catch (err) { /* 当天水滴不够就跳过 */ }
+      }
+
+      var taken = {};
+      taken[m1.id] = true;
+      taken[m2.id] = true;
+      taken[m3.id] = false;
+      C.controllers.checkin.save(today, C.controllers.medicine.listActive(), taken);
+      C.controllers.garden.onCheckinDone();
+      try { C.controllers.garden.water(); } catch (err) {}
+
+      var view = C.controllers.garden.getView();
+      return {
+        symptoms: C.controllers.symptom.list().length,
+        diets: C.controllers.diet.list().length,
+        sleeps: C.controllers.sleep.list().length,
+        garden: view ? view.status : 'unknown',
+        index: C.controllers.index.calcDaily(today).total
+      };
+    }
+
+    button.addEventListener('click', function () {
+      button.disabled = true;
+      say('正在写入…');
+      try {
+        var out = seed();
+        say('已写入：症状 ' + out.symptoms + ' 条、饮食 ' + out.diets + ' 条、睡眠 ' +
+            out.sleeps + ' 条，今日指数 ' + out.index + '，花园 ' + out.garden + '。正在打开首页…');
+        window.setTimeout(function () {
+          window.location.href = '../index.html#/home';
+        }, 600);
+      } catch (err) {
+        button.disabled = false;
+        say('写入失败：' + (err && err.message ? err.message : String(err)), true);
+      }
+    });
+  }());
+  </script>
+</body>
+</html>

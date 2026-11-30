@@ -1,0 +1,111 @@
+@startuml
+title 图 6-3 跨日惰性水分结算与植物状态判定\nUC01、UC18 / FR-18、FR-13
+
+autonumber
+hide footbox
+skinparam defaultFontName "Microsoft YaHei"
+skinparam defaultFontSize 13
+skinparam sequenceMessageAlign left
+skinparam responseMessageBelowArrow true
+skinparam maxMessageSize 140
+skinparam shadowing false
+skinparam sequenceArrowColor #0EA5E9
+skinparam sequenceLifeLineBorderColor #CBD5E1
+skinparam sequenceParticipantBorderColor #94A3B8
+skinparam sequenceParticipantBackgroundColor #F0F9FF
+skinparam sequenceGroupBorderColor #94A3B8
+skinparam sequenceGroupBackgroundColor #F8FAFC
+skinparam noteBackgroundColor #FFFBEB
+skinparam noteBorderColor #F59E0B
+skinparam noteFontSize 12
+
+actor "用户\nUser" as User
+
+participant "B01\nAppShell\n应用外壳" as B01
+participant "B02\nHomeView\n首页视图" as B02
+participant "C13\nGardenController\n花园控制器" as C13
+participant "E08\nGardenState\n花园状态" as E08
+participant "E09\nWaterWallet\n水滴账户" as E09
+participant "C02\nStorageController\n存储控制器" as C02
+participant "U02\nDateUtils\n日期工具" as U02
+participant "C04\nSymptomController\n症状控制器" as C04
+participant "C05\nDietController\n饮食控制器" as C05
+participant "C06\nSleepController\n睡眠控制器" as C06
+participant "C09\nCheckinController\n打卡控制器" as C09
+participant "U05\nNotifier\n通知器" as U05
+
+User -> B01 : 打开应用
+activate B01
+B01 -> B01 : onDayRollover()
+B01 -> B01 : mount("#/home")
+B01 -> B02 : render()
+activate B02
+B02 -> C13 : onHomeEnter()
+activate C13
+C13 -> C13 : settle()
+C13 -> U02 : todayKey()
+U02 --> C13 : today
+C13 -> C02 : read("chealth.garden")
+C02 --> C13 : GardenState JSON
+C13 -> E08 : fromJSON(raw)
+C13 -> U02 : diffDays(lastSettleDate, today)
+U02 --> C13 : days
+
+alt days <= 0
+  C13 --> B02 : 已结算（幂等）
+else days > 0
+  C13 -> C02 : read("chealth.waterWallet")
+  C02 --> C13 : WaterWallet JSON
+  C13 -> E09 : fromJSON(raw)
+  loop 每个未结算自然日 date（按日期升序）
+    C13 -> E08 : applyDailyDecay(1)
+    note right of E08 : 健康/口渴/枯萎 −20；生病 −30
+    C13 -> C04 : hasRecordOn(date)
+    C04 --> C13 : boolean
+    C13 -> C05 : hasRecordOn(date)
+    C05 --> C13 : boolean
+    C13 -> C06 : hasRecordOn(date)
+    C06 --> C13 : boolean
+    C13 -> C09 : hasTakenOn(date)
+    C09 --> C13 : boolean
+    C13 -> C13 : evaluateStatus()
+    alt 水分 10–29，或连续 3 天无记录
+      C13 -> E08 : setStatus("生病")
+    else 水分 < 10，或连续 7 天无记录
+      C13 -> E08 : setStatus("枯萎")
+      C13 -> E08 : wiltCount++
+    end
+    C13 -> C13 : handleRecovery(date)
+  end
+  C13 -> E08 : lastSettleDate = today
+  C13 -> E09 : resetForDate(today)
+  C13 -> C02 : write("chealth.garden", E08.toJSON())
+  C02 --> C13 : true
+  C13 -> C02 : write("chealth.waterWallet", E09.toJSON())
+  C02 --> C13 : true
+  C13 --> B02 : 结算完成
+end
+deactivate C13
+
+B02 -> C13 : getView()
+activate C13
+C13 -> E08 : stage() / water / status
+E08 --> C13 : 只读字段
+C13 -> E09 : balance / 当日剩余浇水次数
+E09 --> C13 : 只读字段
+C13 --> B02 : V06 GardenView
+deactivate C13
+B02 -> B02 : 渲染花园卡片（水分条、阶段、状态）
+
+note over User, U05
+  结算只在打开首页时执行一次，按日期差补齐，不依赖定时器；
+  C13 读取记录只经 C04–C09 的 hasRecordOn / hasTakenOn，不直接访问存储。
+end note
+
+alt 状态较上一自然日发生变化
+  B02 -> U05 : toast(V06.statusText())
+end
+
+deactivate B02
+deactivate B01
+@enduml

@@ -1,0 +1,91 @@
+/*
+ * 第二层：玻璃材质，不包含卡片、导航、按钮等组件布局。
+ * G1 = 导航玻璃；G2 = 内容玻璃；G3 = 实心雾面。
+ * 约束：G1 / G2 不互相嵌套；长列表与输入密集区优先使用 G3。
+ */
+
+.glass {
+  --glass-blur: var(--blur-card);
+  --glass-bg: var(--glass-card-bg);
+  --glass-border-color: var(--border-glass);
+  --glass-shadow: var(--shadow-card);
+  /* 斜向光泽：玻璃感主要来自这道高光，而不是把模糊半径拉满 */
+  --glass-sheen: linear-gradient(
+    158deg,
+    rgba(255, 255, 255, 0.34) 0%,
+    rgba(255, 255, 255, 0.08) 34%,
+    rgba(255, 255, 255, 0) 58%
+  );
+
+  position: relative;
+  isolation: isolate;
+  border: 1px solid var(--glass-border-color);
+  background-color: var(--glass-bg);
+  background-image: var(--glass-sheen);
+  background-clip: padding-box;
+  box-shadow:
+    inset 0 1px 0 var(--highlight-glass),
+    inset 1px 0 0 rgba(255, 255, 255, 0.22),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.14),
+    var(--glass-shadow);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
+}
+
+/* G1：最轻、最透，适合导航壳和吸顶区域 */
+.glass--nav {
+  --glass-blur: var(--blur-nav);
+  --glass-bg: var(--glass-nav-bg);
+  --glass-shadow: var(--shadow-rest);
+}
+
+/* G2：默认内容材质，保留背景色影但确保正文稳定 */
+.glass--card {
+  --glass-blur: var(--blur-card);
+  --glass-bg: var(--glass-card-bg);
+  --glass-shadow: var(--shadow-card);
+}
+
+/* G3：不做实时模糊，长列表、表单密集区和低性能场景使用 */
+.glass--solid {
+  --glass-bg: var(--glass-solid-bg);
+  --glass-border-color: var(--border-soft);
+  --glass-shadow: var(--shadow-rest);
+
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* 手机端缩小模糊半径，避免大面积 GPU 开销 */
+@media (max-width: 767px) {
+  .glass,
+  .glass--nav,
+  .glass--card {
+    --glass-blur: var(--blur-mobile);
+  }
+}
+
+/* 用户要求减少透明度时，直接回退为可读的不透明雾面 */
+@media (prefers-reduced-transparency: reduce) {
+  .glass,
+  .glass--nav,
+  .glass--card,
+  .glass--solid {
+    --glass-bg: var(--glass-solid-bg);
+    --glass-border-color: var(--border-soft);
+
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* 老浏览器或不支持 backdrop-filter 时，不允许内容透明到难以阅读 */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass,
+  .glass--nav,
+  .glass--card,
+  .glass--solid {
+    --glass-bg: var(--glass-solid-bg);
+    --glass-border-color: var(--border-soft);
+  }
+}

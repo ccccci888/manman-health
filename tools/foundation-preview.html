@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="green">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CHealth · 令牌与背景预览</title>
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/background.css">
+  <style>
+    /* 仅用于检查令牌，不属于正式组件库 */
+    .preview {
+      width: min(calc(100% - 64px), var(--content-max));
+      margin: 0 auto;
+      padding: 36px 0 64px;
+    }
+
+    .preview__nav,
+    .preview__theme,
+    .preview__meta,
+    .preview__samples {
+      display: flex;
+      align-items: center;
+    }
+
+    .preview__nav {
+      justify-content: space-between;
+      gap: var(--space-4);
+      margin-bottom: var(--space-16);
+    }
+
+    .preview__brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-rounded);
+      font-size: 17px;
+      font-weight: 650;
+      letter-spacing: .02em;
+    }
+
+    .preview__seed {
+      width: 28px;
+      height: 28px;
+      border-radius: 50% 50% 46% 54%;
+      background: var(--accent);
+      box-shadow: inset 6px 5px 12px rgba(255,255,255,.35);
+      transform: rotate(-18deg);
+    }
+
+    .preview__theme {
+      gap: 4px;
+      padding: 4px;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-pill);
+      background: var(--surface-soft);
+    }
+
+    .preview__theme button {
+      min-height: 36px;
+      padding: 0 15px;
+      border: 0;
+      border-radius: var(--radius-pill);
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: var(--fs-small);
+      cursor: pointer;
+    }
+
+    .preview__theme button[aria-pressed="true"] {
+      background: var(--surface-solid);
+      color: var(--accent-strong);
+      box-shadow: var(--shadow-rest);
+    }
+
+    .preview__eyebrow {
+      margin-bottom: var(--space-3);
+      color: var(--accent-strong);
+      font-size: var(--fs-caption);
+      font-weight: 650;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .preview__hero {
+      max-width: 770px;
+      margin-bottom: var(--space-16);
+    }
+
+    .preview__hero h1 {
+      margin-bottom: var(--space-5);
+      font-family: var(--font-rounded);
+      font-size: var(--fs-display);
+      font-weight: 600;
+      line-height: var(--lh-display);
+      letter-spacing: -.025em;
+    }
+
+    .preview__hero p {
+      max-width: 600px;
+      margin-bottom: 0;
+      color: var(--text-secondary);
+      font-size: 16px;
+    }
+
+    .preview__section {
+      margin-top: var(--space-12);
+    }
+
+    .preview__section h2 {
+      margin-bottom: var(--space-2);
+      font-size: var(--fs-h3);
+      font-weight: 650;
+    }
+
+    .preview__note {
+      margin-bottom: var(--space-5);
+      color: var(--text-secondary);
+      font-size: var(--fs-small);
+    }
+
+    .preview__palette {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: var(--space-4);
+    }
+
+    .preview__color {
+      min-width: 0;
+    }
+
+    .preview__swatch {
+      height: 94px;
+      margin-bottom: 10px;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-card);
+      background: var(--swatch);
+    }
+
+    .preview__label {
+      display: block;
+      overflow: hidden;
+      font-size: var(--fs-small);
+      font-weight: 600;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .preview__value {
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+
+    .preview__samples {
+      align-items: stretch;
+      gap: var(--space-6);
+    }
+
+    .preview__tile {
+      display: grid;
+      flex: 1;
+      min-height: 112px;
+      place-items: center;
+      border: 1px solid var(--border-soft);
+      background: var(--surface-solid);
+      color: var(--text-secondary);
+      font-size: var(--fs-small);
+    }
+
+    .preview__footer {
+      margin-top: var(--space-12);
+      padding-top: var(--space-5);
+      border-top: 1px solid var(--border-soft);
+      color: var(--text-secondary);
+      font-size: var(--fs-small);
+    }
+
+    @media (max-width: 767px) {
+      .preview {
+        width: min(calc(100% - 36px), var(--content-max));
+        padding: 22px 0 44px;
+      }
+
+      .preview__nav {
+        margin-bottom: var(--space-12);
+      }
+
+      .preview__brand {
+        font-size: 15px;
+      }
+
+      .preview__seed {
+        width: 24px;
+        height: 24px;
+      }
+
+      .preview__theme button {
+        min-height: 34px;
+        padding: 0 11px;
+        font-size: 12px;
+      }
+
+      .preview__hero {
+        margin-bottom: var(--space-12);
+      }
+
+      .preview__hero h1 {
+        max-width: 340px;
+        font-size: 40px;
+      }
+
+      .preview__hero p {
+        font-size: 14px;
+      }
+
+      .preview__section {
+        margin-top: var(--space-10);
+      }
+
+      .preview__palette {
+        grid-template-columns: repeat(3, 1fr);
+        gap: var(--space-4) var(--space-3);
+      }
+
+      .preview__swatch {
+        height: 70px;
+      }
+
+      .preview__samples {
+        gap: var(--space-3);
+      }
+
+      .preview__tile {
+        min-height: 86px;
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="preview">
+    <nav class="preview__nav" aria-label="预览主题">
+      <div class="preview__brand"><span class="preview__seed" aria-hidden="true"></span>慢慢健康</div>
+      <div class="preview__theme" role="group" aria-label="切换主题">
+        <button type="button" data-theme-choice="green" aria-pressed="true">晨雾绿</button>
+        <button type="button" data-theme-choice="blue" aria-pressed="false">云朵蓝</button>
+      </div>
+    </nav>
+
+    <header class="preview__hero">
+      <div class="preview__eyebrow">CHealth · Design Foundation 01</div>
+      <h1>把照顾自己，<br>过成温柔的日常。</h1>
+      <p>奶油底色承接生活气息，低饱和柔光轻轻落在画布边缘。正文始终清晰，背景只负责营造安静、治愈的氛围。</p>
+    </header>
+
+    <section class="preview__section" aria-labelledby="palette-title">
+      <h2 id="palette-title">低饱和色板</h2>
+      <p class="preview__note">主色用于行动，柔色用于氛围；两套主题只换色温，不换语义。</p>
+      <div class="preview__palette">
+        <div class="preview__color"><div class="preview__swatch" style="--swatch: var(--canvas)"></div><span class="preview__label">画布</span><span class="preview__value">canvas</span></div>
+        <div class="preview__color"><div class="preview__swatch" style="--swatch: var(--accent)"></div><span class="preview__label">主色</span><span class="preview__value">accent</span></div>
+        <div class="preview__color"><div class="preview__swatch" style="--swatch: var(--accent-strong)"></div><span class="preview__label">主色深色</span><span class="preview__value">accent-strong</span></div>
+        <div class="preview__color"><div class="preview__swatch" style="--swatch: var(--rose-300)"></div><span class="preview__label">雾粉 / 淡紫</span><span class="preview__value">secondary</span></div>
+        <div class="preview__color"><div class="preview__swatch" style="--swatch: var(--apricot-300)"></div><span class="preview__label">杏奶</span><span class="preview__value">warm</span></div>
+        <div class="preview__color"><div class="preview__swatch" style="--swatch: var(--accent-soft)"></div><span class="preview__label">主色浅底</span><span class="preview__value">accent-soft</span></div>
+      </div>
+    </section>
+
+    <section class="preview__section" aria-labelledby="shape-title">
+      <h2 id="shape-title">圆角与弱阴影</h2>
+      <p class="preview__note">此处只检查参数，不生成卡片、按钮等正式组件。</p>
+      <div class="preview__samples">
+        <div class="preview__tile" style="border-radius: var(--radius-control)">14 · 控件</div>
+        <div class="preview__tile" style="border-radius: var(--radius-card); box-shadow: var(--shadow-rest)">18 · 卡片</div>
+        <div class="preview__tile" style="border-radius: var(--radius-card-lg); box-shadow: var(--shadow-card)">22 · 主卡</div>
+      </div>
+    </section>
+
+    <footer class="preview__footer">Foundation 01 / tokens.css + background.css · 无外部资源 · 支持减少动态效果</footer>
+  </main>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var buttons = Array.prototype.slice.call(document.querySelectorAll('[data-theme-choice]'));
+      function setTheme(theme) {
+        root.setAttribute('data-theme', theme);
+        buttons.forEach(function (button) {
+          button.setAttribute('aria-pressed', String(button.getAttribute('data-theme-choice') === theme));
+        });
+      }
+      buttons.forEach(function (button) {
+        button.addEventListener('click', function () {
+          setTheme(button.getAttribute('data-theme-choice'));
+        });
+      });
+      var requested = new URLSearchParams(window.location.search).get('theme');
+      if (requested === 'blue' || requested === 'green') setTheme(requested);
+    }());
+  </script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+/*
+ * 画布与背景：奶油底 + 固定柔光 + 极轻颗粒。
+ * 不依赖图片、脚本、网络字体；不对正文做任何模糊。
+ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  min-height: 100%;
+  background: var(--canvas);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background: var(--canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* 柔光固定在画布上，滚动时不跟随内容、不重复绘制渐变。
+   光斑必须真的落在卡片背后，毛玻璃才有东西可糊——只留在四角会看不出质感。 */
+body::before {
+  content: "";
+  position: fixed;
+  z-index: var(--z-background);
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 62% 52% at 2% -4%, var(--glow-primary) 0%, transparent 70%),
+    radial-gradient(ellipse 56% 46% at 102% 96%, var(--glow-secondary) 0%, transparent 72%),
+    radial-gradient(ellipse 44% 36% at 74% 6%, var(--glow-warm) 0%, transparent 74%),
+    radial-gradient(ellipse 46% 34% at 34% 48%, var(--glow-warm) 0%, transparent 78%),
+    radial-gradient(ellipse 38% 30% at 88% 44%, var(--glow-primary) 0%, transparent 80%);
+}
+
+/* 颗粒只用于消除大面积纯色的塑料感，不能影响文字清晰度 */
+body::after {
+  content: "";
+  position: fixed;
+  z-index: var(--z-grain);
+  inset: 0;
+  pointer-events: none;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  mix-blend-mode: soft-light;
+}
+
+::selection {
+  background: var(--selection);
+  color: var(--text-primary);
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1,
+h2,
+h3 {
+  line-height: var(--lh-heading);
+  letter-spacing: var(--tracking-heading);
+}
+
+button,
+input,
+select,
+textarea {
+  color: inherit;
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+@media (max-width: 767px) {
+  :root {
+    --fs-h2: 20px;
+    --fs-h3: 16px;
+  }
+
+  body::before {
+    background:
+      radial-gradient(ellipse 92% 40% at 0% 0%, var(--glow-primary) 0%, transparent 74%),
+      radial-gradient(ellipse 86% 38% at 100% 90%, var(--glow-secondary) 0%, transparent 76%);
+  }
+
+  body::after {
+    opacity: calc(var(--grain-opacity) * 0.72);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

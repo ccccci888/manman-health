@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="631" height="648" viewBox="0 0 631 648">
+<rect width="631" height="648" fill="#FFFFFF"/>
+<polyline points="269.2,209.0 423.8,104.0" fill="none" stroke="#8B8179" stroke-width="1.1" stroke-dasharray="5,4" stroke-linejoin="round"/>
+<path d="M420.1,111.1 L423.8,104.0 L415.9,104.9" fill="none" stroke="#8B8179" stroke-width="1.1"/>
+<polyline points="269.2,276.5 348.6,276.5" fill="none" stroke="#8B8179" stroke-width="1.1" stroke-linejoin="round"/>
+<path d="M341.5,280.3 L348.6,276.5 L341.5,272.7" fill="none" stroke="#8B8179" stroke-width="1.1"/>
+<polyline points="461.4,364.0 461.4,420.0" fill="none" stroke="#8B8179" stroke-width="1.1" stroke-linejoin="round"/>
+<path d="M457.6,412.9 L461.4,420.0 L465.2,412.9" fill="none" stroke="#8B8179" stroke-width="1.1"/>
+<polyline points="70.4,276.5 18.0,276.5 18.0,400.0 461.4,400.0 461.4,420.0" fill="none" stroke="#8B8179" stroke-width="1.1" stroke-dasharray="5,4" stroke-linejoin="round"/>
+<path d="M457.6,412.9 L461.4,420.0 L465.2,412.9" fill="none" stroke="#8B8179" stroke-width="1.1"/>
+<rect x="85.8" y="24.0" width="168.0" height="109.0" fill="#E4F3F6" stroke="#2E7B8E" stroke-width="1.1"/>
+<text x="169.8" y="46.0" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="13.5" font-weight="600" fill="#16323B">关于视图</text>
+<text x="169.8" y="63.0" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="10" fill="#4A7A88">B11  AboutView</text>
+<line x1="85.8" y1="75.0" x2="253.8" y2="75.0" stroke="#2E7B8E" stroke-width="1.1"/>
+<text x="96.8" y="93.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">纯静态视图，无控制器协作</text>
+<line x1="85.8" y1="104.0" x2="253.8" y2="104.0" stroke="#2E7B8E" stroke-width="1.1"/>
+<text x="96.8" y="123.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">render()</text>
+<rect x="395.4" y="53.0" width="132.0" height="51.0" fill="#F2F8F9" stroke="#2E7B8E" stroke-width="1.1"/>
+<text x="461.4" y="75.0" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="13.5" font-weight="600" fill="#16323B">应用外壳（折叠）</text>
+<text x="461.4" y="92.0" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="10" fill="#4A7A88">B01  见图 5-2A</text>
+<line x1="395.4" y1="104.0" x2="527.4" y2="104.0" stroke="#2E7B8E" stroke-width="1.1"/>
+<rect x="70.4" y="208.0" width="198.7" height="137.0" fill="#E4F3F6" stroke="#2E7B8E" stroke-width="1.1"/>
+<text x="169.8" y="230.0" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="13.5" font-weight="600" fill="#16323B">设置视图</text>
+<text x="169.8" y="247.0" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="10" fill="#4A7A88">B10  SettingsView</text>
+<line x1="70.4" y1="259.0" x2="269.2" y2="259.0" stroke="#2E7B8E" stroke-width="1.1"/>
+<text x="81.4" y="278.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">render(settings)</text>
+<text x="81.4" y="297.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">onThemeChange(theme)</text>
+<text x="81.4" y="316.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">onSleepTargetChange(hours)</text>
+<text x="81.4" y="335.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">onPlantChange(type)</text>
+<rect x="348.6" y="189.0" width="225.6" height="175.0" fill="#E4F3F6" stroke="#2E7B8E" stroke-width="1.1"/>
+<text x="461.4" y="211.0" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="13.5" font-weight="600" fill="#16323B">设置控制器</text>
+<text x="461.4" y="228.0" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="10" fill="#4A7A88">C14  SettingsController</text>
+<line x1="348.6" y1="240.0" x2="574.2" y2="240.0" stroke="#2E7B8E" stroke-width="1.1"/>
+<text x="359.6" y="259.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">Settings get()</text>
+<text x="359.6" y="278.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">Settings save(patch)</text>
+<text x="359.6" y="297.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">Settings setTheme(theme)</text>
+<text x="359.6" y="316.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">Settings setSleepTarget(hours)</text>
+<text x="359.6" y="335.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">Settings setPlantType(type)</text>
+<text x="359.6" y="354.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">String plantLabel(key)</text>
+<rect x="362.0" y="420.0" width="198.7" height="204.0" fill="#E4F3F6" stroke="#2E7B8E" stroke-width="1.1"/>
+<text x="461.4" y="442.0" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="13.5" font-weight="600" fill="#16323B">系统设置</text>
+<text x="461.4" y="459.0" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="10" fill="#4A7A88">E10  Settings</text>
+<line x1="362.0" y1="471.0" x2="560.8" y2="471.0" stroke="#2E7B8E" stroke-width="1.1"/>
+<text x="373.0" y="489.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">String theme</text>
+<text x="373.0" y="508.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">Double sleepTargetHours</text>
+<text x="373.0" y="527.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">String plantType</text>
+<line x1="362.0" y1="538.0" x2="560.8" y2="538.0" stroke="#2E7B8E" stroke-width="1.1"/>
+<text x="373.0" y="557.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">void switchTheme(theme)</text>
+<text x="373.0" y="576.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">void setSleepTarget(hours)</text>
+<text x="373.0" y="595.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">void selectPlant(type)</text>
+<text x="373.0" y="614.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">String[] validate()</text>
+<rect x="318.7" y="147.5" width="55.6" height="17.5" fill="#FFFFFF" opacity="0.9"/><text x="346.5" y="156.5" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="11" fill="#6B5F55" text-anchor="middle" dominant-baseline="central">R17 主题</text>
+<rect x="281.1" y="252.5" width="55.6" height="17.5" fill="#FFFFFF" opacity="0.9"/><text x="308.9" y="261.5" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="11" fill="#6B5F55" text-anchor="middle" dominant-baseline="central">R16 委托</text>
+<text x="293.2" y="288.5" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="10.5" fill="#6B5F55" text-anchor="middle" dominant-baseline="central">1</text>
+<text x="324.6" y="288.5" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="10.5" fill="#6B5F55" text-anchor="middle" dominant-baseline="central">1</text>
+<rect x="471.4" y="383.0" width="77.6" height="17.5" fill="#FFFFFF" opacity="0.9"/><text x="471.4" y="392.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="11" fill="#6B5F55" text-anchor="start" dominant-baseline="central">R30 单例配置</text>
+<text x="449.4" y="387.5" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="10.5" fill="#6B5F55" text-anchor="middle" dominant-baseline="central">1</text>
+<text x="449.4" y="396.5" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="10.5" fill="#6B5F55" text-anchor="middle" dominant-baseline="central">1</text>
+<rect x="211.9" y="376.0" width="55.6" height="17.5" fill="#FFFFFF" opacity="0.9"/><text x="239.7" y="385.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="11" fill="#6B5F55" text-anchor="middle" dominant-baseline="central">R59 渲染</text>
+</svg>

@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="604" height="714" viewBox="0 0 604 714">
+<rect width="604" height="714" fill="#FFFFFF"/>
+<polyline points="163.1,161.0 163.1,226.5" fill="none" stroke="#8B8179" stroke-width="1.1" stroke-linejoin="round"/>
+<path d="M159.3,219.4 L163.1,226.5 L166.8,219.4" fill="none" stroke="#8B8179" stroke-width="1.1"/>
+<polyline points="441.2,161.0 441.2,217.0" fill="none" stroke="#8B8179" stroke-width="1.1" stroke-linejoin="round"/>
+<path d="M437.5,209.9 L441.2,217.0 L445.0,209.9" fill="none" stroke="#8B8179" stroke-width="1.1"/>
+<polyline points="163.1,382.5 163.1,448.0" fill="none" stroke="#8B8179" stroke-width="1.1" stroke-linejoin="round"/>
+<path d="M159.3,440.9 L163.1,448.0 L166.8,440.9" fill="none" stroke="#8B8179" stroke-width="1.1"/>
+<polyline points="441.2,392.0 441.2,448.0" fill="none" stroke="#8B8179" stroke-width="1.1" stroke-linejoin="round"/>
+<path d="M437.5,440.9 L441.2,448.0 L445.0,440.9" fill="none" stroke="#8B8179" stroke-width="1.1"/>
+<rect x="83.9" y="24.0" width="158.4" height="137.0" fill="#E4F3F6" stroke="#2E7B8E" stroke-width="1.1"/>
+<text x="163.1" y="46.0" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="13.5" font-weight="600" fill="#16323B">饮食视图</text>
+<text x="163.1" y="63.0" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="10" fill="#4A7A88">B05  DietView</text>
+<line x1="83.9" y1="75.0" x2="242.3" y2="75.0" stroke="#2E7B8E" stroke-width="1.1"/>
+<text x="94.9" y="94.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">render()</text>
+<text x="94.9" y="113.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">openForm(logId)</text>
+<text x="94.9" y="132.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">remove(id)</text>
+<text x="94.9" y="151.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">renderTabooOptions()</text>
+<rect x="341.9" y="24.0" width="198.7" height="137.0" fill="#E4F3F6" stroke="#2E7B8E" stroke-width="1.1"/>
+<text x="441.2" y="46.0" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="13.5" font-weight="600" fill="#16323B">睡眠视图</text>
+<text x="441.2" y="63.0" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="10" fill="#4A7A88">B06  SleepView</text>
+<line x1="341.9" y1="75.0" x2="540.6" y2="75.0" stroke="#2E7B8E" stroke-width="1.1"/>
+<text x="352.9" y="94.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">render()</text>
+<text x="352.9" y="113.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">openForm(logId)</text>
+<text x="352.9" y="132.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">remove(id)</text>
+<text x="352.9" y="151.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">previewDuration(bed, wake)</text>
+<rect x="63.7" y="226.5" width="198.7" height="156.0" fill="#E4F3F6" stroke="#2E7B8E" stroke-width="1.1"/>
+<text x="163.1" y="248.5" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="13.5" font-weight="600" fill="#16323B">饮食控制器</text>
+<text x="163.1" y="265.5" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="10" fill="#4A7A88">C05  DietController</text>
+<line x1="63.7" y1="277.5" x2="262.4" y2="277.5" stroke="#2E7B8E" stroke-width="1.1"/>
+<text x="74.7" y="296.5" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">DietLog[] listByDate(date)</text>
+<text x="74.7" y="315.5" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">DietLog create(...)</text>
+<text x="74.7" y="334.5" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">DietLog update(...)</text>
+<text x="74.7" y="353.5" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">Boolean remove(id)</text>
+<text x="74.7" y="372.5" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">Boolean hasRecordOn(date)</text>
+<rect x="335.2" y="217.0" width="212.2" height="175.0" fill="#E4F3F6" stroke="#2E7B8E" stroke-width="1.1"/>
+<text x="441.2" y="239.0" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="13.5" font-weight="600" fill="#16323B">睡眠控制器</text>
+<text x="441.2" y="256.0" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="10" fill="#4A7A88">C06  SleepController</text>
+<line x1="335.2" y1="268.0" x2="547.3" y2="268.0" stroke="#2E7B8E" stroke-width="1.1"/>
+<text x="346.2" y="287.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">SleepLog[] listByDate(date)</text>
+<text x="346.2" y="306.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">SleepLog create(...)</text>
+<text x="346.2" y="325.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">SleepLog update(...)</text>
+<text x="346.2" y="344.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">Boolean remove(id)</text>
+<text x="346.2" y="363.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">int calcDuration(bed, wake)</text>
+<text x="346.2" y="382.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">String resolveSleepDate(bed)</text>
+<rect x="73.8" y="448.0" width="178.6" height="242.0" fill="#E4F3F6" stroke="#2E7B8E" stroke-width="1.1"/>
+<text x="163.1" y="470.0" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="13.5" font-weight="600" fill="#16323B">饮食日志</text>
+<text x="163.1" y="487.0" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="10" fill="#4A7A88">E03  DietLog</text>
+<line x1="73.8" y1="499.0" x2="252.4" y2="499.0" stroke="#2E7B8E" stroke-width="1.1"/>
+<text x="84.8" y="517.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">String id</text>
+<text x="84.8" y="536.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">String mealType</text>
+<text x="84.8" y="555.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">String content</text>
+<text x="84.8" y="574.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">String note</text>
+<text x="84.8" y="593.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">String recordedAt</text>
+<text x="84.8" y="612.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">String[] tabooTags</text>
+<line x1="73.8" y1="623.0" x2="252.4" y2="623.0" stroke="#2E7B8E" stroke-width="1.1"/>
+<text x="84.8" y="642.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">Boolean hasTaboo()</text>
+<text x="84.8" y="661.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">Boolean belongsTo(date)</text>
+<text x="84.8" y="680.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">void update(...)</text>
+<rect x="345.2" y="448.0" width="192.0" height="242.0" fill="#E4F3F6" stroke="#2E7B8E" stroke-width="1.1"/>
+<text x="441.2" y="470.0" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="13.5" font-weight="600" fill="#16323B">睡眠日志</text>
+<text x="441.2" y="487.0" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="10" fill="#4A7A88">E04  SleepLog</text>
+<line x1="345.2" y1="499.0" x2="537.2" y2="499.0" stroke="#2E7B8E" stroke-width="1.1"/>
+<text x="356.2" y="517.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">String id</text>
+<text x="356.2" y="536.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">String bedTime</text>
+<text x="356.2" y="555.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">String wakeTime</text>
+<text x="356.2" y="574.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">String sleepDate</text>
+<text x="356.2" y="593.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">int durationMinutes</text>
+<text x="356.2" y="612.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">int rating</text>
+<line x1="345.2" y1="623.0" x2="537.2" y2="623.0" stroke="#2E7B8E" stroke-width="1.1"/>
+<text x="356.2" y="642.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">void setDuration(minutes)</text>
+<text x="356.2" y="661.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">Double durationHours()</text>
+<text x="356.2" y="680.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">Boolean belongsTo(date)</text>
+<rect x="173.1" y="184.8" width="55.6" height="17.5" fill="#FFFFFF" opacity="0.9"/><text x="173.1" y="193.8" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="11" fill="#6B5F55" text-anchor="start" dominant-baseline="central">R08 委托</text>
+<text x="151.1" y="185.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="10.5" fill="#6B5F55" text-anchor="middle" dominant-baseline="central">1</text>
+<text x="151.1" y="202.5" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="10.5" fill="#6B5F55" text-anchor="middle" dominant-baseline="central">1</text>
+<rect x="451.2" y="180.0" width="55.6" height="17.5" fill="#FFFFFF" opacity="0.9"/><text x="451.2" y="189.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="11" fill="#6B5F55" text-anchor="start" dominant-baseline="central">R09 委托</text>
+<text x="429.2" y="184.5" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="10.5" fill="#6B5F55" text-anchor="middle" dominant-baseline="central">1</text>
+<text x="429.2" y="193.5" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="10.5" fill="#6B5F55" text-anchor="middle" dominant-baseline="central">1</text>
+<rect x="173.1" y="406.2" width="55.6" height="17.5" fill="#FFFFFF" opacity="0.9"/><text x="173.1" y="415.2" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="11" fill="#6B5F55" text-anchor="start" dominant-baseline="central">R24 管理</text>
+<text x="151.1" y="406.5" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="10.5" fill="#6B5F55" text-anchor="middle" dominant-baseline="central">1</text>
+<text x="151.1" y="424.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="10.5" fill="#6B5F55" text-anchor="middle" dominant-baseline="central">0..*</text>
+<rect x="451.2" y="411.0" width="55.6" height="17.5" fill="#FFFFFF" opacity="0.9"/><text x="451.2" y="420.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="11" fill="#6B5F55" text-anchor="start" dominant-baseline="central">R25 管理</text>
+<text x="429.2" y="415.5" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="10.5" fill="#6B5F55" text-anchor="middle" dominant-baseline="central">1</text>
+<text x="429.2" y="424.5" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="10.5" fill="#6B5F55" text-anchor="middle" dominant-baseline="central">0..*</text>
+</svg>

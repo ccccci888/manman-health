@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="green">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CHealth · 玻璃材质预览</title>
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/background.css">
+  <link rel="stylesheet" href="../css/glass.css">
+  <style>
+    /* 仅为材质标本排版，不属于正式页面或组件库 */
+    .preview {
+      width: min(calc(100% - 64px), var(--content-max));
+      margin: 0 auto;
+      padding: 34px 0 56px;
+    }
+
+    .preview__nav,
+    .preview__brand,
+    .preview__theme {
+      display: flex;
+      align-items: center;
+    }
+
+    .preview__nav {
+      justify-content: space-between;
+      gap: var(--space-4);
+      margin-bottom: var(--space-12);
+    }
+
+    .preview__brand {
+      gap: 10px;
+      font-family: var(--font-rounded);
+      font-size: 17px;
+      font-weight: 650;
+    }
+
+    .preview__seed {
+      width: 28px;
+      height: 28px;
+      border-radius: 50% 50% 46% 54%;
+      background: var(--accent);
+      box-shadow: inset 6px 5px 12px rgba(255,255,255,.35);
+      transform: rotate(-18deg);
+    }
+
+    .preview__theme {
+      gap: 4px;
+      padding: 4px;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-pill);
+      background: var(--surface-soft);
+    }
+
+    .preview__theme button {
+      min-height: 36px;
+      padding: 0 15px;
+      border: 0;
+      border-radius: var(--radius-pill);
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: var(--fs-small);
+      cursor: pointer;
+    }
+
+    .preview__theme button[aria-pressed="true"] {
+      background: var(--surface-solid);
+      color: var(--accent-strong);
+      box-shadow: var(--shadow-rest);
+    }
+
+    .preview__hero {
+      max-width: 720px;
+      margin-bottom: var(--space-10);
+    }
+
+    .preview__eyebrow {
+      margin-bottom: var(--space-3);
+      color: var(--accent-strong);
+      font-size: var(--fs-caption);
+      font-weight: 650;
+      letter-spacing: .16em;
+    }
+
+    .preview__hero h1 {
+      margin-bottom: var(--space-4);
+      font-family: var(--font-rounded);
+      font-size: clamp(34px, 3.6vw, 48px);
+      font-weight: 600;
+      line-height: 1.18;
+      letter-spacing: -.02em;
+    }
+
+    .preview__hero p {
+      max-width: 640px;
+      margin-bottom: 0;
+      color: var(--text-secondary);
+    }
+
+    .preview__board {
+      position: relative;
+      overflow: hidden;
+      padding: 68px 36px 36px;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-xl);
+      background: linear-gradient(135deg, var(--accent-soft), var(--surface-muted) 48%, var(--secondary-soft));
+    }
+
+    .preview__board::before {
+      content: "柔光穿过材质，文字保持清晰";
+      position: absolute;
+      top: 22px;
+      left: 36px;
+      color: var(--text-secondary);
+      font-size: var(--fs-caption);
+      letter-spacing: .12em;
+    }
+
+    .preview__orb {
+      position: absolute;
+      pointer-events: none;
+    }
+
+    .preview__orb--sage {
+      top: 74px;
+      left: 9%;
+      width: 240px;
+      height: 240px;
+      border-radius: 46% 54% 62% 38%;
+      background: var(--accent);
+      opacity: .48;
+      transform: rotate(24deg);
+    }
+
+    .preview__orb--rose {
+      right: 14%;
+      bottom: -58px;
+      width: 300px;
+      height: 230px;
+      border-radius: 58% 42% 45% 55%;
+      background: var(--rose-300);
+      opacity: .72;
+      transform: rotate(-16deg);
+    }
+
+    .preview__orb--apricot {
+      top: 34px;
+      left: 46%;
+      width: 170px;
+      height: 170px;
+      border: 28px solid var(--apricot-300);
+      border-radius: 50%;
+      opacity: .72;
+    }
+
+    .preview__line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 1px;
+      background: rgba(255,255,255,.55);
+      transform: rotate(20deg);
+    }
+
+    .preview__grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-5);
+    }
+
+    .preview__specimen {
+      display: flex;
+      min-height: 254px;
+      flex-direction: column;
+      padding: var(--space-6);
+      border-radius: var(--radius-card-lg);
+    }
+
+    .preview__level {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: var(--space-10);
+      color: var(--accent-strong);
+      font-family: var(--font-mono);
+      font-size: var(--fs-caption);
+      font-weight: 650;
+      letter-spacing: .08em;
+    }
+
+    .preview__dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 5px rgba(255,255,255,.2);
+    }
+
+    .preview__specimen h2 {
+      margin-bottom: var(--space-3);
+      font-size: var(--fs-h2);
+      font-weight: 600;
+    }
+
+    .preview__specimen p {
+      margin-bottom: var(--space-6);
+      color: var(--text-secondary);
+      font-size: var(--fs-small);
+    }
+
+    .preview__spec {
+      margin-top: auto;
+      padding-top: var(--space-4);
+      border-top: 1px solid var(--border-soft);
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+
+    .preview__rules {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-8);
+      margin-top: var(--space-8);
+    }
+
+    .preview__rule strong {
+      display: block;
+      margin-bottom: 5px;
+      font-size: var(--fs-small);
+    }
+
+    .preview__rule span {
+      color: var(--text-secondary);
+      font-size: var(--fs-small);
+    }
+
+    .preview__footer {
+      margin-top: var(--space-8);
+      padding-top: var(--space-4);
+      border-top: 1px solid var(--border-soft);
+      color: var(--text-secondary);
+      font-size: var(--fs-caption);
+    }
+
+    @media (max-width: 767px) {
+      .preview {
+        width: min(calc(100% - 36px), var(--content-max));
+        padding: 22px 0 40px;
+      }
+
+      .preview__nav {
+        margin-bottom: var(--space-10);
+      }
+
+      .preview__brand {
+        font-size: 15px;
+      }
+
+      .preview__seed {
+        width: 24px;
+        height: 24px;
+      }
+
+      .preview__theme button {
+        min-height: 34px;
+        padding: 0 11px;
+        font-size: 12px;
+      }
+
+      .preview__hero h1 {
+        max-width: 330px;
+        font-size: 36px;
+      }
+
+      .preview__hero p {
+        font-size: 14px;
+      }
+
+      .preview__board {
+        padding: 56px 16px 16px;
+        border-radius: var(--radius-card-lg);
+      }
+
+      .preview__board::before {
+        top: 19px;
+        left: 20px;
+        letter-spacing: .06em;
+      }
+
+      .preview__grid,
+      .preview__rules {
+        grid-template-columns: 1fr;
+      }
+
+      .preview__grid {
+        gap: var(--space-4);
+      }
+
+      .preview__specimen {
+        min-height: 190px;
+        padding: var(--space-5);
+      }
+
+      .preview__level {
+        margin-bottom: var(--space-5);
+      }
+
+      .preview__specimen h2 {
+        font-size: 20px;
+      }
+
+      .preview__rules {
+        gap: var(--space-4);
+      }
+
+      .preview__orb--sage {
+        left: -30px;
+        width: 190px;
+        height: 190px;
+      }
+
+      .preview__orb--rose {
+        right: -90px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="preview">
+    <nav class="preview__nav" aria-label="预览主题">
+      <div class="preview__brand"><span class="preview__seed" aria-hidden="true"></span>慢慢健康</div>
+      <div class="preview__theme" role="group" aria-label="切换主题">
+        <button type="button" data-theme-choice="green" aria-pressed="true">晨雾绿</button>
+        <button type="button" data-theme-choice="blue" aria-pressed="false">云朵蓝</button>
+      </div>
+    </nav>
+
+    <header class="preview__hero">
+      <div class="preview__eyebrow">CHEALTH · DESIGN FOUNDATION 02</div>
+      <h1>让界面，像晨雾里的玻璃。</h1>
+      <p>模糊只发生在背景，文字、数字与操作始终保持清晰。三级材质对应三种密度，不让“温柔”牺牲可读性。</p>
+    </header>
+
+    <section class="preview__board" aria-label="三级玻璃材质标本">
+      <span class="preview__orb preview__orb--sage" aria-hidden="true"></span>
+      <span class="preview__orb preview__orb--rose" aria-hidden="true"></span>
+      <span class="preview__orb preview__orb--apricot" aria-hidden="true"></span>
+      <span class="preview__line" aria-hidden="true"></span>
+
+      <div class="preview__grid">
+        <article class="glass glass--nav preview__specimen">
+          <div class="preview__level"><span>G1 / NAVIGATION</span><span class="preview__dot" aria-hidden="true"></span></div>
+          <h2>导航玻璃</h2>
+          <p>最轻、最透，让背景色影自然穿过。适合侧栏、吸顶页头和移动端底部导航。</p>
+          <div class="preview__spec">blur 20 → mobile 10</div>
+        </article>
+
+        <article class="glass glass--card preview__specimen">
+          <div class="preview__level"><span>G2 / CONTENT</span><span class="preview__dot" aria-hidden="true"></span></div>
+          <h2>内容玻璃</h2>
+          <p>半透明奶白面与白色内光共同托起内容，适合指数、花园等低密度的视觉主卡。</p>
+          <div class="preview__spec">blur 14 → mobile 10</div>
+        </article>
+
+        <article class="glass glass--solid preview__specimen">
+          <div class="preview__level"><span>G3 / SOLID</span><span class="preview__dot" aria-hidden="true"></span></div>
+          <h2>实心雾面</h2>
+          <p>几乎不透明、不做实时模糊。长列表与密集表单优先使用，稳定、安静，也更节省性能。</p>
+          <div class="preview__spec">blur 0 / opacity 96–97%</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="preview__rules" aria-label="材质使用约束">
+      <div class="preview__rule"><strong>不做无限嵌套</strong><span>G1 与 G2 同屏有主次，不互相套叠。</span></div>
+      <div class="preview__rule"><strong>不让文字变模糊</strong><span>模糊只由背景滤镜承担，正文不参与。</span></div>
+      <div class="preview__rule"><strong>不允许降级后失控</strong><span>减少透明度或不支持滤镜时回退到 G3。</span></div>
+    </section>
+
+    <footer class="preview__footer">Foundation 02 / glass.css · 本页仅渲染材质标本，不包含正式组件</footer>
+  </main>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var buttons = Array.prototype.slice.call(document.querySelectorAll('[data-theme-choice]'));
+      function setTheme(theme) {
+        root.setAttribute('data-theme', theme);
+        buttons.forEach(function (button) {
+          button.setAttribute('aria-pressed', String(button.getAttribute('data-theme-choice') === theme));
+        });
+      }
+      buttons.forEach(function (button) {
+        button.addEventListener('click', function () {
+          setTheme(button.getAttribute('data-theme-choice'));
+        });
+      });
+      var requested = new URLSearchParams(window.location.search).get('theme');
+      if (requested === 'blue' || requested === 'green') setTheme(requested);
+    }());
+  </script>
+</body>
+</html>

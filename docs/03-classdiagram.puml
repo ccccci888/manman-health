@@ -1,0 +1,674 @@
+@startuml
+title 个人慢性病综合健康日志管理系统 — 类图\n49 个类，结构关系对应 03-analysis.md 第 4 节 R01–R66
+
+skinparam defaultFontName "Microsoft YaHei"
+skinparam classFontSize 10
+skinparam classAttributeFontSize 9
+skinparam classStereotypeFontSize 9
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam nodesep 10
+skinparam ranksep 30
+skinparam packageStyle rectangle
+hide empty members
+
+' 类体只列关键属性与主要方法；参数省略处与完整签名见 03-analysis.md 第 3 节。
+' 结构关系（关联/聚合/组合）全部展开；依赖关系按第 4 节分组绘制主要部分，其余见注记。
+
+' ===== 边界类 B（12）：B01–B12 =====
+
+  class "AppShell" as B01 <<边界 应用外壳>> #E0F2FE {
+    - currentRoute : string
+    - theme : string
+    + init() : void
+    + mount(route) : void
+    + renderNav(activeRoute) : void
+    + applyTheme(theme) : void
+    + onDayRollover() : void
+  }
+
+  class "HomeView" as B02 <<边界 首页视图>> #E0F2FE {
+    + render() : void
+    + refresh() : void
+    + onQuickEntry(route) : void
+  }
+
+  class "DiseaseView" as B03 <<边界 慢病视图>> #E0F2FE {
+    + render() : void
+    + openCreate() : void
+    + openEdit(id) : void
+    + archive(id) : void
+  }
+
+  class "SymptomView" as B04 <<边界 症状视图>> #E0F2FE {
+    + render() : void
+    + openForm(logId) : void
+    + remove(id) : void
+  }
+
+  class "DietView" as B05 <<边界 饮食视图>> #E0F2FE {
+    + render() : void
+    + openForm(logId) : void
+    + remove(id) : void
+  }
+
+  class "SleepView" as B06 <<边界 睡眠视图>> #E0F2FE {
+    + render() : void
+    + openForm(logId) : void
+    + remove(id) : void
+    + previewDuration(bedTime, wakeTime) : string
+  }
+
+  class "MedicineView" as B07 <<边界 药品视图>> #E0F2FE {
+    + render() : void
+    + openForm(medicineId) : void
+    + onSearchInput(keyword) : void
+    + onCandidateSelected(item) : void
+    + onImageSelected(file) : void
+    + archive(id) : void
+  }
+
+  class "CheckinPanel" as B08 <<边界 打卡面板>> #E0F2FE {
+    + render(date) : void
+    + toggle(medicineId) : void
+    + submit() : void
+    + showSummary(summary) : void
+  }
+
+  class "HistoryView" as B09 <<边界 历史视图>> #E0F2FE {
+    + render() : void
+    + applyRange(startDate, endDate) : void
+    + showGroups(groups) : void
+    + showEmpty() : void
+  }
+
+  class "SettingsView" as B10 <<边界 设置视图>> #E0F2FE {
+    + render(settings) : void
+    + onThemeChange(theme) : void
+    + onSleepTargetChange(hours) : void
+    + onPlantChange(type) : void
+  }
+
+  class "AboutView" as B11 <<边界 关于视图>> #E0F2FE {
+    + render() : void
+  }
+
+  class "FormDialog" as B12 <<边界 表单弹窗>> #E0F2FE {
+    + open(title, fields) : void
+    + close() : void
+    + showError(field, message) : void
+    + clearErrors() : void
+    + readValues() : object
+    + bindSubmit(handler) : void
+  }
+
+' ===== 控制类 C（14）：C01–C14 =====
+  class "RouterController" as C01 <<控制 路由控制器>> #DCFCE7 {
+    + init() : void
+    + register(route, viewId) : void
+    + navigate(route) : void
+    + resolve(hash) : string
+    + current() : string
+  }
+
+  class "StorageController" as C02 <<控制 存储控制器>> #DCFCE7 {
+    + read(key, fallback) : any
+    + write(key, value) : boolean
+    + ensureDefaults() : void
+    + estimateUsage() : number
+    + snapshot(key) : string
+    + restore(key, snapshot) : void
+  }
+
+  class "DiseaseController" as C03 <<控制 慢病控制器>> #DCFCE7 {
+    + listActive() : Disease[]
+    + listAll() : Disease[]
+    + create(name, tabooTags) : Disease
+    + update(id, name, tabooTags) : Disease
+    + archive(id) : boolean
+    + tabooUnion() : string[]
+    + existsName(name, excludeId) : boolean
+  }
+
+  class "SymptomController" as C04 <<控制 症状控制器>> #DCFCE7 {
+    + listByDate(date) : SymptomLog[]
+    + listByRange(startDate, endDate) : SymptomLog[]
+    + create(...) : SymptomLog
+    + update(...) : SymptomLog
+    + remove(id) : boolean
+    + hasRecordOn(date) : boolean
+  }
+
+  class "DietController" as C05 <<控制 饮食控制器>> #DCFCE7 {
+    + listByDate(date) : DietLog[]
+    + listByRange(startDate, endDate) : DietLog[]
+    + create(...) : DietLog
+    + update(...) : DietLog
+    + remove(id) : boolean
+    + hasRecordOn(date) : boolean
+  }
+
+  class "SleepController" as C06 <<控制 睡眠控制器>> #DCFCE7 {
+    + listByDate(date) : SleepLog[]
+    + listByRange(startDate, endDate) : SleepLog[]
+    + create(...) : SleepLog
+    + update(...) : SleepLog
+    + remove(id) : boolean
+    + calcDuration(bedTime, wakeTime) : number
+    + resolveSleepDate(bedTime) : string
+    + hasRecordOn(date) : boolean
+  }
+
+  class "MedicineController" as C07 <<控制 药品控制器>> #DCFCE7 {
+    + listActive() : Medicine[]
+    + listAll() : Medicine[]
+    + create(...) : Medicine
+    + update(...) : Medicine
+    + setImage(id, file) : Promise(string)
+    + removeImage(id) : Medicine
+    + archive(id) : boolean
+    + existsName(name, excludeId) : boolean
+  }
+
+  class "MedicineSearchController" as C08 <<控制 药品检索控制器>> #DCFCE7 {
+    + loadLibrary(items) : void
+    + search(keyword) : MedicineLibraryItem[]
+    + toDraft(item) : object
+  }
+
+  class "CheckinController" as C09 <<控制 打卡控制器>> #DCFCE7 {
+    + getByDate(date) : CheckinRecord
+    + getOrInitToday() : CheckinRecord
+    + generateItems() : CheckinItem[]
+    + toggle(medicineId, taken) : CheckinRecord
+    + save(record) : boolean
+    + summarize(date) : CheckinSummary
+    + hasTakenOn(date) : boolean
+    + isDateEditable(date) : boolean
+  }
+
+  class "HistoryController" as C10 <<控制 历史控制器>> #DCFCE7 {
+    + query(startDate, endDate) : HistoryGroup[]
+    + validateRange(startDate, endDate) : boolean
+  }
+
+  class "IndexController" as C11 <<控制 指数控制器>> #DCFCE7 {
+    + calcDaily(date) : HealthIndexResult
+    + calcWeekly(date) : WeeklyMetrics
+    + calcStreak(date) : number
+    + levelOf(total) : string
+  }
+
+  class "ChartController" as C12 <<控制 图表控制器>> #DCFCE7 {
+    - chartInstance : object
+    + buildDataset(windowDays) : ChartDataset
+    + render(canvas, dataset) : void
+    + switchWindow(windowDays) : void
+    + destroy() : void
+  }
+
+  class "GardenController" as C13 <<控制 花园控制器>> #DCFCE7 {
+    + getView() : GardenView
+    + settle() : void
+    + onHomeEnter() : void
+    + onLogCreated(type) : void
+    + onCheckinDone() : void
+    + grantForIndex(result) : void
+    + water() : GardenView
+  }
+
+  class "SettingsController" as C14 <<控制 设置控制器>> #DCFCE7 {
+    + get() : Settings
+    + setTheme(theme) : Settings
+    + setSleepTarget(hours) : Settings
+    + setPlantType(type) : Settings
+    + ensureDefaults() : Settings
+  }
+
+' ===== 实体类 E（11）：E01–E11 =====
+  class "Disease" as E01 <<实体 慢性病>> #FEF9C3 {
+    - id : string
+    - name : string
+    - tabooTags : string[]
+    - archived : boolean
+    - createdAt : string
+    + isArchived() : boolean
+    + hasTaboo(tag) : boolean
+    + rename(name) : void
+    + archive() : void
+    + validate() : string[]
+    + toJSON() : object
+    {static} + fromJSON(raw) : Disease
+  }
+
+  class "SymptomLog" as E02 <<实体 症状日志>> #FEF9C3 {
+    - id : string
+    - diseaseId : string
+    - severity : number
+    - description : string
+    - recordedAt : string
+    + belongsTo(date) : boolean
+    + update(...) : void
+    + validate() : string[]
+    + toJSON() : object
+    {static} + fromJSON(raw) : SymptomLog
+  }
+
+  class "DietLog" as E03 <<实体 饮食日志>> #FEF9C3 {
+    - id : string
+    - mealType : string
+    - content : string
+    - note : string
+    - recordedAt : string
+    - tabooTags : string[]
+    + hasTaboo() : boolean
+    + belongsTo(date) : boolean
+    + update(...) : void
+    + validate() : string[]
+    + toJSON() : object
+    {static} + fromJSON(raw) : DietLog
+  }
+
+  class "SleepLog" as E04 <<实体 睡眠日志>> #FEF9C3 {
+    - id : string
+    - bedTime : string
+    - wakeTime : string
+    - sleepDate : string
+    - durationMinutes : number
+    - rating : number
+    - note : string
+    + setDuration(minutes) : void
+    + durationHours() : number
+    + belongsTo(date) : boolean
+    + update(...) : void
+    + validate() : string[]
+    + toJSON() : object
+    {static} + fromJSON(raw) : SleepLog
+  }
+
+  class "Medicine" as E05 <<实体 药品>> #FEF9C3 {
+    - id : string
+    - name : string
+    - dosage : string
+    - frequency : string
+    - imageData : string
+    - archived : boolean
+    - createdAt : string
+    + isArchived() : boolean
+    + hasImage() : boolean
+    + update(...) : void
+    + setImage(imageData) : void
+    + clearImage() : void
+    + archive() : void
+    + validate() : string[]
+    + toJSON() : object
+    {static} + fromJSON(raw) : Medicine
+  }
+
+  class "CheckinRecord" as E06 <<实体 打卡记录>> #FEF9C3 {
+    - id : string
+    - date : string
+    - items : CheckinItem[]
+    + isTaken(medicineId) : boolean
+    + setTaken(medicineId, taken) : void
+    + takenCount() : number
+    + allTaken() : boolean
+    + toSummary() : CheckinSummary
+    + validate() : string[]
+    + toJSON() : object
+    {static} + fromJSON(raw) : CheckinRecord
+  }
+
+  class "CheckinItem" as E07 <<实体 打卡项>> #FEF9C3 {
+    - medicineId : string
+    - taken : boolean
+    + toggle() : void
+    + toJSON() : object
+    {static} + fromJSON(raw) : CheckinItem
+  }
+
+  class "GardenState" as E08 <<实体 花园状态>> #FEF9C3 {
+    - growthPoints : number
+    - water : number
+    - status : string
+    - wiltCount : number
+    - lastSettleDate : string
+    - lastRecordDate : string
+    - lastWaterDate : string
+    - waterCountToday : number
+    - waterStreak : number
+    + stage() : string
+    + applyDailyDecay(days) : void
+    + addWater(amount) : void
+    + addGrowth(points) : void
+    + setStatus(status) : void
+    + canWaterOn(date) : boolean
+    + recordWater(date) : void
+    + resetDailyWaterIfNeeded(date) : void
+    + toJSON() : object
+    {static} + fromJSON(raw) : GardenState
+  }
+
+  class "WaterWallet" as E09 <<实体 水滴账户>> #FEF9C3 {
+    - balance : number
+    - date : string
+    - earnedToday : number
+    - sources : string[]
+    + resetForDate(date) : void
+    + canEarn(source, date) : boolean
+    + earn(amount, source, date) : number
+    + spend(amount) : boolean
+    + toJSON() : object
+    {static} + fromJSON(raw) : WaterWallet
+  }
+
+  class "Settings" as E10 <<实体 系统设置>> #FEF9C3 {
+    - theme : string
+    - sleepTargetHours : number
+    - plantType : string
+    + switchTheme(theme) : void
+    + setSleepTarget(hours) : void
+    + selectPlant(type) : void
+    + validate() : string[]
+    + toJSON() : object
+    {static} + fromJSON(raw) : Settings
+    {static} + defaults() : Settings
+  }
+
+  class "MedicineLibraryItem" as E11 <<实体 药品库条目>> #FEF9C3 {
+    - name : string
+    - aliases : string[]
+    - pinyin : string
+    - initials : string
+    - defaultDosage : string
+    - defaultFrequency : string
+    - category : string
+    + matches(keyword) : boolean
+    + matchScore(keyword) : number
+    + toDraft() : object
+  }
+
+' ===== 值对象 V（6）：V01–V06 =====
+  class "HealthIndexResult" as V01 <<值对象 健康指数结果>> #F3E8FF {
+    - total : number
+    - dietScore : number
+    - tabooScore : number
+    - sleepScore : number
+    - medicationScore : number
+    - level : string
+    - qualified : boolean
+    + isQualified() : boolean
+    + levelLabel() : string
+    + dimensionScores() : number[]
+  }
+
+  class "WeeklyMetrics" as V02 <<值对象 本周指标>> #F3E8FF {
+    - activeDays : number
+    - avgSleepHours : number
+    - avgSeverity : number
+    - medicationAdherenceDays : number
+    + hasData() : boolean
+    + formatSleepHours() : string
+    + formatSeverity() : string
+  }
+
+  class "ChartDataset" as V03 <<值对象 图表数据集>> #F3E8FF {
+    - labels : string[]
+    - sleepSeries : number[]
+    - severitySeries : number[]
+    - indexSeries : number[]
+    + isEmpty() : boolean
+    + pointCount() : number
+  }
+
+  class "HistoryGroup" as V04 <<值对象 历史分组>> #F3E8FF {
+    - date : string
+    - index : HealthIndexResult
+    - checkinSummary : CheckinSummary
+    - records : object[]
+    + recordCount() : number
+    + hasCheckin() : boolean
+  }
+
+  class "CheckinSummary" as V05 <<值对象 打卡摘要>> #F3E8FF {
+    - total : number
+    - takenCount : number
+    - allTaken : boolean
+    + ratio() : number
+    + isComplete() : boolean
+  }
+
+  class "GardenView" as V06 <<值对象 花园视图>> #F3E8FF {
+    - stage : string
+    - condition : string
+    - water : number
+    - growthPercent : number
+    - canWater : boolean
+    - remainingTimesToday : number
+    + statusText() : string
+    + stageLabel() : string
+    + isWilted() : boolean
+  }
+
+' ===== 工具类 U（6）：U01–U06 =====
+  class "Validator" as U01 <<工具 校验器>> #E2E8F0 {
+    + required(value) : boolean
+    + lengthBetween(value, min, max) : boolean
+    + isIntegerInRange(value, min, max) : boolean
+    + notFuture(dateTime) : boolean
+    + isValidRange(startDate, endDate) : boolean
+    + isImageTypeAllowed(mime) : boolean
+    + isSizeAllowed(bytes, limit) : boolean
+    + validate(formType, values) : string[]
+  }
+
+  class "DateUtils" as U02 <<工具 日期工具>> #E2E8F0 {
+    + todayKey() : string
+    + toDateKey(date) : string
+    + weekRange(date) : object
+    + enumerateDays(startDate, endDate) : string[]
+    + diffDays(startDate, endDate) : number
+    + isCrossDay(bedTime, wakeTime) : boolean
+    + combine(dateKey, time) : Date
+    + minutesBetween(bed, wake) : number
+  }
+
+  class "Aggregator" as U03 <<工具 聚合工具>> #E2E8F0 {
+    + groupByDate(records, dateKey) : object
+    + dailyAverage(records, dateKey, valueKey) : object
+    + countByDate(records, dateKey) : object
+    + average(values) : number
+    + sortByTimeDesc(records, timeKey) : object[]
+  }
+
+  class "ImageProcessor" as U04 <<工具 图片处理器>> #E2E8F0 {
+    + validate(file) : boolean
+    + compress(file, maxEdge, quality) : Promise(string)
+    + estimateBytes(base64) : number
+  }
+
+  class "Notifier" as U05 <<工具 通知器>> #E2E8F0 {
+    + toast(message, type) : void
+    + confirm(message) : Promise(boolean)
+    + error(message) : void
+  }
+
+  class "IdGenerator" as U06 <<工具 标识生成器>> #E2E8F0 {
+    + next(prefix) : string
+  }
+
+' ===== 结构关系：关联 / 聚合 / 组合 =====
+
+' R01 唯一双向关联
+B01 "1" -- "1" C01 : R01 导航/路由
+
+' R03 外壳聚合九个路由视图
+B01 "1" o-- "1" B02 : R03
+B01 "1" o-- "1" B03 : R03
+B01 "1" o-- "1" B04 : R03
+B01 "1" o-- "1" B05 : R03
+B01 "1" o-- "1" B06 : R03
+B01 "1" o-- "1" B07 : R03
+B01 "1" o-- "1" B09 : R03
+B01 "1" o-- "1" B10 : R03
+B01 "1" o-- "1" B11 : R03
+
+' R04 全局表单弹窗
+B01 "1" o-- "0..1" B12 : R04
+
+' R06–R16 视图与控制器关联
+B03 "1" -- "1" C03 : R06
+B04 "1" -- "1" C04 : R07
+B05 "1" -- "1" C05 : R08
+B06 "1" -- "1" C06 : R09
+B07 "1" -- "1" C07 : R10
+B07 "1" -- "1" C08 : R11
+B07 "1" -- "1" C09 : R12
+B08 "1" -- "1" C09 : R13
+B09 "1" -- "1" C10 : R14
+B09 "1" -- "0..1" C12 : R15
+B10 "1" -- "1" C14 : R16
+
+' R18–R19 打卡面板嵌入
+B02 "1" o-- "0..1" B08 : R18
+B07 "1" o-- "0..1" B08 : R19
+
+' R22–R31 控制器与实体关联
+C03 "1" -- "0..*" E01 : R22
+C04 "1" -- "0..*" E02 : R23
+C05 "1" -- "0..*" E03 : R24
+C06 "1" -- "0..*" E04 : R25
+C07 "1" -- "0..*" E05 : R26
+C09 "1" -- "0..*" E06 : R27
+C13 "1" -- "1" E08 : R28
+C13 "1" -- "1" E09 : R29
+C14 "1" -- "1" E10 : R30
+C08 "1" -- "0..*" E11 : R31
+
+' R39–R41 实体之间
+E01 "1" -- "0..*" E02 : R39 diseaseId
+E06 "1" *-- "1..*" E07 : R40 组合
+E07 "0..*" -- "1" E05 : R41 medicineId
+
+' R49–R51 历史分组快照
+V04 "1" -- "1" V01 : R49
+V04 "1" -- "0..1" V05 : R50
+V04 "1" -- "0..*" E02 : R51
+V04 "1" -- "0..*" E03 : R51
+V04 "1" -- "0..*" E04 : R51
+
+' ===== 依赖关系：绘制主要部分，其余见注记 =====
+
+' R32 存储唯一入口
+C03 ..> C02 : R32
+C04 ..> C02 : R32
+C05 ..> C02 : R32
+C06 ..> C02 : R32
+C07 ..> C02 : R32
+C09 ..> C02 : R32
+C13 ..> C02 : R32
+C14 ..> C02 : R32
+
+' 控制器之间只读协作
+C04 ..> C03 : R33
+C09 ..> C07 : R34
+C10 ..> C11 : R35
+C12 ..> C11 : R37
+C13 ..> C11 : R38
+
+' 值对象创建与使用
+C11 ..> V01 : R42 «创建»
+C11 ..> V02 : R43 «创建»
+C12 ..> V03 : R44 «创建»
+C10 ..> V04 : R45 «创建»
+C09 ..> V05 : R46 «使用»
+E06 ..> V05 : R48 «创建»
+C13 ..> V06 : R47 «创建»
+
+' 跨层协作
+B01 ..> C14 : R02 主题读取
+B10 ..> B01 : R17
+C01 ..> B02 : R21
+B02 ..> C11 : R05
+
+' 工具类代表依赖
+C03 ..> U01 : R61
+C06 ..> U02 : R62
+C11 ..> U03 : R63
+C07 ..> U04 : R64
+B02 ..> U05 : R65
+C03 ..> U06 : R66
+
+' ===== 注记 =====
+
+note bottom of C02
+  R32：C03–C07、C09、C13、C14 依赖本类读写与回滚；
+  C08、C10、C11、C12 只读，不直接访问存储。
+end note
+
+note right of C01
+  R21：路由注册后调用 B02–B07、B09–B11 的 render；
+  B08 由 B02 或 B07 直接挂载，不参与路由。
+end note
+
+note bottom of B12
+  R20：B03–B07 复用本弹窗的表单渲染、
+  字段错误提示与取值接口。
+end note
+
+note bottom of B02
+  R05：依赖 C04、C05、C06、C09、C11、C13 读取首页数据；
+  R60：渲染 V01、V02、V05、V06。
+end note
+
+note bottom of C10
+  R35：只读依赖 C03–C07、C09、C11。
+  C10、C11、C12 为只读聚合控制类，不写存储。
+end note
+
+note bottom of C11
+  R36：只读依赖 C03–C07、C09、C14。
+end note
+
+note bottom of C12
+  R37：只读依赖 C04、C06、C11。
+end note
+
+note bottom of C13
+  R38：只读依赖 C04、C05、C06、C09、C11、C14。
+end note
+
+note bottom of V04
+  R49–R51：只读快照，持有当日指数、打卡摘要
+  与 E02、E03、E04 的只读引用。
+end note
+
+note bottom of U03
+  R61 U01 ← C03–C07、C09、C10、C14
+  R62 U02 ← C06、C09–C13
+  R63 U03 ← C10–C12
+  R64 U04 ← C07
+  R65 U05 ← B01–B10（B11 不使用）
+  R66 U06 ← C03–C07、C09
+  图中每个工具类只画一条代表依赖。
+end note
+
+legend bottom
+  |= 记法/颜色 |= 含义 |
+  | 蓝色类框 | 边界类 B01–B12 |
+  | 绿色类框 | 控制类 C01–C14 |
+  | 黄色类框 | 实体类 E01–E11 |
+  | 紫色类框 | 值对象 V01–V06 |
+  | 灰色类框 | 工具类 U01–U06 |
+  | 实线 | 关联 |
+  | 空心菱形 | 聚合 |
+  | 实心菱形 | 组合 |
+  | 虚线箭头 | 依赖 |
+  | «创建» / «使用» | 依赖语义 |
+  R52 B03→E01；R53 B04→E02；R54 B05→E03；R55 B06→E04
+  R56 B07→E05/E11；R57 B08→E06/E07/V05；R58 B09→V04；R59 B10→E10
+  R60 B02→V01/V02/V05/V06
+  以上视图读取依赖未逐条绘制；完整明细见 03-analysis.md 第 3、4 节。
+endlegend
+
+@enduml

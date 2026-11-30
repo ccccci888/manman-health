@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="760" viewBox="0 0 1080 760">
+<rect width="1080" height="760" fill="#FFFFFF"/>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#0EA5E9"/></marker><marker id="aro" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#0EA5E9" stroke-width="1.4" stroke-linecap="round"/></marker><marker id="aroS" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M 9 1 L 1 5 L 9 9" fill="none" stroke="#0EA5E9" stroke-width="1.4" stroke-linecap="round"/></marker></defs>
+<text x="540" y="26" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="16" font-weight="600" fill="#0F172A" text-anchor="middle">图 5-1  实体关系图</text>
+<g transform="translate(0,40)">
+<text x="30.0" y="56.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="9.5" font-weight="normal" fill="#64748B" text-anchor="start">实体 11 个 · 存储实体 10 个 · 结构关系 3 条（2 条外键关联 + 1 条组合）</text>
+<rect x="18.0" y="486.0" width="1044.0" height="182.0" rx="8" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="30.0" y="654.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="9.5" font-weight="normal" fill="#64748B" text-anchor="start">单例与只读数据：三个单例与一个只读库，彼此无直接引用，由 C13 / C08 在内存中协同</text>
+<rect x="30.0" y="78.0" width="228.0" height="138.0" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1"/>
+<rect x="30.0" y="78.0" width="228.0" height="40.0" rx="4" fill="#F0F9FF" stroke="#94A3B8" stroke-width="1"/>
+<rect x="30.0" y="112.0" width="228.0" height="6.0" rx="0" fill="#F0F9FF" stroke="none" stroke-width="1"/>
+<path d="M 30.0 118.0 L 258.0 118.0" fill="none" stroke="#94A3B8" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="40.0" y="95.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="11.5" font-weight="700" fill="#0F172A" text-anchor="start">慢性病</text>
+<text x="40.0" y="110.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="normal" fill="#64748B" text-anchor="start" letter-spacing="0.2">DISEASE</text>
+<text x="39.0" y="130.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="9.5" font-weight="normal" fill="#0F172A" text-anchor="start">id</text>
+<text x="150.0" y="130.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="normal" fill="#64748B" text-anchor="start">string</text>
+<text x="249.0" y="130.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="700" fill="#0369A1" text-anchor="end">PK</text>
+<text x="39.0" y="148.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="9.5" font-weight="normal" fill="#0F172A" text-anchor="start">name</text>
+<text x="150.0" y="148.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="normal" fill="#64748B" text-anchor="start">string</text>
+<text x="249.0" y="148.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="normal" fill="#64748B" text-anchor="end">1–20 字</text>
+<text x="39.0" y="166.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="9.5" font-weight="normal" fill="#0F172A" text-anchor="start">tabooTags</text>
+<text x="150.0" y="166.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="normal" fill="#64748B" text-anchor="start">string[]</text>
+<text x="249.0" y="166.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="normal" fill="#64748B" text-anchor="end">0–10 个</text>
+<text x="39.0" y="184.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="9.5" font-weight="normal" fill="#0F172A" text-anchor="start">archived</text>
+<text x="150.0" y="184.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="normal" fill="#64748B" text-anchor="start">boolean</text>
+<text x="39.0" y="202.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="9.5" font-weight="normal" fill="#0F172A" text-anchor="start">createdAt</text>
+<text x="150.0" y="202.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="normal" fill="#64748B" text-anchor="start">datetime</text>
+<rect x="294.0" y="78.0" width="228.0" height="138.0" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1"/>
+<rect x="294.0" y="78.0" width="228.0" height="40.0" rx="4" fill="#F0F9FF" stroke="#94A3B8" stroke-width="1"/>
+<rect x="294.0" y="112.0" width="228.0" height="6.0" rx="0" fill="#F0F9FF" stroke="none" stroke-width="1"/>
+<path d="M 294.0 118.0 L 522.0 118.0" fill="none" stroke="#94A3B8" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="304.0" y="95.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="11.5" font-weight="700" fill="#0F172A" text-anchor="start">症状日志</text>
+<text x="304.0" y="110.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="normal" fill="#64748B" text-anchor="start" letter-spacing="0.2">SYMPTOM_LOG</text>
+<text x="303.0" y="130.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="9.5" font-weight="normal" fill="#0F172A" text-anchor="start">id</text>
+<text x="414.0" y="130.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="normal" fill="#64748B" text-anchor="start">string</text>
+<text x="513.0" y="130.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="700" fill="#0369A1" text-anchor="end">PK</text>
+<text x="303.0" y="148.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="9.5" font-weight="normal" fill="#0F172A" text-anchor="start">diseaseId</text>
+<text x="414.0" y="148.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="normal" fill="#64748B" text-anchor="start">string</text>
+<text x="513.0" y="148.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="700" fill="#0369A1" text-anchor="end">FK</text>
+<text x="303.0" y="166.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="9.5" font-weight="normal" fill="#0F172A" text-anchor="start">severity</text>
+<text x="414.0" y="166.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="normal" fill="#64748B" text-anchor="start">number</text>
+<text x="513.0" y="166.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="normal" fill="#64748B" text-anchor="end">1–10</text>
+<text x="303.0" y="184.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="9.5" font-weight="normal" fill="#0F172A" text-anchor="start">description</text>
+<text x="414.0" y="184.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="normal" fill="#64748B" text-anchor="start">string</text>
+<text x="513.0" y="184.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="normal" fill="#64748B" text-anchor="end">1–50 字</text>
+<text x="303.0" y="202.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="9.5" font-weight="normal" fill="#0F172A" text-anchor="start">recordedAt</text>
+<text x="414.0" y="202.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="normal" fill="#64748B" text-anchor="start">datetime</text>
+<rect x="558.0" y="78.0" width="228.0" height="138.0" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1"/>
+<rect x="558.0" y="78.0" width="228.0" height="40.0" rx="4" fill="#F0F9FF" stroke="#94A3B8" stroke-width="1"/>
+<rect x="558.0" y="112.0" width="228.0" height="6.0" rx="0" fill="#F0F9FF" stroke="none" stroke-width="1"/>
+<path d="M 558.0 118.0 L 786.0 118.0" fill="none" stroke="#94A3B8" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="568.0" y="95.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="11.5" font-weight="700" fill="#0F172A" text-anchor="start">饮食日志</text>
+<text x="568.0" y="110.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="normal" fill="#64748B" text-anchor="start" letter-spacing="0.2">DIET_LOG</text>
+<text x="567.0" y="130.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="9.5" font-weight="normal" fill="#0F172A" text-anchor="start">id</text>
+<text x="678.0" y="130.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="normal" fill="#64748B" text-anchor="start">string</text>
+<text x="777.0" y="130.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="700" fill="#0369A1" text-anchor="end">PK</text>
+<text x="567.0" y="148.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="9.5" font-weight="normal" fill="#0F172A" text-anchor="start">mealType</text>
+<text x="678.0" y="148.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="normal" fill="#64748B" text-anchor="start">string</text>
+<text x="777.0" y="148.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="normal" fill="#64748B" text-anchor="end">4 值</text>
+<text x="567.0" y="166.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="9.5" font-weight="normal" fill="#0F172A" text-anchor="start">content</text>
+<text x="678.0" y="166.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="normal" fill="#64748B" text-anchor="start">string</text>
+<text x="777.0" y="166.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="normal" fill="#64748B" text-anchor="end">1–50 字</text>
+<text x="567.0" y="184.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="9.5" font-weight="normal" fill="#0F172A" text-anchor="start">recordedAt</text>
+<text x="678.0" y="184.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="normal" fill="#64748B" text-anchor="start">datetime</text>
+<text x="567.0" y="202.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="9.5" font-weight="normal" fill="#0F172A" text-anchor="start">tabooTags</text>
+<text x="678.0" y="202.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="normal" fill="#64748B" text-anchor="start">string[]</text>
+<text x="777.0" y="202.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="normal" fill="#64748B" text-anchor="end">快照</text>
+<rect x="822.0" y="78.0" width="228.0" height="156.0" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1"/>
+<rect x="822.0" y="78.0" width="228.0" height="40.0" rx="4" fill="#F0F9FF" stroke="#94A3B8" stroke-width="1"/>
+<rect x="822.0" y="112.0" width="228.0" height="6.0" rx="0" fill="#F0F9FF" stroke="none" stroke-width="1"/>
+<path d="M 822.0 118.0 L 1050.0 118.0" fill="none" stroke="#94A3B8" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="832.0" y="95.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="11.5" font-weight="700" fill="#0F172A" text-anchor="start">睡眠日志</text>
+<text x="832.0" y="110.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="normal" fill="#64748B" text-anchor="start" letter-spacing="0.2">SLEEP_LOG</text>
+<text x="831.0" y="130.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="9.5" font-weight="normal" fill="#0F172A" text-anchor="start">id</text>
+<text x="942.0" y="130.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="normal" fill="#64748B" text-anchor="start">string</text>
+<text x="1041.0" y="130.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="700" fill="#0369A1" text-anchor="end">PK</text>
+<text x="831.0" y="148.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="9.5" font-weight="normal" fill="#0F172A" text-anchor="start">bedTime</text>
+<text x="942.0" y="148.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="normal" fill="#64748B" text-anchor="start">datetime</text>
+<text x="831.0" y="166.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="9.5" font-weight="normal" fill="#0F172A" text-anchor="start">wakeTime</text>
+<text x="942.0" y="166.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="normal" fill="#64748B" text-anchor="start">datetime</text>
+<text x="831.0" y="184.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="9.5" font-weight="normal" fill="#0F172A" text-anchor="start">sleepDate</text>
+<text x="942.0" y="184.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="normal" fill="#64748B" text-anchor="start">date</text>
+<text x="1041.0" y="184.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="normal" fill="#64748B" text-anchor="end">归属日</text>
+<text x="831.0" y="202.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="9.5" font-weight="normal" fill="#0F172A" text-anchor="start">durationMinutes</text>
+<text x="942.0" y="202.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="normal" fill="#64748B" text-anchor="start">number</text>
+<text x="1041.0" y="202.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="normal" fill="#64748B" text-anchor="end">0–2879</text>
+<text x="831.0" y="220.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="9.5" font-weight="normal" fill="#0F172A" text-anchor="start">rating</text>
+<text x="942.0" y="220.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="normal" fill="#64748B" text-anchor="start">number</text>
+<text x="1041.0" y="220.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="normal" fill="#64748B" text-anchor="end">1–5</text>
+<rect x="30.0" y="300.0" width="228.0" height="156.0" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1"/>
+<rect x="30.0" y="300.0" width="228.0" height="40.0" rx="4" fill="#F0F9FF" stroke="#94A3B8" stroke-width="1"/>
+<rect x="30.0" y="334.0" width="228.0" height="6.0" rx="0" fill="#F0F9FF" stroke="none" stroke-width="1"/>
+<path d="M 30.0 340.0 L 258.0 340.0" fill="none" stroke="#94A3B8" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="40.0" y="317.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="11.5" font-weight="700" fill="#0F172A" text-anchor="start">药品</text>
+<text x="40.0" y="332.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="normal" fill="#64748B" text-anchor="start" letter-spacing="0.2">MEDICINE</text>
+<text x="39.0" y="352.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="9.5" font-weight="normal" fill="#0F172A" text-anchor="start">id</text>
+<text x="150.0" y="352.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="normal" fill="#64748B" text-anchor="start">string</text>
+<text x="249.0" y="352.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="700" fill="#0369A1" text-anchor="end">PK</text>
+<text x="39.0" y="370.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="9.5" font-weight="normal" fill="#0F172A" text-anchor="start">name</text>
+<text x="150.0" y="370.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="normal" fill="#64748B" text-anchor="start">string</text>
+<text x="249.0" y="370.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="normal" fill="#64748B" text-anchor="end">1–20 字</text>
+<text x="39.0" y="388.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="9.5" font-weight="normal" fill="#0F172A" text-anchor="start">dosage</text>
+<text x="150.0" y="388.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="normal" fill="#64748B" text-anchor="start">string</text>
+<text x="249.0" y="388.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="normal" fill="#64748B" text-anchor="end">1–20 字</text>
+<text x="39.0" y="406.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="9.5" font-weight="normal" fill="#0F172A" text-anchor="start">frequency</text>
+<text x="150.0" y="406.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="normal" fill="#64748B" text-anchor="start">string</text>
+<text x="249.0" y="406.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="normal" fill="#64748B" text-anchor="end">1–20 字</text>
+<text x="39.0" y="424.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="9.5" font-weight="normal" fill="#0F172A" text-anchor="start">imageData</text>
+<text x="150.0" y="424.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="normal" fill="#64748B" text-anchor="start">string|null</text>
+<text x="249.0" y="424.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="normal" fill="#64748B" text-anchor="end">≤100KB</text>
+<text x="39.0" y="442.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="9.5" font-weight="normal" fill="#0F172A" text-anchor="start">archived</text>
+<text x="150.0" y="442.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="normal" fill="#64748B" text-anchor="start">boolean</text>
+<rect x="294.0" y="300.0" width="228.0" height="84.0" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1"/>
+<rect x="294.0" y="300.0" width="228.0" height="40.0" rx="4" fill="#F0F9FF" stroke="#94A3B8" stroke-width="1"/>
+<rect x="294.0" y="334.0" width="228.0" height="6.0" rx="0" fill="#F0F9FF" stroke="none" stroke-width="1"/>
+<path d="M 294.0 340.0 L 522.0 340.0" fill="none" stroke="#94A3B8" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="304.0" y="317.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="11.5" font-weight="700" fill="#0F172A" text-anchor="start">打卡项</text>
+<text x="304.0" y="332.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="normal" fill="#64748B" text-anchor="start" letter-spacing="0.2">CHECKIN_ITEM</text>
+<text x="303.0" y="352.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="9.5" font-weight="normal" fill="#0F172A" text-anchor="start">medicineId</text>
+<text x="414.0" y="352.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="normal" fill="#64748B" text-anchor="start">string</text>
+<text x="513.0" y="352.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="700" fill="#0369A1" text-anchor="end">FK</text>
+<text x="303.0" y="370.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="9.5" font-weight="normal" fill="#0F172A" text-anchor="start">taken</text>
+<text x="414.0" y="370.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="normal" fill="#64748B" text-anchor="start">boolean</text>
+<rect x="558.0" y="300.0" width="228.0" height="102.0" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1"/>
+<rect x="558.0" y="300.0" width="228.0" height="40.0" rx="4" fill="#F0F9FF" stroke="#94A3B8" stroke-width="1"/>
+<rect x="558.0" y="334.0" width="228.0" height="6.0" rx="0" fill="#F0F9FF" stroke="none" stroke-width="1"/>
+<path d="M 558.0 340.0 L 786.0 340.0" fill="none" stroke="#94A3B8" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="568.0" y="317.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="11.5" font-weight="700" fill="#0F172A" text-anchor="start">打卡记录</text>
+<text x="568.0" y="332.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="normal" fill="#64748B" text-anchor="start" letter-spacing="0.2">CHECKIN_RECORD</text>
+<text x="567.0" y="352.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="9.5" font-weight="normal" fill="#0F172A" text-anchor="start">id</text>
+<text x="678.0" y="352.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="normal" fill="#64748B" text-anchor="start">string</text>
+<text x="777.0" y="352.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="700" fill="#0369A1" text-anchor="end">PK</text>
+<text x="567.0" y="370.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="9.5" font-weight="normal" fill="#0F172A" text-anchor="start">date</text>
+<text x="678.0" y="370.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="normal" fill="#64748B" text-anchor="start">date</text>
+<text x="777.0" y="370.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="normal" fill="#64748B" text-anchor="end">全库唯一</text>
+<text x="567.0" y="388.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="9.5" font-weight="normal" fill="#0F172A" text-anchor="start">items</text>
+<text x="678.0" y="388.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="normal" fill="#64748B" text-anchor="start">CheckinItem[]</text>
+<text x="777.0" y="388.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="normal" fill="#64748B" text-anchor="end">1..*</text>
+<rect x="30.0" y="500.0" width="228.0" height="138.0" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1"/>
+<rect x="30.0" y="500.0" width="228.0" height="40.0" rx="4" fill="#F0F9FF" stroke="#94A3B8" stroke-width="1"/>
+<rect x="30.0" y="534.0" width="228.0" height="6.0" rx="0" fill="#F0F9FF" stroke="none" stroke-width="1"/>
+<path d="M 30.0 540.0 L 258.0 540.0" fill="none" stroke="#94A3B8" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="40.0" y="517.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="11.5" font-weight="700" fill="#0F172A" text-anchor="start">花园状态</text>
+<text x="40.0" y="532.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="normal" fill="#64748B" text-anchor="start" letter-spacing="0.2">GARDEN_STATE</text>
+<text x="39.0" y="552.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="9.5" font-weight="normal" fill="#0F172A" text-anchor="start">growthPoints</text>
+<text x="150.0" y="552.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="normal" fill="#64748B" text-anchor="start">number</text>
+<text x="249.0" y="552.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="normal" fill="#64748B" text-anchor="end">≥0</text>
+<text x="39.0" y="570.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="9.5" font-weight="normal" fill="#0F172A" text-anchor="start">water</text>
+<text x="150.0" y="570.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="normal" fill="#64748B" text-anchor="start">number</text>
+<text x="249.0" y="570.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="normal" fill="#64748B" text-anchor="end">0–100</text>
+<text x="39.0" y="588.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="9.5" font-weight="normal" fill="#0F172A" text-anchor="start">status</text>
+<text x="150.0" y="588.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="normal" fill="#64748B" text-anchor="start">string</text>
+<text x="249.0" y="588.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="normal" fill="#64748B" text-anchor="end">4 值</text>
+<text x="39.0" y="606.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="9.5" font-weight="normal" fill="#0F172A" text-anchor="start">wiltCount</text>
+<text x="150.0" y="606.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="normal" fill="#64748B" text-anchor="start">number</text>
+<text x="249.0" y="606.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="normal" fill="#64748B" text-anchor="end">≥0</text>
+<text x="39.0" y="624.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="9.5" font-weight="normal" fill="#0F172A" text-anchor="start">lastSettleDate</text>
+<text x="150.0" y="624.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="normal" fill="#64748B" text-anchor="start">date</text>
+<rect x="294.0" y="500.0" width="228.0" height="120.0" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1"/>
+<rect x="294.0" y="500.0" width="228.0" height="40.0" rx="4" fill="#F0F9FF" stroke="#94A3B8" stroke-width="1"/>
+<rect x="294.0" y="534.0" width="228.0" height="6.0" rx="0" fill="#F0F9FF" stroke="none" stroke-width="1"/>
+<path d="M 294.0 540.0 L 522.0 540.0" fill="none" stroke="#94A3B8" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="304.0" y="517.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="11.5" font-weight="700" fill="#0F172A" text-anchor="start">水滴账户</text>
+<text x="304.0" y="532.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="normal" fill="#64748B" text-anchor="start" letter-spacing="0.2">WATER_WALLET</text>
+<text x="303.0" y="552.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="9.5" font-weight="normal" fill="#0F172A" text-anchor="start">balance</text>
+<text x="414.0" y="552.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="normal" fill="#64748B" text-anchor="start">number</text>
+<text x="513.0" y="552.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="normal" fill="#64748B" text-anchor="end">0–30</text>
+<text x="303.0" y="570.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="9.5" font-weight="normal" fill="#0F172A" text-anchor="start">date</text>
+<text x="414.0" y="570.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="normal" fill="#64748B" text-anchor="start">date</text>
+<text x="303.0" y="588.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="9.5" font-weight="normal" fill="#0F172A" text-anchor="start">earnedToday</text>
+<text x="414.0" y="588.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="normal" fill="#64748B" text-anchor="start">number</text>
+<text x="513.0" y="588.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="normal" fill="#64748B" text-anchor="end">0–7</text>
+<text x="303.0" y="606.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="9.5" font-weight="normal" fill="#0F172A" text-anchor="start">sources</text>
+<text x="414.0" y="606.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="normal" fill="#64748B" text-anchor="start">string[]</text>
+<text x="513.0" y="606.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="normal" fill="#64748B" text-anchor="end">去重</text>
+<rect x="558.0" y="500.0" width="228.0" height="102.0" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1"/>
+<rect x="558.0" y="500.0" width="228.0" height="40.0" rx="4" fill="#F0F9FF" stroke="#94A3B8" stroke-width="1"/>
+<rect x="558.0" y="534.0" width="228.0" height="6.0" rx="0" fill="#F0F9FF" stroke="none" stroke-width="1"/>
+<path d="M 558.0 540.0 L 786.0 540.0" fill="none" stroke="#94A3B8" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="568.0" y="517.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="11.5" font-weight="700" fill="#0F172A" text-anchor="start">系统设置</text>
+<text x="568.0" y="532.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="normal" fill="#64748B" text-anchor="start" letter-spacing="0.2">SETTINGS</text>
+<text x="567.0" y="552.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="9.5" font-weight="normal" fill="#0F172A" text-anchor="start">theme</text>
+<text x="678.0" y="552.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="normal" fill="#64748B" text-anchor="start">string</text>
+<text x="777.0" y="552.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="normal" fill="#64748B" text-anchor="end">2 值</text>
+<text x="567.0" y="570.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="9.5" font-weight="normal" fill="#0F172A" text-anchor="start">sleepTargetHours</text>
+<text x="678.0" y="570.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="normal" fill="#64748B" text-anchor="start">number</text>
+<text x="777.0" y="570.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="normal" fill="#64748B" text-anchor="end">0.5–14</text>
+<text x="567.0" y="588.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="9.5" font-weight="normal" fill="#0F172A" text-anchor="start">plantType</text>
+<text x="678.0" y="588.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="normal" fill="#64748B" text-anchor="start">string</text>
+<text x="777.0" y="588.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="normal" fill="#64748B" text-anchor="end">5 值</text>
+<rect x="822.0" y="500.0" width="228.0" height="138.0" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1"/>
+<rect x="822.0" y="500.0" width="228.0" height="40.0" rx="4" fill="#F0F9FF" stroke="#94A3B8" stroke-width="1"/>
+<rect x="822.0" y="534.0" width="228.0" height="6.0" rx="0" fill="#F0F9FF" stroke="none" stroke-width="1"/>
+<path d="M 822.0 540.0 L 1050.0 540.0" fill="none" stroke="#94A3B8" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="832.0" y="517.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="11.5" font-weight="700" fill="#0F172A" text-anchor="start">药品库条目</text>
+<text x="832.0" y="532.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="normal" fill="#64748B" text-anchor="start" letter-spacing="0.2">MEDICINE_LIBRARY_ITEM</text>
+<text x="831.0" y="552.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="9.5" font-weight="normal" fill="#0F172A" text-anchor="start">name</text>
+<text x="942.0" y="552.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="normal" fill="#64748B" text-anchor="start">string</text>
+<text x="1041.0" y="552.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="normal" fill="#64748B" text-anchor="end">库内唯一</text>
+<text x="831.0" y="570.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="9.5" font-weight="normal" fill="#0F172A" text-anchor="start">aliases</text>
+<text x="942.0" y="570.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="normal" fill="#64748B" text-anchor="start">string[]</text>
+<text x="831.0" y="588.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="9.5" font-weight="normal" fill="#0F172A" text-anchor="start">pinyin</text>
+<text x="942.0" y="588.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="normal" fill="#64748B" text-anchor="start">string</text>
+<text x="1041.0" y="588.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="normal" fill="#64748B" text-anchor="end">全拼</text>
+<text x="831.0" y="606.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="9.5" font-weight="normal" fill="#0F172A" text-anchor="start">initials</text>
+<text x="942.0" y="606.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="normal" fill="#64748B" text-anchor="start">string</text>
+<text x="1041.0" y="606.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="normal" fill="#64748B" text-anchor="end">首字母</text>
+<text x="831.0" y="624.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="9.5" font-weight="normal" fill="#0F172A" text-anchor="start">defaultDosage</text>
+<text x="942.0" y="624.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="normal" fill="#64748B" text-anchor="start">string</text>
+<path d="M 258.0 174.0 L 285.0 174.0" fill="none" stroke="#0EA5E9" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 285.0 167.0 L 294.0 174.0" fill="none" stroke="#0EA5E9" stroke-width="1.0" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 285.0 174.0 L 294.0 174.0" fill="none" stroke="#0EA5E9" stroke-width="1.0" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 285.0 181.0 L 294.0 174.0" fill="none" stroke="#0EA5E9" stroke-width="1.0" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="263.0" y="168.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="normal" fill="#0369A1" text-anchor="start">1</text>
+<text x="280.0" y="168.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="normal" fill="#0369A1" text-anchor="start">N</text>
+<path d="M 258.0 336.0 L 285.0 336.0" fill="none" stroke="#0EA5E9" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 285.0 329.0 L 294.0 336.0" fill="none" stroke="#0EA5E9" stroke-width="1.0" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 285.0 336.0 L 294.0 336.0" fill="none" stroke="#0EA5E9" stroke-width="1.0" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 285.0 343.0 L 294.0 336.0" fill="none" stroke="#0EA5E9" stroke-width="1.0" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="263.0" y="330.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="normal" fill="#0369A1" text-anchor="start">1</text>
+<text x="280.0" y="330.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="normal" fill="#0369A1" text-anchor="start">N</text>
+<path d="M 558.0 380.0 L 531.0 380.0" fill="none" stroke="#0EA5E9" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 531.0 373.0 L 522.0 380.0" fill="none" stroke="#0EA5E9" stroke-width="1.0" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 531.0 380.0 L 522.0 380.0" fill="none" stroke="#0EA5E9" stroke-width="1.0" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 531.0 387.0 L 522.0 380.0" fill="none" stroke="#0EA5E9" stroke-width="1.0" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="548.0" y="374.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="normal" fill="#0369A1" text-anchor="end">1</text>
+<text x="535.0" y="374.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="8.5" font-weight="normal" fill="#0369A1" text-anchor="start">N</text>
+<text x="30.0" y="700.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="9" font-weight="normal" fill="#64748B" text-anchor="start">1—N 标在连线两端；PK / FK 标在字段行右端。E03.tabooTags 与 E01 为逻辑对应、非外键，E11 与 E05 亦无持久外键，故不画线（见 5.1 关系清单）。</text>
+</g>
+</svg>

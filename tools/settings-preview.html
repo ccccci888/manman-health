@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="green">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>CHealth · 设置预览</title>
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/background.css">
+  <link rel="stylesheet" href="../css/glass.css">
+  <link rel="stylesheet" href="../css/shell.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/settings.css">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v9a2 2 0 0 1-2 2h-4v-7H9v7H5a2 2 0 0 1-2-2Z"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></symbol>
+    <symbol id="i-bowl" viewBox="0 0 24 24"><path d="M3 11h18a9 9 0 0 1-18 0Z"/><path d="M8 7c0-2 2-2 2-4m3 4c0-2 2-2 2-4m3 4c0-2 2-2 2-4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></symbol>
+    <symbol id="i-pill" viewBox="0 0 24 24"><path d="m10.5 4.5 9 9a5 5 0 0 1-7 7l-8-8a5 5 0 0 1 7-7Z"/><path d="m8.5 16.5 7-7"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-2.8 2.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2h-4V21a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L4.2 17l.1-.1a1.7 1.7 0 0 0 .3-1.9A1.7 1.7 0 0 0 3 14H2.8v-4H3a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9L4.2 7 7 4.2l.1.1A1.7 1.7 0 0 0 9 4.6 1.7 1.7 0 0 0 10 3v-.2h4V3a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1L19.8 7l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.2v4H21a1.7 1.7 0 0 0-1.6 1Z"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10h.01"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h15"/><path d="m13 6 6 6-6 6"/></symbol>
+    <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 2 2 0 0 0 1.6-3.2 2 2 0 0 1 1.6-3.2H18a3 3 0 0 0 3-3A9 9 0 0 0 12 3Z"/><circle cx="8" cy="10" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="16" cy="10" r="1"/></symbol>
+    <symbol id="i-bed" viewBox="0 0 24 24"><path d="M3 18v-7h13a4 4 0 0 1 4 4v3"/><path d="M3 11V7"/><path d="M3 18h18"/><circle cx="7.5" cy="9" r="1.6"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M4 20c0-9 6-15 16-16 1 10-5 16-16 16Z"/><path d="M4 20C8 15 12 12 17 10"/></symbol>
+    <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/><path d="M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M4 20h16"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 20V9"/><path d="m7 13 5-5 5 5"/><path d="M4 4h16"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M9 7V5h6v2"/><path d="M6 7l1 13h10l1-13"/><path d="M10 11v6M14 11v6"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 4.4 3 7.8 7 9 4-1.2 7-4.6 7-9V6Z"/><path d="m9 12 2 2 4-4"/></symbol>
+  </svg>
+
+  <div class="shell">
+    <aside class="shell__sidebar glass glass--nav" aria-label="桌面主导航">
+      <a class="shell__brand" href="#home" data-preview-only><span class="shell__brand-mark" aria-hidden="true"></span><span class="shell__brand-text">慢慢健康</span></a>
+      <nav class="shell__nav">
+        <div class="shell__nav-group"><span class="shell__nav-label">日常记录</span>
+          <a class="shell__nav-item" href="#home" data-label="首页" data-preview-only><svg class="shell__icon"><use href="#i-home"/></svg><span class="shell__nav-text">首页</span></a>
+          <a class="shell__nav-item" href="#symptom" data-label="症状" data-preview-only><svg class="shell__icon"><use href="#i-heart"/></svg><span class="shell__nav-text">症状</span></a>
+          <a class="shell__nav-item" href="#diet" data-label="饮食" data-preview-only><svg class="shell__icon"><use href="#i-bowl"/></svg><span class="shell__nav-text">饮食</span></a>
+          <a class="shell__nav-item" href="#sleep" data-label="睡眠" data-preview-only><svg class="shell__icon"><use href="#i-moon"/></svg><span class="shell__nav-text">睡眠</span></a>
+          <a class="shell__nav-item" href="#history" data-label="历史" data-preview-only><svg class="shell__icon"><use href="#i-clock"/></svg><span class="shell__nav-text">历史</span></a>
+        </div>
+        <div class="shell__nav-group"><span class="shell__nav-label">健康档案</span>
+          <a class="shell__nav-item" href="#disease" data-label="慢病" data-preview-only><svg class="shell__icon"><use href="#i-folder"/></svg><span class="shell__nav-text">慢病</span></a>
+          <a class="shell__nav-item" href="#medicine" data-label="药品" data-preview-only><svg class="shell__icon"><use href="#i-pill"/></svg><span class="shell__nav-text">药品</span></a>
+        </div>
+        <div class="shell__nav-group"><span class="shell__nav-label">系统</span>
+          <a class="shell__nav-item is-active" href="#settings" data-label="设置" aria-current="page"><svg class="shell__icon"><use href="#i-settings"/></svg><span class="shell__nav-text">设置</span></a>
+          <a class="shell__nav-item" href="#about" data-label="关于" data-preview-only><svg class="shell__icon"><use href="#i-info"/></svg><span class="shell__nav-text">关于</span></a>
+        </div>
+      </nav>
+      <div class="shell__sidebar-footer"><span class="shell__local-dot" aria-hidden="true"></span><span class="shell__sidebar-footer-text">记录只保存在这台设备</span></div>
+    </aside>
+
+    <main class="shell__main">
+      <header class="shell__topbar glass glass--nav">
+        <div><h2 class="shell__topbar-title">设置</h2><span class="shell__topbar-subtitle">只影响这台设备上的显示与计算</span></div>
+        <div class="shell__topbar-actions"><span class="shell__date"><svg class="shell__icon" style="width:16px;height:16px"><use href="#i-calendar"/></svg><span>2026年11月1日 · 周日</span></span><button class="shell__theme" type="button" data-theme-toggle>切换主题</button></div>
+      </header>
+      <header class="shell__mobile-topbar glass glass--nav">
+        <a class="shell__brand" href="#settings"><span class="shell__brand-mark" aria-hidden="true"></span><span class="shell__brand-text">设置</span></a>
+        <button class="shell__theme" type="button" data-theme-toggle>换主题</button>
+      </header>
+
+      <div class="shell__content settings-page">
+        <section class="settings-hero">
+          <div>
+            <div class="settings-hero__eyebrow">MAKE IT YOURS</div>
+            <h1>调成你喜欢的样子</h1>
+            <p>颜色、目标、植物，都可以按自己的节奏来。改完立刻生效，不用重启，也不会上传到别处。</p>
+          </div>
+          <span class="settings-hero__note">改动即时生效</span>
+        </section>
+
+        <div class="settings-layout">
+          <div class="settings-main">
+            <!-- 1 外观 -->
+            <section class="settings-card glass glass--solid" aria-labelledby="appearance-title">
+              <div class="settings-card__head">
+                <span class="settings-card__icon" aria-hidden="true"><svg class="btn__icon"><use href="#i-palette"/></svg></span>
+                <div class="settings-card__titles">
+                  <h2 class="settings-card__title" id="appearance-title">外观</h2>
+                  <p class="settings-card__desc">两套低饱和主题，正文对比度都<span class="nowrap">不低于 4.5:1</span>。</p>
+                </div>
+              </div>
+
+              <div class="theme-picker" role="group" aria-labelledby="appearance-title">
+                <button class="theme-option" type="button" data-theme-set="green" aria-pressed="true">
+                  <span class="theme-option__preview" data-preview="green" aria-hidden="true">
+                    <span class="theme-option__nav"><i></i><i></i><i></i><i></i></span>
+                    <span class="theme-option__body">
+                      <span class="theme-option__row"><span class="theme-option__dot"></span><span class="theme-option__line theme-option__line--wide"></span></span>
+                      <span class="theme-option__card"></span>
+                      <span class="theme-option__line theme-option__line--wide"></span>
+                    </span>
+                  </span>
+                  <span class="theme-option__name">晨雾绿<span class="theme-option__check" aria-hidden="true"><svg class="btn__icon"><use href="#i-check"/></svg></span></span>
+                  <span class="theme-option__note">安静、偏暖，适合长时间看</span>
+                </button>
+                <button class="theme-option" type="button" data-theme-set="blue" aria-pressed="false">
+                  <span class="theme-option__preview" data-preview="blue" aria-hidden="true">
+                    <span class="theme-option__nav"><i></i><i></i><i></i><i></i></span>
+                    <span class="theme-option__body">
+                      <span class="theme-option__row"><span class="theme-option__dot"></span><span class="theme-option__line theme-option__line--wide"></span></span>
+                      <span class="theme-option__card"></span>
+                      <span class="theme-option__line theme-option__line--wide"></span>
+                    </span>
+                  </span>
+                  <span class="theme-option__name">云朵蓝<span class="theme-option__check" aria-hidden="true"><svg class="btn__icon"><use href="#i-check"/></svg></span></span>
+                  <span class="theme-option__note">清爽、偏冷静，夜里看更松弛</span>
+                </button>
+              </div>
+
+              <div class="setting-rows">
+                <div class="setting-row">
+                  <div class="setting-row__text">
+                    <span class="setting-row__label" id="label-motion">减弱动效</span>
+                    <span class="setting-row__desc">关闭淡入与位移过渡，只保留状态变化。</span>
+                  </div>
+                  <button class="switch" type="button" role="switch" aria-checked="false" aria-labelledby="label-motion" data-switch="motion"><span class="switch__thumb"></span></button>
+                </div>
+                <div class="setting-row">
+                  <div class="setting-row__text">
+                    <span class="setting-row__label" id="label-glass">毛玻璃效果</span>
+                    <span class="setting-row__desc">关闭后卡片改为实色雾面，滚动更省电。</span>
+                  </div>
+                  <button class="switch" type="button" role="switch" aria-checked="true" aria-labelledby="label-glass" data-switch="glass"><span class="switch__thumb"></span></button>
+                </div>
+              </div>
+              <p class="settings-card__foot">系统里开启了「减少动态效果」或「降低透明度」时，这里会尊重系统设置，优先级高于本页开关。</p>
+            </section>
+
+            <!-- 2 每日目标 -->
+            <section class="settings-card glass glass--solid" aria-labelledby="target-title">
+              <div class="settings-card__head">
+                <span class="settings-card__icon" aria-hidden="true"><svg class="btn__icon"><use href="#i-bed"/></svg></span>
+                <div class="settings-card__titles">
+                  <h2 class="settings-card__title" id="target-title">每日目标</h2>
+                  <p class="settings-card__desc">目标睡眠时长会进入健康指数的睡眠维度，是唯一的比较基准。</p>
+                </div>
+                <span class="settings-card__aside">0.5–14 小时</span>
+              </div>
+
+              <div class="target-panel">
+                <div>
+                  <div class="target-panel__value"><span class="target-panel__number" data-target-text>7 小时 30 分</span></div>
+                  <p class="target-panel__caption">每晚想睡多久，按半小时调整。</p>
+                </div>
+                <div class="target-panel__stepper">
+                  <button class="stepper-btn" type="button" aria-label="减少半小时" data-target-step="-0.5"><svg class="btn__icon"><use href="#i-minus"/></svg></button>
+                  <button class="stepper-btn" type="button" aria-label="增加半小时" data-target-step="0.5"><svg class="btn__icon"><use href="#i-plus"/></svg></button>
+                </div>
+                <input class="target-range" type="range" min="0.5" max="14" step="0.5" value="7.5" aria-label="每日目标睡眠时长，单位小时" data-target-range>
+              </div>
+
+              <div class="target-quick" role="group" aria-label="常用目标">
+                <button class="chip" type="button" data-target-quick="7" aria-pressed="false">7 小时</button>
+                <button class="chip" type="button" data-target-quick="7.5" aria-pressed="true">7.5 小时</button>
+                <button class="chip" type="button" data-target-quick="8" aria-pressed="false">8 小时</button>
+                <button class="chip" type="button" data-target-quick="8.5" aria-pressed="false">8.5 小时</button>
+              </div>
+
+              <p class="target-hint"><svg class="btn__icon" style="width:15px;height:15px;flex:0 0 auto;margin-top:2px;color:var(--accent-strong)"><use href="#i-info"/></svg><span>睡眠维度满分 25 分：与目标相差 1 分钟内得 25 分，1 小时内得 15 分，超过 1 小时得 5 分。当前基准 <strong data-target-inline>7 小时 30 分</strong>。</span></p>
+              <p class="settings-card__foot">修改目标不会改写已有记录，只会改变之后每次计算指数的比较基准。</p>
+            </section>
+
+            <!-- 3 花园品种 -->
+            <section class="settings-card glass glass--solid" aria-labelledby="plant-title">
+              <div class="settings-card__head">
+                <span class="settings-card__icon" aria-hidden="true"><svg class="btn__icon"><use href="#i-leaf"/></svg></span>
+                <div class="settings-card__titles">
+                  <h2 class="settings-card__title" id="plant-title">花园品种</h2>
+                  <p class="settings-card__desc">换品种只换形象，成长值、水分和枯萎次数都会沿用到新植物。</p>
+                </div>
+                <span class="settings-card__aside" data-plant-current>当前：绿萝</span>
+              </div>
+
+              <div class="plant-picker" role="group" aria-labelledby="plant-title">
+                <button class="plant-option" type="button" data-plant="pothos" data-plant-name="绿萝" aria-pressed="true">
+                  <svg class="plant-option__art" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 14v28"/><path d="M24 19c-7 0-11.4-4-11.4-9.4 6-1.1 11.4 3.9 11.4 9.4Z"/><path d="M24 28c7 0 11.4-4 11.4-9.4-6-1.1-11.4 3.9-11.4 9.4Z"/><path d="M24 36c-7 0-11.4-4-11.4-9.4 6-1.1 11.4 3.9 11.4 9.4Z"/><path d="M14 42h20l-2.5 4h-15Z"/></svg>
+                  绿萝
+                </button>
+                <button class="plant-option" type="button" data-plant="mint" data-plant-name="薄荷" aria-pressed="false">
+                  <svg class="plant-option__art" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 42V12"/><path d="M24 21c-5.6 0-9.2-3.2-9.2-7.6 5-.9 9.2 3.1 9.2 7.6Z"/><path d="M24 21c5.6 0 9.2-3.2 9.2-7.6-5-.9-9.2 3.1-9.2 7.6Z"/><path d="M24 31c-5.6 0-9.2-3.2-9.2-7.6 5-.9 9.2 3.1 9.2 7.6Z"/><path d="M24 31c5.6 0 9.2-3.2 9.2-7.6-5-.9-9.2 3.1-9.2 7.6Z"/><path d="M15 42h18"/></svg>
+                  薄荷
+                </button>
+                <button class="plant-option" type="button" data-plant="sunflower" data-plant-name="向日葵" aria-pressed="false">
+                  <svg class="plant-option__art" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="19" r="5.6"/><path d="M24 5.5v4.2M24 28.6v4.2M10.5 19h4.2M33.3 19h4.2M14.5 9.5l3 3M30.5 25.5l3 3M33.5 9.5l-3 3M17.5 25.5l-3 3"/><path d="M24 33v9"/><path d="M24 37c-4.6 0-7.4-2.8-7.4-6.4 4-1 7.4 2.6 7.4 6.4Z"/></svg>
+                  向日葵
+                </button>
+                <button class="plant-option" type="button" data-plant="succulent" data-plant-name="生石花" aria-pressed="false">
+                  <svg class="plant-option__art" viewBox="0 0 48 48" aria-hidden="true"><path d="M12 25c0-7 5.4-11.6 12-11.6S36 18 36 25c0 6.6-5.4 10.4-12 10.4S12 31.6 12 25Z"/><path d="M24 14v20"/><path d="M17.5 32h13"/><path d="M16 22c1.6-3 4-4.6 6-5M32 22c-1.6-3-4-4.6-6-5"/></svg>
+                  生石花
+                </button>
+                <button class="plant-option" type="button" data-plant="daisy" data-plant-name="雏菊" aria-pressed="false">
+                  <svg class="plant-option__art" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="19" r="4.4"/><ellipse cx="24" cy="11" rx="3.2" ry="5"/><ellipse cx="24" cy="27" rx="3.2" ry="5"/><ellipse cx="16" cy="19" rx="5" ry="3.2"/><ellipse cx="32" cy="19" rx="5" ry="3.2"/><path d="M24 32v10"/><path d="M24 38c-5 0-8-2.6-8-6 4.4-.8 8 2.6 8 6Z"/></svg>
+                  雏菊
+                </button>
+              </div>
+            </section>
+
+            <!-- 4 数据与存储 -->
+            <section class="settings-card glass glass--solid" aria-labelledby="data-title">
+              <div class="settings-card__head">
+                <span class="settings-card__icon" aria-hidden="true"><svg class="btn__icon"><use href="#i-database"/></svg></span>
+                <div class="settings-card__titles">
+                  <h2 class="settings-card__title" id="data-title">数据与存储</h2>
+                  <p class="settings-card__desc">全部内容都在本机 localStorage 里，共九个键，不联网也不上传。</p>
+                </div>
+              </div>
+
+              <div class="storage-head"><span class="storage-head__label">本机占用</span><span class="storage-head__value" data-storage-text>约 5.2 KB / 5 MB</span></div>
+              <div class="storage-meter" role="img" aria-label="本机存储占用示意" data-storage-meter><span class="storage-meter__fill" data-storage-fill></span></div>
+              <div class="storage-legend"><span>九个 chealth.* 键</span><span data-storage-percent>0.4%</span></div>
+
+              <div class="data-actions">
+                <button class="data-action" type="button" data-export>
+                  <span class="data-action__icon" aria-hidden="true"><svg class="btn__icon"><use href="#i-download"/></svg></span>
+                  <span class="data-action__text"><span class="data-action__title">导出备份</span><span class="data-action__desc">生成一个 JSON 文件</span></span>
+                </button>
+                <button class="data-action" type="button" data-import>
+                  <span class="data-action__icon" aria-hidden="true"><svg class="btn__icon"><use href="#i-upload"/></svg></span>
+                  <span class="data-action__text"><span class="data-action__title">导入备份</span><span class="data-action__desc">同名键整键覆盖</span></span>
+                </button>
+                <button class="data-action" type="button" data-refresh>
+                  <span class="data-action__icon" aria-hidden="true"><svg class="btn__icon"><use href="#i-shield"/></svg></span>
+                  <span class="data-action__text"><span class="data-action__title">重新估算</span><span class="data-action__desc">按真实字节数刷新</span></span>
+                </button>
+              </div>
+              <input type="file" accept="application/json,.json" hidden data-import-input>
+
+              <details class="storage-details">
+                <summary>看看九个键里各有多少条</summary>
+                <ul class="storage-keys" data-storage-keys></ul>
+              </details>
+
+              <div class="danger-zone">
+                <div class="danger-zone__text">
+                  <span class="danger-zone__title">清空全部记录</span>
+                  <span class="danger-zone__desc">九个键一起删除，无法撤销。导出的备份文件不受影响。</span>
+                </div>
+                <button class="btn btn--danger btn--small" type="button" data-clear-open><svg class="btn__icon"><use href="#i-trash"/></svg>清空数据</button>
+              </div>
+            </section>
+          </div>
+
+          <aside class="settings-rail" aria-label="当前配置摘要">
+            <section class="rail-card glass glass--solid">
+              <h2 class="rail-card__title">现在的样子</h2>
+              <dl class="rail-summary">
+                <div><dt>主题</dt><dd data-summary-theme>晨雾绿</dd></div>
+                <div><dt>目标睡眠</dt><dd data-summary-sleep>7 小时 30 分</dd></div>
+                <div><dt>花园品种</dt><dd data-summary-plant>绿萝</dd></div>
+                <div><dt>存储占用</dt><dd data-summary-storage>5.2 KB</dd></div>
+              </dl>
+              <a class="rail-card__link" href="#about" data-preview-only>关于这个工具<span aria-hidden="true"><svg class="btn__icon"><use href="#i-arrow-right"/></svg></span></a>
+            </section>
+
+            <section class="rail-card glass glass--solid">
+              <h2 class="rail-card__title">小提示</h2>
+              <p class="rail-note">换设备、换浏览器都要重新记录：数据只跟着这台机器的这个浏览器走。建议每月导出一次备份，放进自己的云盘或硬盘。</p>
+            </section>
+          </aside>
+        </div>
+      </div>
+    </main>
+
+    <nav class="shell__tabbar glass glass--nav" aria-label="移动端主导航">
+      <a class="shell__tab" href="#home" data-preview-only><svg class="shell__icon"><use href="#i-home"/></svg><span class="shell__tabbar-label">首页</span></a>
+      <a class="shell__tab" href="#history" data-preview-only><svg class="shell__icon"><use href="#i-clock"/></svg><span class="shell__tabbar-label">历史</span></a>
+      <button class="shell__quick-add" type="button" aria-label="记一笔" aria-haspopup="dialog" data-sheet-open><svg class="shell__icon"><use href="#i-plus"/></svg></button>
+      <a class="shell__tab" href="#records" data-preview-only><svg class="shell__icon"><use href="#i-list"/></svg><span class="shell__tabbar-label">记录</span></a>
+      <a class="shell__tab" href="#settings" aria-current="page"><svg class="shell__icon"><use href="#i-settings"/></svg><span class="shell__tabbar-label">我的</span></a>
+    </nav>
+
+    <div class="shell-sheet" hidden data-sheet>
+      <button class="shell-sheet__backdrop" type="button" aria-label="关闭记录面板" data-sheet-close></button>
+      <section class="shell-sheet__panel glass glass--solid" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+        <div class="shell-sheet__handle" aria-hidden="true"></div><h2 class="shell-sheet__title" id="sheet-title">今天想记下什么？</h2><p class="shell-sheet__desc">不用一次写完整，先留下一点线索也很好。</p>
+        <div class="shell-sheet__actions"><button class="shell-sheet__action" type="button" data-sheet-action="症状"><svg class="shell__icon"><use href="#i-heart"/></svg>记症状</button><button class="shell-sheet__action" type="button" data-sheet-action="饮食"><svg class="shell__icon"><use href="#i-bowl"/></svg>记饮食</button><button class="shell-sheet__action" type="button" data-sheet-action="睡眠"><svg class="shell__icon"><use href="#i-moon"/></svg>记睡眠</button></div>
+        <button class="shell-sheet__cancel" type="button" data-sheet-close>取消</button>
+      </section>
+    </div>
+  </div>
+
+  <div class="modal" hidden data-clear-modal>
+    <button class="modal__backdrop" type="button" aria-label="关闭确认弹窗" data-clear-close></button>
+    <section class="modal__panel glass glass--solid" role="dialog" aria-modal="true" aria-labelledby="clear-title" aria-describedby="clear-desc">
+      <button class="modal__close" type="button" aria-label="关闭" data-clear-close><svg class="btn__icon"><use href="#i-close"/></svg></button>
+      <h2 class="modal__title" id="clear-title">清空全部记录？</h2>
+      <p class="modal__desc" id="clear-desc">慢病、药品、症状、饮食、睡眠、打卡、花园与设置都会被删除，且无法恢复。如果还要留着，先导出备份。</p>
+      <div class="field">
+        <label class="field__label" for="clear-confirm">输入「删除」两个字确认</label>
+        <input class="field__control" id="clear-confirm" type="text" autocomplete="off" placeholder="删除" data-clear-input>
+        <p class="field__error" data-clear-error hidden>还没有输入「删除」，先别急着继续。</p>
+      </div>
+      <div class="modal__actions">
+        <button class="btn btn--ghost" type="button" data-clear-close>我再想想</button>
+        <button class="btn btn--danger" type="button" data-clear-confirm disabled>确认清空</button>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast-region" aria-live="polite" aria-atomic="true" data-toast-region></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var root = document.documentElement;
+      var toastRegion = document.querySelector('[data-toast-region]');
+
+      function toast(message) {
+        var item = document.createElement('div');
+        item.className = 'toast glass glass--card';
+        item.setAttribute('role', 'status');
+        item.innerHTML = '<span class="toast__icon"><svg class="btn__icon"><use href="#i-check"/></svg></span><p class="toast__message"></p><button class="toast__close" type="button" aria-label="关闭提示"><svg class="btn__icon"><use href="#i-close"/></svg></button>';
+        item.querySelector('.toast__message').textContent = message;
+        item.querySelector('.toast__close').addEventListener('click', function () { item.remove(); });
+        toastRegion.appendChild(item);
+        window.setTimeout(function () { if (item.isConnected) item.remove(); }, 4600);
+      }
+
+      function each(selector, callback) {
+        Array.prototype.forEach.call(document.querySelectorAll(selector), callback);
+      }
+
+      function formatHours(hours) {
+        var totalMinutes = Math.round(hours * 60);
+        var h = Math.floor(totalMinutes / 60);
+        var m = totalMinutes % 60;
+        if (m === 0) return h + ' 小时';
+        if (h === 0) return m + ' 分钟';
+        return h + ' 小时 ' + m + ' 分';
+      }
+
+      each('[data-preview-only]', function (link) {
+        link.addEventListener('click', function (event) {
+          event.preventDefault();
+          toast('这一轮只预览设置与关于，其他页面尚未接入。');
+        });
+      });
+
+      /* ---------- 主题 ---------- */
+      var themeNames = { green: '晨雾绿', blue: '云朵蓝' };
+
+      function applyTheme(theme, fromUser) {
+        root.setAttribute('data-theme', theme);
+        each('[data-theme-set]', function (option) {
+          option.setAttribute('aria-pressed', String(option.getAttribute('data-theme-set') === theme));
+        });
+        document.querySelector('[data-summary-theme]').textContent = themeNames[theme];
+        if (fromUser) toast('已切换到「' + themeNames[theme] + '」，设置已保存在本机。');
+      }
+
+      each('[data-theme-set]', function (option) {
+        option.addEventListener('click', function () {
+          applyTheme(option.getAttribute('data-theme-set'), true);
+        });
+      });
+      each('[data-theme-toggle]', function (button) {
+        button.addEventListener('click', function () {
+          applyTheme(root.getAttribute('data-theme') === 'green' ? 'blue' : 'green', true);
+        });
+      });
+
+      /* ---------- 开关 ---------- */
+      each('[data-switch]', function (button) {
+        button.addEventListener('click', function () {
+          var on = button.getAttribute('aria-checked') !== 'true';
+          button.setAttribute('aria-checked', String(on));
+          var kind = button.getAttribute('data-switch');
+          if (kind === 'motion') {
+            if (on) root.setAttribute('data-motion', 'reduced');
+            else root.removeAttribute('data-motion');
+            toast(on ? '已减弱动效，过渡会短到几乎看不见。' : '已恢复完整动效。');
+          } else {
+            if (on) root.removeAttribute('data-glass');
+            else root.setAttribute('data-glass', 'off');
+            toast(on ? '已开启毛玻璃。' : '已关闭毛玻璃，卡片改为实色雾面。');
+          }
+        });
+      });
+
+      /* ---------- 目标睡眠 ---------- */
+      var state = { target: 7.5, plant: 'pothos', plantName: '绿萝' };
+      var range = document.querySelector('[data-target-range]');
+      var targetTexts = document.querySelectorAll('[data-target-text]');
+      var targetInline = document.querySelector('[data-target-inline]');
+      var summarySleep = document.querySelector('[data-summary-sleep]');
+      var stepButtons = document.querySelectorAll('[data-target-step]');
+
+      function paintTarget() {
+        var text = formatHours(state.target);
+        Array.prototype.forEach.call(targetTexts, function (node) { node.textContent = text; });
+        targetInline.textContent = text;
+        summarySleep.textContent = text;
+        range.value = String(state.target);
+        var percent = (state.target - 0.5) / (14 - 0.5) * 100;
+        range.style.setProperty('--range-fill', percent + '%');
+        each('[data-target-quick]', function (chip) {
+          chip.setAttribute('aria-pressed', String(Number(chip.getAttribute('data-target-quick')) === state.target));
+        });
+        Array.prototype.forEach.call(stepButtons, function (button) {
+          var step = Number(button.getAttribute('data-target-step'));
+          var next = state.target + step;
+          button.disabled = next < 0.5 || next > 14;
+        });
+      }
+
+      function setTarget(value, announce) {
+        var clamped = Math.min(14, Math.max(0.5, Math.round(value * 2) / 2));
+        if (clamped === state.target) return;
+        state.target = clamped;
+        paintTarget();
+        if (announce) toast('目标睡眠已改为 ' + formatHours(clamped) + '。');
+      }
+
+      Array.prototype.forEach.call(stepButtons, function (button) {
+        button.addEventListener('click', function () {
+          setTarget(state.target + Number(button.getAttribute('data-target-step')), true);
+        });
+      });
+      each('[data-target-quick]', function (chip) {
+        chip.addEventListener('click', function () {
+          setTarget(Number(chip.getAttribute('data-target-quick')), true);
+        });
+      });
+      range.addEventListener('input', function () { setTarget(Number(range.value), false); });
+      range.addEventListener('change', function () { toast('目标睡眠已改为 ' + formatHours(state.target) + '。'); });
+
+      /* ---------- 植物品种 ---------- */
+      each('[data-plant]', function (option) {
+        option.addEventListener('click', function () {
+          state.plant = option.getAttribute('data-plant');
+          state.plantName = option.getAttribute('data-plant-name');
+          each('[data-plant]', function (other) {
+            other.setAttribute('aria-pressed', String(other === option));
+          });
+          document.querySelector('[data-plant-current]').textContent = '当前：' + state.plantName;
+          document.querySelector('[data-summary-plant]').textContent = state.plantName;
+          toast('花园已经换成' + state.plantName + '，成长值和水分会接着用。');
+        });
+      });
+
+      /* ---------- 存储估算 ---------- */
+      var demoStore = {
+        'chealth.diseases': [
+          { id: 'd1', name: '2 型糖尿病', diagnosedAt: '2021-06-12', tabooTags: ['高糖', '油炸'], archived: false },
+          { id: 'd2', name: '慢性胃炎', diagnosedAt: '2023-03-08', tabooTags: ['辛辣', '生冷'], archived: false }
+        ],
+        'chealth.medicines': [
+          { id: 'm1', name: '二甲双胍缓释片', dosage: '0.5g', frequency: '每日两次', times: ['08:00', '20:00'], archived: false },
+          { id: 'm2', name: '奥美拉唑肠溶胶囊', dosage: '20mg', frequency: '每日一次', times: ['07:30'], archived: false },
+          { id: 'm3', name: '复合维生素 B', dosage: '1 片', frequency: '每日一次', times: ['08:00'], archived: false }
+        ],
+        'chealth.symptomLogs': new Array(12).fill(0).map(function (_, i) {
+          return { id: 's' + i, diseaseId: i % 2 ? 'd2' : 'd1', severity: 2 + i % 4, occurredAt: '2026-10-2' + (i % 9) + 'T08:40', note: '饭后有一点胃胀，休息后慢慢缓解。' };
+        }),
+        'chealth.dietLogs': new Array(9).fill(0).map(function (_, i) {
+          return { id: 'f' + i, mealType: ['breakfast', 'lunch', 'dinner'][i % 3], eatenAt: '2026-10-2' + (i % 9) + 'T07:35', foods: '小米粥、蒸蛋和一小碟青菜', tabooTags: i === 4 ? ['辛辣'] : [] };
+        }),
+        'chealth.sleepLogs': new Array(7).fill(0).map(function (_, i) {
+          return { id: 'l' + i, sleepAt: '2026-10-2' + i + 'T23:10', wakeAt: '2026-10-2' + i + 'T06:40', durationMinutes: 450, quality: 4, note: '夜里醒了一次，很快又睡着。' };
+        }),
+        'chealth.medicationCheckins': new Array(5).fill(0).map(function (_, i) {
+          return { id: 'c' + i, date: '2026-10-' + (27 + i), items: [{ medicineId: 'm1', taken: true }, { medicineId: 'm3', taken: i !== 2 }] };
+        }),
+        'chealth.garden': { plantType: 'pothos', growth: 46, water: 72, stage: 'sprout', status: 'healthy', lastSettledOn: '2026-11-01', witheredCount: 0 },
+        'chealth.waterWallet': { balance: 12, earnedOn: '2026-11-01', earnedToday: 2 },
+        'chealth.settings': { theme: 'green', sleepTargetHours: 7.5, plantType: 'pothos' }
+      };
+
+      var KEY_META = [
+        ['chealth.diseases', '慢病', '条'],
+        ['chealth.medicines', '药品', '条'],
+        ['chealth.symptomLogs', '症状', '条'],
+        ['chealth.dietLogs', '饮食', '条'],
+        ['chealth.sleepLogs', '睡眠', '条'],
+        ['chealth.medicationCheckins', '打卡', '条'],
+        ['chealth.garden', '花园', '个对象'],
+        ['chealth.waterWallet', '水滴', '个对象'],
+        ['chealth.settings', '设置', '个对象']
+      ];
+
+      var QUOTA = 5 * 1024 * 1024;
+
+      function byteSize(key, value) {
+        var text = key + value;
+        if (window.Blob) return new Blob([text]).size;
+        return text.length * 2;
+      }
+
+      function formatBytes(bytes) {
+        if (bytes < 1024) return bytes + ' B';
+        if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+        return (bytes / 1024 / 1024).toFixed(2) + ' MB';
+      }
+
+      function renderStorage() {
+        var total = 0;
+        var list = document.querySelector('[data-storage-keys]');
+        list.innerHTML = '';
+        KEY_META.forEach(function (meta) {
+          var key = meta[0];
+          var raw = demoStore[key];
+          var exists = typeof raw !== 'undefined';
+          var value = exists ? JSON.stringify(raw) : '';
+          var bytes = exists ? byteSize(key, value) : 0;
+          total += bytes;
+          var count = !exists ? '已移除' : Array.isArray(raw) ? raw.length + ' ' + meta[2] : '1 ' + meta[2];
+          var item = document.createElement('li');
+          item.innerHTML = '<code></code><span></span>';
+          item.querySelector('code').textContent = key;
+          item.querySelector('span').textContent = count + ' · ' + formatBytes(bytes);
+          list.appendChild(item);
+        });
+        var percent = Math.min(100, total / QUOTA * 100);
+        document.querySelector('[data-storage-text]').textContent = '约 ' + formatBytes(total) + ' / 5 MB';
+        document.querySelector('[data-summary-storage]').textContent = formatBytes(total);
+        document.querySelector('[data-storage-percent]').textContent = percent.toFixed(2) + '%';
+        var fill = document.querySelector('[data-storage-fill]');
+        fill.style.width = Math.max(1.4, percent).toFixed(2) + '%';
+        document.querySelector('[data-storage-meter]').setAttribute('aria-label', '本机存储占用 ' + formatBytes(total) + '，约为配额的五百分之一');
+      }
+
+      renderStorage();
+      document.querySelector('[data-refresh]').addEventListener('click', function () {
+        renderStorage();
+        toast('已按当前数据重新估算占用。');
+      });
+
+      /* ---------- 导出 ---------- */
+      document.querySelector('[data-export]').addEventListener('click', function () {
+        var payload = {
+          app: 'CHealth',
+          version: '1.0.0',
+          exportedAt: new Date().toISOString(),
+          data: demoStore
+        };
+        var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        var url = URL.createObjectURL(blob);
+        var link = document.createElement('a');
+        link.href = url;
+        link.download = 'chealth-backup-2026-11-01.json';
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        window.setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+        toast('备份文件已生成，九个键都在里面。');
+      });
+
+      /* ---------- 导入 ---------- */
+      var importInput = document.querySelector('[data-import-input]');
+      document.querySelector('[data-import]').addEventListener('click', function () { importInput.click(); });
+      importInput.addEventListener('change', function () {
+        var file = importInput.files && importInput.files[0];
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function () {
+          try {
+            var parsed = JSON.parse(String(reader.result));
+            var data = parsed && parsed.data ? parsed.data : parsed;
+            var keys = Object.keys(data || {}).filter(function (key) { return key.indexOf('chealth.') === 0; });
+            if (!keys.length) throw new Error('no-keys');
+            keys.forEach(function (key) { demoStore[key] = data[key]; });
+            renderStorage();
+            toast('已读入 ' + keys.length + ' 个键，同名键被整键覆盖。');
+          } catch (error) {
+            toast('这个文件读不出来，确认是导出的 JSON 备份。');
+          }
+        };
+        reader.readAsText(file);
+        importInput.value = '';
+      });
+
+      /* ---------- 清空 ---------- */
+      var modal = document.querySelector('[data-clear-modal]');
+      var modalOpener = null;
+      var confirmInput = document.querySelector('[data-clear-input]');
+      var confirmButton = document.querySelector('[data-clear-confirm]');
+      var confirmError = document.querySelector('[data-clear-error]');
+
+      function openModal() {
+        modalOpener = document.activeElement;
+        modal.hidden = false;
+        document.body.style.overflow = 'hidden';
+        confirmInput.value = '';
+        confirmButton.disabled = true;
+        confirmError.hidden = true;
+        confirmInput.focus();
+      }
+
+      function closeModal() {
+        modal.hidden = true;
+        document.body.style.overflow = '';
+        if (modalOpener) modalOpener.focus();
+      }
+
+      document.querySelector('[data-clear-open]').addEventListener('click', openModal);
+      each('[data-clear-close]', function (button) { button.addEventListener('click', closeModal); });
+      confirmInput.addEventListener('input', function () {
+        var ok = confirmInput.value.trim() === '删除';
+        confirmButton.disabled = !ok;
+        if (ok) confirmError.hidden = true;
+      });
+      confirmInput.addEventListener('keydown', function (event) {
+        if (event.key === 'Enter' && !confirmButton.disabled) confirmButton.click();
+      });
+      confirmButton.addEventListener('click', function () {
+        if (confirmInput.value.trim() !== '删除') {
+          confirmError.hidden = false;
+          confirmInput.focus();
+          return;
+        }
+        KEY_META.forEach(function (meta) {
+          delete demoStore[meta[0]];
+        });
+        renderStorage();
+        closeModal();
+        toast('九个键已清空。这个动作无法撤销。');
+      });
+
+      /* ---------- 移动端快速记录面板 ---------- */
+      var sheet = document.querySelector('[data-sheet]');
+      var sheetOpener = document.querySelector('[data-sheet-open]');
+      function openSheet() {
+        sheet.hidden = false;
+        document.body.style.overflow = 'hidden';
+        sheet.querySelector('.shell-sheet__action').focus();
+      }
+      function closeSheet() {
+        sheet.hidden = true;
+        document.body.style.overflow = '';
+        window.requestAnimationFrame(function () { sheetOpener.focus(); });
+      }
+      sheetOpener.addEventListener('click', openSheet);
+      each('[data-sheet-close]', function (button) { button.addEventListener('click', closeSheet); });
+      each('[data-sheet-action]', function (button) {
+        button.addEventListener('click', function () {
+          closeSheet();
+          toast('「记' + button.getAttribute('data-sheet-action') + '」将在对应记录页面接入。');
+        });
+      });
+
+      function trapFocus(event, panel) {
+        if (event.key !== 'Tab' || !panel) return;
+        var focusable = Array.prototype.filter.call(
+          panel.querySelectorAll('a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'),
+          function (element) { return element.offsetParent !== null; }
+        );
+        if (!focusable.length) return;
+        var first = focusable[0];
+        var last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') {
+          if (!modal.hidden) { closeModal(); return; }
+          if (!sheet.hidden) closeSheet();
+          return;
+        }
+        if (event.key === 'Tab') {
+          if (!modal.hidden) { trapFocus(event, modal.querySelector('.modal__panel')); return; }
+          if (!sheet.hidden) trapFocus(event, sheet.querySelector('.shell-sheet__panel'));
+        }
+      });
+
+      var requestedTheme = new URLSearchParams(window.location.search).get('theme');
+      if (requestedTheme === 'green' || requestedTheme === 'blue') applyTheme(requestedTheme, false);
+      paintTarget();
+    }());
+  </script>
+</body>
+</html>

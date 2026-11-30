@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="green">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>CHealth · 历史与趋势预览</title>
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/background.css">
+  <link rel="stylesheet" href="../css/glass.css">
+  <link rel="stylesheet" href="../css/shell.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/history.css">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v9a2 2 0 0 1-2 2h-4v-7H9v7H5a2 2 0 0 1-2-2Z"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></symbol>
+    <symbol id="i-bowl" viewBox="0 0 24 24"><path d="M3 11h18a9 9 0 0 1-18 0Z"/><path d="M8 7c0-2 2-2 2-4m3 4c0-2 2-2 2-4m3 4c0-2 2-2 2-4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></symbol>
+    <symbol id="i-pill" viewBox="0 0 24 24"><path d="m10.5 4.5 9 9a5 5 0 0 1-7 7l-8-8a5 5 0 0 1 7-7Z"/><path d="m8.5 16.5 7-7"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-2.8 2.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2h-4V21a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L4.2 17l.1-.1a1.7 1.7 0 0 0 .3-1.9A1.7 1.7 0 0 0 3 14H2.8v-4H3a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9L4.2 7 7 4.2l.1.1A1.7 1.7 0 0 0 9 4.6 1.7 1.7 0 0 0 10 3v-.2h4V3a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1L19.8 7l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.2v4H21a1.7 1.7 0 0 0-1.6 1Z"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10h.01"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-trend" viewBox="0 0 24 24"><path d="M3 17 9 11l4 4 7-8"/><path d="M15 7h5v5"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></symbol>
+  </svg>
+
+  <div class="shell">
+    <aside class="shell__sidebar glass glass--nav" aria-label="桌面主导航">
+      <a class="shell__brand" href="#home" data-preview-only><span class="shell__brand-mark" aria-hidden="true"></span><span class="shell__brand-text">慢慢健康</span></a>
+      <nav class="shell__nav">
+        <div class="shell__nav-group"><span class="shell__nav-label">日常记录</span>
+          <a class="shell__nav-item" href="#home" data-label="首页" data-preview-only><svg class="shell__icon"><use href="#i-home"/></svg><span class="shell__nav-text">首页</span></a>
+          <a class="shell__nav-item" href="#symptom" data-label="症状" data-preview-only><svg class="shell__icon"><use href="#i-heart"/></svg><span class="shell__nav-text">症状</span></a>
+          <a class="shell__nav-item" href="#diet" data-label="饮食" data-preview-only><svg class="shell__icon"><use href="#i-bowl"/></svg><span class="shell__nav-text">饮食</span></a>
+          <a class="shell__nav-item" href="#sleep" data-label="睡眠" data-preview-only><svg class="shell__icon"><use href="#i-moon"/></svg><span class="shell__nav-text">睡眠</span></a>
+          <a class="shell__nav-item is-active" href="#history" data-label="历史" aria-current="page"><svg class="shell__icon"><use href="#i-clock"/></svg><span class="shell__nav-text">历史</span></a>
+        </div>
+        <div class="shell__nav-group"><span class="shell__nav-label">健康档案</span>
+          <a class="shell__nav-item" href="#disease" data-label="慢病" data-preview-only><svg class="shell__icon"><use href="#i-folder"/></svg><span class="shell__nav-text">慢病</span></a>
+          <a class="shell__nav-item" href="#medicine" data-label="药品" data-preview-only><svg class="shell__icon"><use href="#i-pill"/></svg><span class="shell__nav-text">药品</span></a>
+        </div>
+        <div class="shell__nav-group"><span class="shell__nav-label">系统</span>
+          <a class="shell__nav-item" href="#settings" data-label="设置" data-preview-only><svg class="shell__icon"><use href="#i-settings"/></svg><span class="shell__nav-text">设置</span></a>
+          <a class="shell__nav-item" href="#about" data-label="关于" data-preview-only><svg class="shell__icon"><use href="#i-info"/></svg><span class="shell__nav-text">关于</span></a>
+        </div>
+      </nav>
+      <div class="shell__sidebar-footer"><span class="shell__local-dot" aria-hidden="true"></span><span class="shell__sidebar-footer-text">记录只保存在这台设备</span></div>
+    </aside>
+
+    <main class="shell__main">
+      <header class="shell__topbar glass glass--nav">
+        <div><h2 class="shell__topbar-title">历史与趋势</h2><span class="shell__topbar-subtitle">回头看，是为了更了解自己</span></div>
+        <div class="shell__topbar-actions"><span class="shell__date"><svg class="shell__icon" style="width:16px;height:16px"><use href="#i-calendar"/></svg><span>2026年11月1日 · 周日</span></span><button class="shell__theme" type="button" data-theme-toggle>切换主题</button></div>
+      </header>
+      <header class="shell__mobile-topbar glass glass--nav">
+        <a class="shell__brand" href="#history"><span class="shell__brand-mark" aria-hidden="true"></span><span class="shell__brand-text">历史与趋势</span></a>
+        <button class="shell__theme" type="button" data-theme-toggle>换主题</button>
+      </header>
+
+      <div class="shell__content history-page">
+        <section class="history-hero">
+          <div>
+            <div class="history-hero__eyebrow">A GENTLE LOOK BACK</div>
+            <h1>每一页，都有迹可循</h1>
+            <p>不急着总结好坏，先看看这些天身体和生活留下的线索。</p>
+          </div>
+          <span class="history-hero__note">记录已留在本机</span>
+        </section>
+
+        <section class="history-filter glass glass--solid" aria-labelledby="filter-title">
+          <div class="history-filter__dates">
+            <div class="field">
+              <label class="field__label" for="range-start">开始日期</label>
+              <input class="field__control" id="range-start" type="date" value="2026-10-26">
+            </div>
+            <span class="history-filter__dash" aria-hidden="true">—</span>
+            <div class="field">
+              <label class="field__label" for="range-end">结束日期</label>
+              <input class="field__control" id="range-end" type="date" value="2026-11-01">
+            </div>
+          </div>
+          <div class="history-filter__types">
+            <span class="history-filter__label" id="filter-title">想回看哪一类</span>
+            <div class="history-filter__chips" role="group" aria-labelledby="filter-title">
+              <button class="chip" type="button" data-type="all" aria-pressed="true">全部</button>
+              <button class="chip" type="button" data-type="symptom" aria-pressed="false">症状</button>
+              <button class="chip" type="button" data-type="diet" aria-pressed="false">饮食</button>
+              <button class="chip" type="button" data-type="sleep" aria-pressed="false">睡眠</button>
+              <button class="chip" type="button" data-type="checkin" aria-pressed="false">打卡</button>
+            </div>
+          </div>
+          <div class="history-filter__actions">
+            <button class="btn btn--ghost btn--small" type="button" data-reset-filter>重置</button>
+            <button class="btn btn--primary btn--small" type="button" data-query><svg class="btn__icon"><use href="#i-search"/></svg>查询</button>
+          </div>
+          <p class="history-filter__error" id="range-error" data-range-error role="alert" hidden></p>
+        </section>
+
+        <section class="trend-card glass glass--solid" aria-labelledby="trend-title">
+          <div class="trend-card__head">
+            <div>
+              <h2 class="trend-card__title" id="trend-title">身体的轻轻起伏</h2>
+              <span class="trend-card__subtitle" data-trend-range>10月26日 – 11月1日</span>
+            </div>
+            <div class="segmented" role="group" aria-label="趋势窗口">
+              <button class="segmented__item" type="button" data-window="7" aria-pressed="true">7 天</button>
+              <button class="segmented__item" type="button" data-window="30" aria-pressed="false">30 天</button>
+            </div>
+          </div>
+          <div class="trend-card__legend" aria-label="图例">
+            <span class="trend-legend trend-legend--sleep">睡眠 · 小时</span>
+            <span class="trend-legend trend-legend--severity">不适 · 1–10 分</span>
+            <span class="trend-legend trend-legend--index">健康指数 · 0–100</span>
+          </div>
+          <div class="trend-card__body" data-chart-body>
+            <svg class="trend-chart" data-chart viewBox="0 0 1000 300" role="img" aria-label="近 7 天睡眠、不适与健康指数趋势图"></svg>
+            <div class="trend-tooltip" data-tooltip hidden></div>
+            <div class="trend-card__empty" data-chart-empty hidden>
+              <div><strong>这段日子还没有留下数据</strong><p>换一个时间窗口，或先记下今天的一条记录。</p></div>
+            </div>
+          </div>
+          <div class="trend-summary" aria-label="趋势摘要">
+            <div class="trend-summary__item"><span>平均睡眠</span><strong data-summary-sleep>7.1 小时</strong></div>
+            <div class="trend-summary__item"><span>平均不适</span><strong data-summary-severity>3.0 分</strong></div>
+            <div class="trend-summary__item"><span>指数最高</span><strong data-summary-index>85 分</strong></div>
+          </div>
+          <p class="trend-card__accessible-summary" data-chart-summary>近 7 天平均睡眠 7.1 小时，平均不适 3.0 分，健康指数最高 85 分。睡眠和不适的空白处表示当天没有对应记录。</p>
+        </section>
+
+        <section class="history-list-section" aria-labelledby="history-list-title">
+          <div class="history-list-section__head">
+            <h2 id="history-list-title">日子，一天一天</h2>
+            <span data-list-count>4 天 · 14 条记录</span>
+          </div>
+
+          <div class="history-groups" data-groups>
+            <article class="history-group glass glass--solid" data-group="2026-11-01">
+              <button class="history-group__toggle" type="button" aria-expanded="true" aria-controls="group-2026-11-01">
+                <span class="history-group__date"><strong>11月1日</strong><span>周日 · 今天</span></span>
+                <span class="history-group__index"><strong>78</strong>良</span>
+                <span class="history-group__checkin">打卡 1/2</span>
+                <svg class="history-group__chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+              </button>
+              <div class="history-group__body" id="group-2026-11-01">
+                <div class="history-timeline">
+                  <button class="history-record history-record--symptom" type="button" data-record data-record-type="symptom" data-record-title="饭后胃胀" data-record-meta="慢性胃炎 · 4/10 · 轻微反酸" data-record-time="08:40" data-record-date="2026年11月1日" data-record-body="饭后有一点胃胀，休息后慢慢缓解。">
+                    <span class="history-record__icon"><svg class="btn__icon"><use href="#i-heart"/></svg></span><span class="history-record__time">08:40</span>
+                    <span class="history-record__content"><span class="history-record__title">饭后胃胀</span><span class="history-record__meta">慢性胃炎 · 4/10 · 轻微反酸</span></span>
+                    <span class="history-record__tag">症状</span>
+                  </button>
+                  <button class="history-record history-record--diet" type="button" data-record data-record-type="diet" data-record-title="早餐" data-record-meta="小米粥、蒸蛋和一小碟青菜" data-record-time="07:35" data-record-date="2026年11月1日" data-record-body="小米粥、蒸蛋和一小碟青菜。慢慢吃完，胃里很舒服。">
+                    <span class="history-record__icon"><svg class="btn__icon"><use href="#i-bowl"/></svg></span><span class="history-record__time">07:35</span>
+                    <span class="history-record__content"><span class="history-record__title">早餐</span><span class="history-record__meta">小米粥、蒸蛋和一小碟青菜</span></span>
+                    <span class="history-record__tag">饮食</span>
+                  </button>
+                  <button class="history-record history-record--sleep" type="button" data-record data-record-type="sleep" data-record-title="昨夜睡眠" data-record-meta="23:10 → 06:40 · 醒来比较轻松" data-record-time="昨夜" data-record-date="2026年11月1日" data-record-body="夜里醒了一次，但很快又睡着了。">
+                    <span class="history-record__icon"><svg class="btn__icon"><use href="#i-moon"/></svg></span><span class="history-record__time">昨夜</span>
+                    <span class="history-record__content"><span class="history-record__title">7 小时 30 分</span><span class="history-record__meta">23:10 → 06:40 · 醒来比较轻松</span></span>
+                    <span class="history-record__tag">睡眠</span>
+                  </button>
+                  <button class="history-record history-record--checkin" type="button" data-record data-record-type="checkin" data-record-title="晨间服药" data-record-meta="二甲双胍已服 · 维生素待服" data-record-time="07:20" data-record-date="2026年11月1日" data-record-body="晨间服药记录：二甲双胍已服，维生素待服。">
+                    <span class="history-record__icon"><svg class="btn__icon"><use href="#i-pill"/></svg></span><span class="history-record__time">07:20</span>
+                    <span class="history-record__content"><span class="history-record__title">晨间服药</span><span class="history-record__meta">二甲双胍已服 · 维生素待服</span></span>
+                    <span class="history-record__tag">打卡</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <article class="history-group glass glass--solid" data-group="2026-10-31">
+              <button class="history-group__toggle" type="button" aria-expanded="true" aria-controls="group-2026-10-31">
+                <span class="history-group__date"><strong>10月31日</strong><span>周六</span></span>
+                <span class="history-group__index"><strong>85</strong>优</span>
+                <span class="history-group__checkin">打卡 2/2</span>
+                <svg class="history-group__chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+              </button>
+              <div class="history-group__body" id="group-2026-10-31">
+                <div class="history-timeline">
+                  <button class="history-record history-record--symptom" type="button" data-record data-record-type="symptom" data-record-title="午后轻微头晕" data-record-meta="2 型糖尿病 · 2/10 · 很快缓解" data-record-time="15:20" data-record-date="2026年10月31日" data-record-body="午后起身时有一点头晕，坐下喝水后很快缓解。">
+                    <span class="history-record__icon"><svg class="btn__icon"><use href="#i-heart"/></svg></span><span class="history-record__time">15:20</span>
+                    <span class="history-record__content"><span class="history-record__title">午后轻微头晕</span><span class="history-record__meta">2 型糖尿病 · 2/10 · 很快缓解</span></span>
+                    <span class="history-record__tag">症状</span>
+                  </button>
+                  <button class="history-record history-record--diet" type="button" data-record data-record-type="diet" data-record-title="晚餐" data-record-meta="番茄牛腩、杂粮饭和时蔬" data-record-time="18:50" data-record-date="2026年10月31日" data-record-body="番茄牛腩、杂粮饭和时蔬。">
+                    <span class="history-record__icon"><svg class="btn__icon"><use href="#i-bowl"/></svg></span><span class="history-record__time">18:50</span>
+                    <span class="history-record__content"><span class="history-record__title">晚餐</span><span class="history-record__meta">番茄牛腩、杂粮饭和时蔬</span></span>
+                    <span class="history-record__tag">饮食</span>
+                  </button>
+                  <button class="history-record history-record--sleep" type="button" data-record data-record-type="sleep" data-record-title="昨夜睡眠" data-record-meta="23:30 → 06:40 · 醒来精力不错" data-record-time="昨夜" data-record-date="2026年10月31日" data-record-body="睡得比较沉，早上自然醒。">
+                    <span class="history-record__icon"><svg class="btn__icon"><use href="#i-moon"/></svg></span><span class="history-record__time">昨夜</span>
+                    <span class="history-record__content"><span class="history-record__title">7 小时 10 分</span><span class="history-record__meta">23:30 → 06:40 · 醒来精力不错</span></span>
+                    <span class="history-record__tag">睡眠</span>
+                  </button>
+                  <button class="history-record history-record--checkin" type="button" data-record data-record-type="checkin" data-record-title="早晚服药" data-record-meta="晨间 2/2 · 晚间 1/1" data-record-time="21:10" data-record-date="2026年10月31日" data-record-body="今日服药任务全部完成。">
+                    <span class="history-record__icon"><svg class="btn__icon"><use href="#i-pill"/></svg></span><span class="history-record__time">21:10</span>
+                    <span class="history-record__content"><span class="history-record__title">早晚服药</span><span class="history-record__meta">晨间 2/2 · 晚间 1/1</span></span>
+                    <span class="history-record__tag">打卡</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <article class="history-group glass glass--solid" data-group="2026-10-30">
+              <button class="history-group__toggle" type="button" aria-expanded="false" aria-controls="group-2026-10-30">
+                <span class="history-group__date"><strong>10月30日</strong><span>周五</span></span>
+                <span class="history-group__index"><strong>76</strong>良</span>
+                <span class="history-group__checkin">打卡 2/3</span>
+                <svg class="history-group__chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+              </button>
+              <div class="history-group__body" id="group-2026-10-30" hidden>
+                <div class="history-timeline">
+                  <button class="history-record history-record--symptom" type="button" data-record data-record-type="symptom" data-record-title="餐前胃部不适" data-record-meta="慢性胃炎 · 3/10 · 有一点胀" data-record-time="11:45" data-record-date="2026年10月30日" data-record-body="午餐前有一点胃胀，喝温水后缓解。">
+                    <span class="history-record__icon"><svg class="btn__icon"><use href="#i-heart"/></svg></span><span class="history-record__time">11:45</span>
+                    <span class="history-record__content"><span class="history-record__title">餐前胃部不适</span><span class="history-record__meta">慢性胃炎 · 3/10 · 有一点胀</span></span>
+                    <span class="history-record__tag">症状</span>
+                  </button>
+                  <button class="history-record history-record--diet" type="button" data-record data-record-type="diet" data-record-title="晚餐" data-record-meta="清蒸鲈鱼、西兰花和半碗米饭" data-record-time="18:20" data-record-date="2026年10月30日" data-record-body="清蒸鲈鱼、西兰花和半碗米饭。">
+                    <span class="history-record__icon"><svg class="btn__icon"><use href="#i-bowl"/></svg></span><span class="history-record__time">18:20</span>
+                    <span class="history-record__content"><span class="history-record__title">晚餐</span><span class="history-record__meta">清蒸鲈鱼、西兰花和半碗米饭</span></span>
+                    <span class="history-record__tag">饮食</span>
+                  </button>
+                  <button class="history-record history-record--sleep" type="button" data-record data-record-type="sleep" data-record-title="昨夜睡眠" data-record-meta="00:10 → 06:40 · 夜里醒过一次" data-record-time="昨夜" data-record-date="2026年10月30日" data-record-body="入睡稍晚，夜里醒了一次。">
+                    <span class="history-record__icon"><svg class="btn__icon"><use href="#i-moon"/></svg></span><span class="history-record__time">昨夜</span>
+                    <span class="history-record__content"><span class="history-record__title">6 小时 30 分</span><span class="history-record__meta">00:10 → 06:40 · 夜里醒过一次</span></span>
+                    <span class="history-record__tag">睡眠</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <article class="history-group glass glass--solid" data-group="2026-10-29">
+              <button class="history-group__toggle" type="button" aria-expanded="false" aria-controls="group-2026-10-29">
+                <span class="history-group__date"><strong>10月29日</strong><span>周四</span></span>
+                <span class="history-group__index history-group__index--low"><strong>40</strong>需关注</span>
+                <span class="history-group__checkin">打卡 0/2</span>
+                <svg class="history-group__chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+              </button>
+              <div class="history-group__body" id="group-2026-10-29" hidden>
+                <div class="history-timeline">
+                  <button class="history-record history-record--symptom" type="button" data-record data-record-type="symptom" data-record-title="胃痛反复" data-record-meta="慢性胃炎 · 6/10 · 持续约半小时" data-record-time="19:10" data-record-date="2026年10月29日" data-record-body="晚饭后胃痛反复，休息半小时后缓解。">
+                    <span class="history-record__icon"><svg class="btn__icon"><use href="#i-heart"/></svg></span><span class="history-record__time">19:10</span>
+                    <span class="history-record__content"><span class="history-record__title">胃痛反复</span><span class="history-record__meta">慢性胃炎 · 6/10 · 持续约半小时</span></span>
+                    <span class="history-record__tag">症状</span>
+                  </button>
+                  <button class="history-record history-record--diet" type="button" data-record data-record-type="diet" data-record-title="早餐" data-record-meta="豆浆和全麦面包" data-record-time="07:50" data-record-date="2026年10月29日" data-record-body="豆浆和全麦面包。">
+                    <span class="history-record__icon"><svg class="btn__icon"><use href="#i-bowl"/></svg></span><span class="history-record__time">07:50</span>
+                    <span class="history-record__content"><span class="history-record__title">早餐</span><span class="history-record__meta">豆浆和全麦面包</span></span>
+                    <span class="history-record__tag">饮食</span>
+                  </button>
+                  <button class="history-record history-record--checkin" type="button" data-record data-record-type="checkin" data-record-title="今日服药" data-record-meta="0/2 · 今天还没有打卡" data-record-time="—" data-record-date="2026年10月29日" data-record-body="今天还没有服药打卡记录。">
+                    <span class="history-record__icon"><svg class="btn__icon"><use href="#i-pill"/></svg></span><span class="history-record__time">—</span>
+                    <span class="history-record__content"><span class="history-record__title">今日服药</span><span class="history-record__meta">0/2 · 今天还没有打卡</span></span>
+                    <span class="history-record__tag">打卡</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="history-empty glass glass--solid" data-empty hidden>
+            <div class="empty-state">
+              <svg class="empty-state__art" viewBox="0 0 120 120" aria-hidden="true"><path d="M60 104V58" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M58 78C39 76 27 63 29 45c19-1 31 13 29 33Z" fill="var(--accent-soft)" stroke="currentColor"/><path d="M61 62c19-2 30-15 28-32-18 0-30 13-28 32Z" fill="var(--accent-soft)" stroke="currentColor"/><path d="M38 92h44l-4 14H42Z" fill="var(--apricot-100)" stroke="currentColor"/></svg>
+              <h3 class="empty-state__title">这几天还是空白的</h3>
+              <p class="empty-state__desc">换一个日期范围，或者清除类型筛选，再看看。</p>
+              <button class="btn btn--secondary" type="button" data-clear-empty>清除筛选</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <nav class="shell__tabbar glass glass--nav" aria-label="移动端主导航">
+      <a class="shell__tab" href="#home" data-preview-only><svg class="shell__icon"><use href="#i-home"/></svg><span class="shell__tabbar-label">首页</span></a>
+      <a class="shell__tab" href="#history" aria-current="page"><svg class="shell__icon"><use href="#i-clock"/></svg><span class="shell__tabbar-label">历史</span></a>
+      <button class="shell__quick-add" type="button" aria-label="记一笔" aria-haspopup="dialog" data-sheet-open><svg class="shell__icon"><use href="#i-plus"/></svg></button>
+      <a class="shell__tab" href="#records" data-preview-only><svg class="shell__icon"><use href="#i-list"/></svg><span class="shell__tabbar-label">记录</span></a>
+      <a class="shell__tab" href="#profile" data-preview-only><svg class="shell__icon"><use href="#i-user"/></svg><span class="shell__tabbar-label">我的</span></a>
+    </nav>
+
+    <div class="shell-sheet" hidden data-sheet>
+      <button class="shell-sheet__backdrop" type="button" aria-label="关闭记录面板" data-sheet-close></button>
+      <section class="shell-sheet__panel glass glass--solid" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+        <div class="shell-sheet__handle" aria-hidden="true"></div><h2 class="shell-sheet__title" id="sheet-title">今天想记下什么？</h2><p class="shell-sheet__desc">不用一次写完整，先留下一点线索也很好。</p>
+        <div class="shell-sheet__actions"><button class="shell-sheet__action" type="button" data-sheet-action="症状"><svg class="shell__icon"><use href="#i-heart"/></svg>记症状</button><button class="shell-sheet__action" type="button" data-sheet-action="饮食"><svg class="shell__icon"><use href="#i-bowl"/></svg>记饮食</button><button class="shell-sheet__action" type="button" data-sheet-action="睡眠"><svg class="shell__icon"><use href="#i-moon"/></svg>记睡眠</button></div>
+        <button class="shell-sheet__cancel" type="button" data-sheet-close>取消</button>
+      </section>
+    </div>
+  </div>
+
+  <div class="modal" hidden data-record-modal>
+    <button class="modal__backdrop" type="button" aria-label="关闭编辑弹窗" data-record-close></button>
+    <section class="modal__panel history-edit glass glass--solid" role="dialog" aria-modal="true" aria-labelledby="record-modal-title" aria-describedby="record-modal-desc">
+      <button class="modal__close" type="button" aria-label="关闭" data-record-close><svg class="btn__icon"><use href="#i-close"/></svg></button>
+      <span class="history-record__tag" data-modal-tag>症状</span>
+      <h2 class="modal__title" id="record-modal-title" data-modal-title>看看这条记录</h2>
+      <p class="modal__desc" id="record-modal-desc">修改只在当前预览中演示，不会写入存储。</p>
+      <div class="history-edit__summary">
+        <div class="history-edit__summary-row"><span>记录时间</span><strong data-modal-time>2026年11月1日 08:40</strong></div>
+        <div class="history-edit__summary-row"><span>当时摘要</span><strong data-modal-meta>慢性胃炎 · 4/10</strong></div>
+      </div>
+      <div class="field">
+        <div class="field__label-row"><label class="field__label" for="record-note">补充或修改备注</label><span class="field__count"><span data-note-count>0</span> / 100</span></div>
+        <textarea class="field__control" id="record-note" maxlength="100" data-modal-note></textarea>
+        <p class="field__hint">真实版本会按记录类型打开对应表单。</p>
+      </div>
+      <div class="modal__actions" style="margin-top:24px">
+        <button class="btn btn--ghost" type="button" data-record-close>取消</button>
+        <button class="btn btn--primary" type="button" data-record-save>保存修改</button>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast-region" aria-live="polite" aria-atomic="true" data-toast-region></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var root = document.documentElement;
+      var toastRegion = document.querySelector('[data-toast-region]');
+      var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function toast(message) {
+        var item = document.createElement('div');
+        item.className = 'toast glass glass--card';
+        item.setAttribute('role', 'status');
+        item.innerHTML = '<span class="toast__icon"><svg class="btn__icon"><use href="#i-check"/></svg></span><p class="toast__message"></p><button class="toast__close" type="button" aria-label="关闭提示"><svg class="btn__icon"><use href="#i-close"/></svg></button>';
+        item.querySelector('.toast__message').textContent = message;
+        item.querySelector('.toast__close').addEventListener('click', function () { item.remove(); });
+        toastRegion.appendChild(item);
+        setTimeout(function () { if (item.isConnected) item.remove(); }, 4600);
+      }
+
+      function each(selector, callback) {
+        Array.prototype.forEach.call(document.querySelectorAll(selector), callback);
+      }
+
+      each('[data-preview-only]', function (link) {
+        link.addEventListener('click', function (event) {
+          event.preventDefault();
+          toast('这一轮只预览历史与趋势，其他页面尚未接入。');
+        });
+      });
+      each('[data-theme-toggle]', function (button) {
+        button.addEventListener('click', function () {
+          root.setAttribute('data-theme', root.getAttribute('data-theme') === 'green' ? 'blue' : 'green');
+        });
+      });
+
+      /* 移动端快速记录面板 */
+      var sheet = document.querySelector('[data-sheet]');
+      var sheetOpener = document.querySelector('[data-sheet-open]');
+      function openSheet() {
+        sheet.hidden = false;
+        document.body.style.overflow = 'hidden';
+        sheet.querySelector('.shell-sheet__action').focus();
+      }
+      function closeSheet() {
+        sheet.hidden = true;
+        document.body.style.overflow = '';
+        window.requestAnimationFrame(function () { sheetOpener.focus(); });
+      }
+      sheetOpener.addEventListener('click', openSheet);
+      each('[data-sheet-close]', function (button) { button.addEventListener('click', closeSheet); });
+      each('[data-sheet-action]', function (button) {
+        button.addEventListener('click', function () {
+          closeSheet();
+          toast('「记' + button.getAttribute('data-sheet-action') + '」将在对应记录页面接入。');
+        });
+      });
+
+      /* 固定演示数据：7 与 30 天窗口，含真实空值断点 */
+      var baseDate = '2026-11-01';
+      function dateKeyOffset(offset) {
+        var parts = baseDate.split('-').map(Number);
+        var date = new Date(parts[0], parts[1] - 1, parts[2]);
+        date.setDate(date.getDate() + offset);
+        var month = String(date.getMonth() + 1);
+        var day = String(date.getDate());
+        return date.getFullYear() + '-' + (month.length < 2 ? '0' + month : month) + '-' + (day.length < 2 ? '0' + day : day);
+      }
+      function makeWindow(days) {
+        var labels = [];
+        for (var i = days - 1; i >= 0; i -= 1) labels.push(dateKeyOffset(-i));
+        if (days === 7) {
+          return {
+            labels: labels,
+            sleep: [7.2, null, 6.5, 7.0, null, 7.3, 7.5],
+            severity: [null, 3.0, 4.0, null, 2.0, 3.0, 3.0],
+            index: [82, 0, 71, 76, 40, 85, 78]
+          };
+        }
+        var sleep = [], severity = [], index = [];
+        for (var j = 0; j < 30; j += 1) {
+          sleep.push(j === 2 || j === 8 || j === 17 || j === 26 ? null : Number((6.3 + ((j * 7) % 14) / 10).toFixed(1)));
+          severity.push(j === 4 || j === 12 || j === 21 || j === 27 ? null : 2 + (j * 5) % 5);
+          index.push(j === 0 || j === 6 ? 0 : 58 + (j * 13) % 36);
+        }
+        return { labels: labels, sleep: sleep, severity: severity, index: index };
+      }
+
+      var trend = { days: 7, data: makeWindow(7) };
+      var chart = document.querySelector('[data-chart]');
+      var tooltip = document.querySelector('[data-tooltip]');
+      var chartSummary = document.querySelector('[data-chart-summary]');
+      var chartEmpty = document.querySelector('[data-chart-empty]');
+
+      function formatDayLabel(key) {
+        var parts = key.split('-');
+        return parts[1] + '-' + parts[2];
+      }
+      function formatDayChinese(key) {
+        var parts = key.split('-').map(Number);
+        return parts[1] + '月' + parts[2] + '日';
+      }
+      function escapeText(value) {
+        return String(value).replace(/[&<>"']/g, function (char) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char];
+        });
+      }
+      function svgNode(name, attrs) {
+        var node = document.createElementNS('http://www.w3.org/2000/svg', name);
+        Object.keys(attrs).forEach(function (key) { node.setAttribute(key, attrs[key]); });
+        return node;
+      }
+      function smoothPath(points) {
+        if (!points.length) return '';
+        if (points.length === 1) return 'M' + points[0].x + ' ' + points[0].y + 'l.1 0';
+        var path = 'M' + points[0].x + ' ' + points[0].y;
+        for (var i = 0; i < points.length - 1; i += 1) {
+          var p0 = points[i - 1] || points[i];
+          var p1 = points[i];
+          var p2 = points[i + 1];
+          var p3 = points[i + 2] || p2;
+          var c1x = p1.x + (p2.x - p0.x) / 6;
+          var c1y = Math.max(22, Math.min(244, p1.y + (p2.y - p0.y) / 6));
+          var c2x = p2.x - (p3.x - p1.x) / 6;
+          var c2y = Math.max(22, Math.min(244, p2.y - (p3.y - p1.y) / 6));
+          path += 'C' + c1x.toFixed(1) + ' ' + c1y.toFixed(1) + ' ' + c2x.toFixed(1) + ' ' + c2y.toFixed(1) + ' ' + p2.x.toFixed(1) + ' ' + p2.y.toFixed(1);
+        }
+        return path;
+      }
+      function compactTicks(length, narrow) {
+        if (narrow) return length > 7 ? [0, 9, 19, length - 1] : [0, 2, 4, length - 1];
+        if (length > 7) return [0, 4, 9, 14, 19, 24, 29];
+        return Array.apply(null, Array(length)).map(function (_, i) { return i; });
+      }
+      function plotSeries(series, yFor, className, container, dots, colorClass) {
+        var fragments = [];
+        var current = [];
+        series.forEach(function (value, index) {
+          if (value === null) {
+            if (current.length) fragments.push(current);
+            current = [];
+          } else {
+            current.push({ x: xFor(index), y: yFor(value) });
+          }
+        });
+        if (current.length) fragments.push(current);
+        fragments.forEach(function (fragment) {
+          var path = svgNode('path', { d: smoothPath(fragment), class: 'trend-chart__line ' + className });
+          container.appendChild(path);
+        });
+        if (!dots) return;
+        series.forEach(function (value, index) {
+          if (value === null) return;
+          var labelText = formatDayChinese(trend.data.labels[index]) + '：' + (className.indexOf('sleep') >= 0 ? value + ' 小时' : className.indexOf('severity') >= 0 ? value.toFixed(1) + ' 分' : value + ' 分');
+          var dot = svgNode('circle', {
+            cx: xFor(index), cy: yFor(value), r: 3.4,
+            class: 'trend-chart__point ' + colorClass,
+            tabindex: '0', role: 'img', 'data-index': index, 'aria-label': labelText
+          });
+          var title = svgNode('title', {});
+          title.textContent = labelText;
+          dot.appendChild(title);
+          dot.addEventListener('mouseenter', function () { showTooltip(index); });
+          dot.addEventListener('mouseleave', hideTooltip);
+          container.appendChild(dot);
+        });
+      }
+      function showTooltip(index) {
+        var data = trend.data;
+        var sleep = data.sleep[index];
+        var severity = data.severity[index];
+        tooltip.innerHTML = '<span class="trend-tooltip__date">' + formatDayChinese(data.labels[index]) + '</span>' +
+          '<span class="trend-tooltip__row"><span>睡眠</span><strong>' + (sleep === null ? '未记录' : sleep.toFixed(1) + ' h') + '</strong></span>' +
+          '<span class="trend-tooltip__row"><span>不适</span><strong>' + (severity === null ? '未记录' : severity.toFixed(1) + ' 分') + '</strong></span>' +
+          '<span class="trend-tooltip__row"><span>健康指数</span><strong>' + data.index[index] + ' 分</strong></span>';
+        tooltip.hidden = false;
+        var bodyWidth = document.querySelector('[data-chart-body]').clientWidth || 1;
+        var px = xFor(index) / 1000 * bodyWidth;
+        tooltip.style.left = 'clamp(95px, ' + px + 'px, calc(100% - 95px))';
+      }
+      function hideTooltip() { tooltip.hidden = true; }
+
+      var plot = { left: 44, right: 40, top: 22, bottom: 1000, base: 36, height: 300 };
+      function xFor(index) {
+        var length = trend.data.labels.length;
+        if (length === 1) return 460;
+        return plot.left + index * ((plot.bottom - plot.left) / (length - 1));
+      }
+      function yForIndex(value) {
+        return 244 - value / 100 * (244 - plot.top);
+      }
+      function yForLife(value) {
+        return 244 - Math.min(12, Math.max(0, value)) / 12 * (244 - plot.top);
+      }
+
+      function renderChart() {
+        var data = trend.data;
+        var narrow = window.innerWidth <= 767;
+        chart.innerHTML = '';
+        chart.setAttribute('viewBox', '0 0 1000 300');
+        chart.setAttribute('aria-label', '近 ' + trend.days + ' 天睡眠、不适与健康指数趋势图，睡眠和不适无记录处断线');
+
+        var defs = svgNode('defs', {});
+        var gradient = svgNode('linearGradient', { id: 'index-area', x1: '0', y1: '0', x2: '0', y2: '1' });
+        gradient.appendChild(svgNode('stop', { offset: '0%', 'stop-color': 'var(--accent)', 'stop-opacity': '.16' }));
+        gradient.appendChild(svgNode('stop', { offset: '100%', 'stop-color': 'var(--accent)', 'stop-opacity': '0' }));
+        defs.appendChild(gradient);
+        chart.appendChild(defs);
+
+        for (var g = 0; g <= 4; g += 1) {
+          var y = plot.top + g * ((244 - plot.top) / 4);
+          chart.appendChild(svgNode('line', { x1: plot.left, x2: 960, y1: y, y2: y, class: 'trend-chart__grid' }));
+          var leftText = svgNode('text', { x: 8, y: y + 4 });
+          leftText.textContent = 12 - g * 3;
+          chart.appendChild(leftText);
+          var rightText = svgNode('text', { x: 994, y: y + 4, 'text-anchor': 'end' });
+          rightText.textContent = 100 - g * 25;
+          chart.appendChild(rightText);
+        }
+
+        var axisLeft = svgNode('text', { x: 8, y: 12, class: 'trend-chart__axis-title' });
+        axisLeft.textContent = 'h / 分';
+        chart.appendChild(axisLeft);
+        var axisRight = svgNode('text', { x: 994, y: 12, class: 'trend-chart__axis-title', 'text-anchor': 'end' });
+        axisRight.textContent = '指数';
+        chart.appendChild(axisRight);
+
+        var tickIndexes = compactTicks(data.labels.length, narrow);
+        tickIndexes.forEach(function (index) {
+          var label = svgNode('text', { x: xFor(index), y: 274, 'text-anchor': 'middle' });
+          label.textContent = formatDayLabel(data.labels[index]);
+          chart.appendChild(label);
+        });
+
+        var sleepPoints = [];
+        data.sleep.forEach(function (value, i) { if (value !== null) sleepPoints.push({ x: xFor(i), y: yForLife(value) }); });
+        var area = svgNode('path', {
+          d: 'M' + xFor(0) + ' 244 ' + data.index.map(function (value, i) { return 'L' + xFor(i) + ' ' + yForIndex(value); }).join(' ') + 'L' + xFor(data.labels.length - 1) + ' 244Z',
+          fill: 'url(#index-area)'
+        });
+        chart.appendChild(area);
+
+        plotSeries(data.index, yForIndex, 'trend-chart__line--index', chart, true, 'trend-chart__point--index');
+        plotSeries(data.sleep, yForLife, 'trend-chart__line--sleep', chart, true, 'trend-chart__point--sleep');
+        plotSeries(data.severity, yForLife, 'trend-chart__line--severity', chart, true, 'trend-chart__point--severity');
+
+        data.labels.forEach(function (label, index) {
+          var hit = svgNode('rect', { x: xFor(index) - 12, y: plot.top, width: 24, height: 230, class: 'trend-chart__hit' });
+          hit.addEventListener('mouseenter', function () { showTooltip(index); });
+          hit.addEventListener('mouseleave', hideTooltip);
+          chart.appendChild(hit);
+        });
+
+        chart.addEventListener('focusin', function (event) {
+          if (event.target.classList && event.target.classList.contains('trend-chart__point')) {
+            showTooltip(Number(event.target.getAttribute('data-index')));
+          }
+        });
+        chart.addEventListener('focusout', function (event) {
+          if (event.target.classList && event.target.classList.contains('trend-chart__point')) hideTooltip();
+        });
+
+        var sleepValues = data.sleep.filter(function (value) { return value !== null; });
+        var severityValues = data.severity.filter(function (value) { return value !== null; });
+        var averageSleep = sleepValues.length ? (sleepValues.reduce(function (a, b) { return a + b; }, 0) / sleepValues.length).toFixed(1) : '—';
+        var averageSeverity = severityValues.length ? (severityValues.reduce(function (a, b) { return a + b; }, 0) / severityValues.length).toFixed(1) : '—';
+        var peak = Math.max.apply(null, data.index);
+        document.querySelector('[data-summary-sleep]').textContent = averageSleep === '—' ? '暂无记录' : averageSleep + ' 小时';
+        document.querySelector('[data-summary-severity]').textContent = averageSeverity === '—' ? '暂无记录' : averageSeverity + ' 分';
+        document.querySelector('[data-summary-index]').textContent = peak + ' 分';
+        document.querySelector('[data-trend-range]').textContent = formatDayChinese(data.labels[0]) + ' – ' + formatDayChinese(data.labels[data.labels.length - 1]);
+        chartSummary.textContent = '近 ' + trend.days + ' 天' +
+          (averageSleep === '—' ? '没有足够睡眠记录' : '平均睡眠 ' + averageSleep + ' 小时') + '，' +
+          (averageSeverity === '—' ? '没有足够不适记录' : '平均不适 ' + averageSeverity + ' 分') + '，健康指数最高 ' + peak + ' 分。睡眠和不适的空白处表示当天没有对应记录。';
+        var hasAny = data.sleep.some(function (v) { return v !== null; }) || data.severity.some(function (v) { return v !== null; }) || data.index.some(function (v) { return v > 0; });
+        chartEmpty.hidden = hasAny;
+      }
+
+      each('[data-window]', function (button) {
+        button.addEventListener('click', function () {
+          trend.days = Number(button.getAttribute('data-window'));
+          trend.data = makeWindow(trend.days);
+          each('[data-window]', function (other) { other.setAttribute('aria-pressed', String(other === button)); });
+          hideTooltip();
+          renderChart();
+        });
+      });
+
+      var resizeTimer;
+      window.addEventListener('resize', function () {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(renderChart, 160);
+      });
+
+      /* 历史筛选 */
+      var selectedType = 'all';
+      var appliedType = 'all';
+      var startInput = document.getElementById('range-start');
+      var endInput = document.getElementById('range-end');
+      var rangeError = document.querySelector('[data-range-error]');
+      var groups = Array.prototype.slice.call(document.querySelectorAll('[data-group]'));
+      var emptyState = document.querySelector('[data-empty]');
+      var listCount = document.querySelector('[data-list-count]');
+
+      function applyTypeFilter() {
+        var total = 0;
+        var visibleDays = 0;
+        groups.forEach(function (group) {
+          var inRange = group.getAttribute('data-group') >= startInput.value && group.getAttribute('data-group') <= endInput.value;
+          var visibleRecords = 0;
+          Array.prototype.forEach.call(group.querySelectorAll('[data-record]'), function (record) {
+            var matchType = appliedType === 'all' || record.getAttribute('data-record-type') === appliedType;
+            record.hidden = !inRange || !matchType;
+            if (!record.hidden) visibleRecords += 1;
+          });
+          var body = group.querySelector('.history-group__body');
+          var hasVisible = inRange && visibleRecords > 0;
+          group.hidden = !hasVisible;
+          if (hasVisible) {
+            visibleDays += 1;
+            total += visibleRecords;
+            if (!body.hasAttribute('data-original-hidden')) {
+              body.setAttribute('data-original-hidden', String(body.hidden));
+            }
+          }
+        });
+        emptyState.hidden = total > 0;
+        document.querySelector('[data-groups]').hidden = total === 0;
+        listCount.textContent = total > 0 ? visibleDays + ' 天 · ' + total + ' 条记录' : '没有匹配的记录';
+      }
+
+      each('[data-type]', function (button) {
+        button.addEventListener('click', function () {
+          selectedType = button.getAttribute('data-type');
+          each('[data-type]', function (other) { other.setAttribute('aria-pressed', String(other === button)); });
+        });
+      });
+      document.querySelector('[data-query]').addEventListener('click', function () {
+        rangeError.hidden = true;
+        if (!startInput.value || !endInput.value) {
+          rangeError.textContent = '请选择完整的开始和结束日期。';
+          rangeError.hidden = false;
+          return;
+        }
+        if (startInput.value > endInput.value) {
+          rangeError.textContent = '开始日期需要早于或等于结束日期。';
+          rangeError.hidden = false;
+          startInput.focus();
+          return;
+        }
+        appliedType = selectedType;
+        applyTypeFilter();
+        toast('已按所选日期与类型重新整理。');
+      });
+      function resetFilters() {
+        startInput.value = '2026-10-26';
+        endInput.value = '2026-11-01';
+        selectedType = 'all';
+        appliedType = 'all';
+        rangeError.hidden = true;
+        each('[data-type]', function (button) { button.setAttribute('aria-pressed', String(button.getAttribute('data-type') === 'all')); });
+        groups.forEach(function (group) {
+          group.hidden = false;
+          var body = group.querySelector('.history-group__body');
+          body.hidden = group.getAttribute('data-group') !== '2026-11-01' && group.getAttribute('data-group') !== '2026-10-31';
+          var toggle = group.querySelector('.history-group__toggle');
+          toggle.setAttribute('aria-expanded', String(!body.hidden));
+        });
+        emptyState.hidden = true;
+        document.querySelector('[data-groups]').hidden = false;
+        listCount.textContent = '4 天 · 14 条记录';
+      }
+      document.querySelector('[data-reset-filter]').addEventListener('click', function () {
+        resetFilters();
+        toast('筛选已重置。');
+      });
+      document.querySelector('[data-clear-empty]').addEventListener('click', function () {
+        resetFilters();
+        toast('筛选已清除。');
+      });
+
+      /* 手风琴 */
+      each('.history-group__toggle', function (button) {
+        button.addEventListener('click', function () {
+          var body = document.getElementById(button.getAttribute('aria-controls'));
+          var expanded = button.getAttribute('aria-expanded') === 'true';
+          button.setAttribute('aria-expanded', String(!expanded));
+          body.hidden = expanded;
+        });
+      });
+
+      /* 记录编辑弹窗 */
+      var modal = document.querySelector('[data-record-modal]');
+      var modalOpener = null;
+      var modalNote = document.querySelector('[data-modal-note]');
+      var noteCount = document.querySelector('[data-note-count]');
+      modalNote.addEventListener('input', function () { noteCount.textContent = modalNote.value.length; });
+      function openRecordModal(record) {
+        modalOpener = record;
+        document.querySelector('[data-modal-tag]').textContent = record.getAttribute('data-record-type') === 'symptom' ? '症状' : record.getAttribute('data-record-type') === 'diet' ? '饮食' : record.getAttribute('data-record-type') === 'sleep' ? '睡眠' : '打卡';
+        document.querySelector('[data-modal-title]').textContent = record.getAttribute('data-record-title');
+        document.querySelector('[data-modal-time]').textContent = record.getAttribute('data-record-date') + ' ' + record.getAttribute('data-record-time');
+        document.querySelector('[data-modal-meta]').textContent = record.getAttribute('data-record-meta');
+        modalNote.value = record.getAttribute('data-record-body') || '';
+        noteCount.textContent = modalNote.value.length;
+        modal.hidden = false;
+        document.body.style.overflow = 'hidden';
+        window.setTimeout(function () { modalNote.focus(); }, 60);
+      }
+      function closeRecordModal() {
+        modal.hidden = true;
+        document.body.style.overflow = '';
+        if (modalOpener) modalOpener.focus();
+      }
+      each('[data-record]', function (record) {
+        record.addEventListener('click', function () { openRecordModal(record); });
+      });
+      each('[data-record-close]', function (button) { button.addEventListener('click', closeRecordModal); });
+      document.querySelector('[data-record-save]').addEventListener('click', function () {
+        closeRecordModal();
+        toast('预览已更新；真实版本才会写入本机记录。');
+      });
+      function trapFocus(event, panel) {
+        if (event.key !== 'Tab' || !panel) return;
+        var focusable = Array.prototype.filter.call(
+          panel.querySelectorAll('a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'),
+          function (element) { return element.offsetParent !== null; }
+        );
+        if (!focusable.length) return;
+        var first = focusable[0];
+        var last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') {
+          if (!modal.hidden) { closeRecordModal(); return; }
+          if (!sheet.hidden) closeSheet();
+          return;
+        }
+        if (event.key === 'Tab') {
+          if (!modal.hidden) { trapFocus(event, modal.querySelector('.modal__panel')); return; }
+          if (!sheet.hidden) trapFocus(event, sheet.querySelector('.shell-sheet__panel'));
+        }
+      });
+
+      /* Chromium 对 SVG 数据点的脚本化 focus 不派发焦点事件，Tab 后显式同步提示 */
+      document.addEventListener('keyup', function (event) {
+        if (event.key !== 'Tab') return;
+        window.setTimeout(function () {
+          if (!modal.hidden || !sheet.hidden) return;
+          var point = document.activeElement;
+          if (point && point.classList && point.classList.contains('trend-chart__point')) {
+            showTooltip(Number(point.getAttribute('data-index')));
+          } else {
+            hideTooltip();
+          }
+        }, 0);
+      });
+
+      var requestedTheme = new URLSearchParams(window.location.search).get('theme');
+      if (requestedTheme === 'green' || requestedTheme === 'blue') root.setAttribute('data-theme', requestedTheme);
+      renderChart();
+    }());
+  </script>
+</body>
+</html>

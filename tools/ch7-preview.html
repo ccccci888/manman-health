@@ -1,0 +1,138 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<title>第 7 章 系统实现与功能演示 · 图片核对</title><style>
+:root{--ink:#2c2a27;--ink2:#5f5a52;--line:#e6e0d6;--bg:#fbf8f3;}
+body{margin:0;padding:40px 32px 64px;background:var(--bg);color:var(--ink);
+font:16px/1.85 "Songti SC","Source Han Serif SC",Georgia,serif;}
+main{max-width:900px;margin:0 auto;}
+h1{font-size:28px;letter-spacing:.02em;margin:8px 0 24px;padding-bottom:12px;border-bottom:2px solid var(--line);}
+h2{font-size:19px;margin:40px 0 12px;color:#3a362f;}
+p{margin:12px 0;text-align:justify;}
+p.li{margin:8px 0 8px 14px;color:var(--ink2);}
+strong{color:#1f1d1a;}
+code{font:13px/1.5 "Cascadia Mono",Consolas,monospace;background:#f0eade;padding:1px 5px;border-radius:4px;}
+pre{background:#f4efe4;border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow:auto;}
+pre code{background:none;padding:0;}
+figure{margin:22px 0 26px;}
+img{width:100%;border:1px solid var(--line);border-radius:10px;background:#fff;
+box-shadow:0 2px 10px rgba(80,66,46,.07);}
+figcaption{margin-top:8px;font-size:13px;color:var(--ink2);text-align:center;}
+table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px;}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top;}
+th{background:#f3ede1;font-weight:600;}
+blockquote{margin:14px 0;padding:8px 14px;border-left:3px solid #d8cdb8;color:var(--ink2);}
+.hint{font-size:12.5px;color:#8b8378;margin-bottom:26px;}
+</style></head>
+<body><main><p class="hint">本页用于核对第七章的配图与图文对应关系，内容与 08-course-report.md 第 7 章一致，图片取自 docs/report/。</p>
+<h1>7 系统实现与功能演示</h1>
+<p>本章按页面逐一演示系统的实际形态。截图取自浏览器以 <code>file://</code> 打开的本机版本，桌面端 1440 × 1000、主题为晨雾绿，移动端 390 × 844；演示数据的构成见 7.2。各演示小节末尾标出对应的功能需求与验收标准，可与第 2 章的清单逐条对照。</p>
+<h2>7.1 落地规模与页面清单</h2>
+<p>九个页面（首页、症状、饮食、睡眠、慢病、药品、历史与趋势、设置、关于）全部为真实视图，读写九个存储键，没有静态占位页。落地规模如下：</p>
+<table><thead><tr><th>项</th><th>数量</th><th>说明</th></tr></thead><tbody><tr><td>脚本</td><td>47</td><td>按 8 层组织，加载顺序即依赖顺序</td></tr><tr><td>控制器</td><td>14</td><td>路由 1、存储 1、业务 12</td></tr><tr><td>实体</td><td>11</td><td>九个存储键 + 打卡项 + 只读药品库</td></tr><tr><td>值对象</td><td>6</td><td>全部冻结、读时计算</td></tr><tr><td>工具类</td><td>6</td><td>校验、日期、聚合、图片、提示、标识</td></tr><tr><td>视图</td><td>12</td><td>九个路由页 + 外壳、弹窗、快速记录</td></tr><tr><td>路由</td><td>9</td><td>Hash 路由，未知路由回首页</td></tr><tr><td>样式</td><td>13 个文件</td><td>令牌 → 背景 → 玻璃 → 外壳 → 组件 → 逐页</td></tr><tr><td>素材</td><td>19 张 WebP / 772 KB</td><td>由 <code>tools/build-assets.mjs</code> 从原图生成</td></tr><tr><td>验收脚本</td><td>16 个</td><td>全部零依赖 CDP</td></tr></tbody></table>
+<p>目录结构：</p>
+<pre><code>js/
+├── config/constants.js       # 阈值、路由、存储键（纯数据，无逻辑）
+├── utils/                    # U01–U06
+├── entities/                 # E01–E11
+├── valueObjects/             # V01–V06
+├── storage/storage-controller.js   # C02 唯一存储入口
+├── controllers/              # C03–C14
+├── views/                    # B01–B12
+│   └── components/           # 弹窗、快速记录、植物场景
+├── router/router-controller.js     # C01
+└── main.js                   # 启动装配</code></pre>
+<h2>7.2 演示环境与演示数据</h2>
+<p>演示数据的构成见表 7‑1。</p>
+<table><thead><tr><th>类别</th><th>演示内容</th><th>说明</th></tr></thead><tbody><tr><td>慢病</td><td>高血压（高盐、腌制）、2 型糖尿病（高糖、精制碳水）、慢性胃炎（辛辣、生冷）</td><td>3 项，均未归档</td></tr><tr><td>药品</td><td>氨氯地平片 5 mg / 次·每日 1 次·早饭后；二甲双胍缓释片 0.5 g / 次·每日 2 次·随餐；铝碳酸镁咀嚼片 1 片 / 次·胃部不适时服用</td><td>3 项，其中 1 项无图片</td></tr><tr><td>今日记录</td><td>症状 1 条（高血压，3 / 10）、饮食 4 条（早 / 午 / 晚 / 加餐各 1）；昨夜睡眠归 11‑01</td><td>首页口径 5 条</td></tr><tr><td>近 7 天</td><td>10‑27 至 11‑02 的日志与打卡摘要</td><td>39 条</td></tr><tr><td>打卡</td><td>11‑01、11‑02 两天，每日 3 项，今日已服 2 项</td><td>2 天</td></tr><tr><td>花园</td><td>向日葵，种子阶段，成长值 8，水分 90，连续浇水 1 天</td><td>—</td></tr><tr><td>水滴</td><td>余额 1，今日已浇 1 次（上限 3 次）</td><td>—</td></tr></tbody></table>
+<p>演示数据通过控制器接口写入（<code>C.controllers.*.create()</code>），与手工录入经过同一套字段校验、跨天判断与花园结算；写入时间按「此刻之前」反推，避免凌晨截图时被「记录时间不能晚于现在」拒绝。截图只做等比缩放，未做后期修饰。</p>
+<h2>7.3 首页：一天的健康结论</h2>
+<figure><img src="../docs/report/r-web-home.png" alt="图 R‑5 首页"><figcaption>图 R‑5　首页（1440 × 1000；指数、花园、用药打卡三块主卡，一屏给出当日结论）</figcaption></figure>
+<p>首页首屏回答两个问题：今天过得怎么样，接下来该做什么。截图中的内容依次是——一句结论「今天已经留下 5 条记录，健康指数 60 分（一般）」；指数卡 60 分与四个维度（饮食规律 25 / 25、忌口遵守 25 / 25、睡眠充足 0 / 25、按时服药 10 / 25）；花园卡（向日葵·种子，还差 72 到下一阶段，状态健康，成长值 8、可用水滴 1、连续浇水 1 天、今日 1 / 3 次）；用药打卡（氨氯地平片 5 mg / 次，已服 2 / 3）。首屏之下接今日概览与本周四项指标（有效记录天数、平均睡眠、平均不适、服药依从天数）。</p>
+<p>60 分由四维相加得出，其中睡眠维度为 0 并非漏记：昨夜那一觉的归属日是 11 月 1 日，而此刻是 11 月 2 日下午，当日尚无睡眠记录。指数卡脚注「四个维度各 25 分：睡眠按入睡日归属，昨夜那一觉算在昨天」讲的就是这一点，四维计分与缺失记 0 的口径见 2.3.1。（FR‑01、FR‑17、FR‑18；AC‑01、AC‑21、AC‑27）</p>
+<h2>7.4 症状：三步记完一条</h2>
+<figure><img src="../docs/report/r-web-symptom.png" alt="图 R‑6 症状日志"><figcaption>图 R‑6　症状日志（1440 × 1000；左侧表单、右侧当日摘要、下方最近记录）</figcaption></figure>
+<p>顶部三项统计只看当天：今天 1 条、平均不适 3.0 / 10、最近一次 17:19。表单有三个必填项——关联慢病（下拉只列未归档项，此处为「高血压」）、此刻的不适程度、症状描述——加一个可改的记录时间。不适程度取 1–10，滑杆两端写明「1 几乎无感」「10 非常难受」，选中 3 时右侧同步显示「轻微，有些存在感」；描述上限 50 字，占位文案是「比如：饭后有一点胃胀，休息后慢慢缓解。」</p>
+<p>右侧「这一刻的记录」与表单同源，保存后无需滚动即可确认写入：关联慢病、3 / 10·轻微、内容「饭后胃部隐隐发胀」。卡片底部一句「如果不适持续或加重，请及时联系专业医生。这里的分数不用于自我诊断。」把边界写在记录的位置上。下方最近记录按时间倒序，每条带编辑与删除。</p>
+<p>严重度用 1–10 而不是 1–5，是因为五档分不出「轻微」与「有点难受」，而这两者的差别决定了要不要改作息。（FR‑03、FR‑04；AC‑04–05、AC‑19）</p>
+<h2>7.5 饮食：一顿饭只问两件事</h2>
+<figure><img src="../docs/report/r-web-diet.png" alt="图 R‑7 饮食记录"><figcaption>图 R‑7　饮食记录（1440 × 1000；餐次分段、忌口多选、今日餐次与最近一餐）</figcaption></figure>
+<p>顶部三项：今日餐次 3 / 3、今日记录 4 条、忌口命中 0 条。「餐次」按早、中、晚三格是否都有记录计，加餐不计入——只吃加餐的一天，饮食规律得 5 分而不是 25（2.3.1 第 1 条）。</p>
+<p>表单只问两件事：这一餐是哪一顿（早 / 午 / 晚 / 加餐四段，此处选中晚餐），吃了什么（上限 50 字，占位文案「比如：清蒸鲈鱼、西兰花和半碗米饭」）。其余三项可选：忌口标签（高盐、腌制、高糖、精制碳水、辛辣、生冷，可多选，下方提示「只是如实标记，不做好坏评判，没有涉及可以不选」）、备注（上限 100 字）、时间。</p>
+<p>右侧给出今日餐次分布（早 1、午 1、晚 1、加餐 1）与最近一餐（早餐，小米粥·水煮蛋·凉拌菠菜，忌口标记未勾选），并说明标签的用途：「标签只用于回看饮食与症状的关系，不必因为一次勾选而责怪自己」。忌口标签取自未归档慢病的并集，命中后按记录条数在指数里扣分。（FR‑05、FR‑06；AC‑06–07、AC‑22）</p>
+<h2>7.6 睡眠：两个时刻与一条上限</h2>
+<figure><img src="../docs/report/r-web-sleep.png" alt="图 R‑8 睡眠记录"><figcaption>图 R‑8　睡眠记录（1440 × 1000；入睡与起床两个时刻，时长与归属日由系统算出）</figcaption></figure>
+<p>顶部三项：最近一夜 7 小时 30 分、近 7 天平均 8.2 小时、目标 7.0 小时。表单只填两个时刻——入睡 2026 / 11 / 01 23:30、起床 2026 / 11 / 02 07:00——时长与归属日由系统算出；星级 1–5，此处 4 星「比较轻松」；备注可选。</p>
+<p>右侧「这一夜的预览」把算出的结果摊开：7 小时 30 分、入睡日 11 月 1 日、23:30 → 07:00、4 星。归属日取入睡日期，所以这条记录落在 11 月 1 日，这也是 7.3 中当日睡眠维度为 0 的原因。卡片底部一句「目标睡眠用于个人对照，不必为了达标而焦虑，时长与星级都没有标准答案」。</p>
+<figure><img src="../docs/report/r-sleep-limit-form.png" alt="图 R‑9 睡眠超限"><figcaption>图 R‑9　单次睡眠超限被拒绝（1440 × 1000；提示出现在起床时间下方，保存不生效）</figcaption></figure>
+<p>图 R‑9 是边界情形：入睡 2026 / 11 / 01 10:51、起床 2026 / 11 / 02 16:46，跨天按次日处理得到近 30 小时，起床时间下方直接给出提示并拒绝保存。判定值为 1439 分钟（23 小时 59 分），界面文案按整点写作「不超过 24 小时」。存量中已超限的记录不删除、不修改，在列表与首页显示「时长待核对」，不计入指数与周均值。（FR‑09、FR‑10；AC‑11–12、AC‑31）</p>
+<h2>7.7 慢病：先有档案，记录才有归属</h2>
+<figure><img src="../docs/report/r-web-disease.png" alt="图 R‑10 慢性病管理"><figcaption>图 R‑10　慢性病管理（1440 × 1000；三张未归档卡片、忌口标签与用途说明）</figcaption></figure>
+<p>页面顶部写明「3 项未归档」，紧跟一句「这里只显示未归档的慢病；归档后历史记录仍然保留。」三张卡片分别是高血压（高盐、腌制）、2 型糖尿病（高糖、精制碳水）、慢性胃炎（辛辣、生冷），每张带创建日期、编辑与归档。</p>
+<p>下方「这些标签会用在哪些」把这条链讲完整：① 症状记录挂在某一种慢病上，按慢病回看更清楚；② 所有未归档慢病的忌口标签取并集，出现在饮食表单里；③ 保存饮食记录时打上忌口标记，当天指数会扣分。慢病是全系统唯一需要先建档的对象——没有它，症状页只能引导去添加，饮食的忌口标签也没有来源。归档不删除，历史仍可读。（FR‑02、FR‑16；AC‑02–03、AC‑18、AC‑20）</p>
+<h2>7.8 药品：一次录入，每天打卡</h2>
+<figure><img src="../docs/report/r-web-medicine.png" alt="图 R‑11 药品台账"><figcaption>图 R‑11　药品台账与服药打卡（1440 × 1000；检索入口、今日打卡 2 / 3、三张台账卡片）</figcaption></figure>
+<p>顶部是检索入口「搜索药品名称、别名或拼音」与「手动新增」。中间是当日打卡：已保存 2 / 3，可切「今日 / 昨日」，三项分别列出药名、单次用量、频率与服用时机——氨氯地平片 5 mg / 次·每日 1 次·早饭后（已勾）、二甲双胍缓释片 0.5 g / 次·每日 2 次·随餐（已勾）、铝碳酸镁咀嚼片 1 片 / 次·胃部不适时服用（未勾）；底注「保存后仍可修改，同一天只保留一条记录」。下方是台账卡片，带缩略图或占位图标、用量与频率、编辑与归档。</p>
+<p>药品一次录入、长期复用，每天只剩一个动作。打卡是独立的每日事项，不写进三类日志——这一取舍见 5.3.6；同日重复保存整条覆盖，对应 E06 对 E07 的组合关系（3.3）；三项全部勾选可领 1 滴。内置药品库约 40 条，按名称、别名、拼音全拼与首字母四个字段匹配，无结果时提示「未找到，可直接手动录入」并切到手动表单。（FR‑07、FR‑08、FR‑19；AC‑08–10、AC‑25、AC‑30）</p>
+<h2>7.9 历史与趋势：按日回看，看线看势</h2>
+<figure><img src="../docs/report/r-web-history.png" alt="图 R‑12 历史与趋势"><figcaption>图 R‑12　历史与趋势（1440 × 1000；日期与类型筛选、七天三线、按日折叠）</figcaption></figure>
+<p>顶部是日期区间 2026 / 10 / 27–2026 / 11 / 02 与类型筛选（全部 / 症状 / 饮食 / 睡眠 / 打卡），右侧重置与查询。趋势卡「身体的轻轻起伏」可在 7 天与 30 天之间切换，三条线分别是睡眠·小时（左轴）、不适·1–10 分、健康指数·0–100（右轴）；下方三项摘要——平均睡眠 8.2 小时、平均不适 3.0 分、指数最高 65 分，并注明「空白处表示当天没有对应记录，指数为 0 表示那天还没有任何记录」。</p>
+<p>下方「日子，一天一天」按日折叠：7 天共 39 条记录，每日一行显示日期、健康指数与打卡进度（11 月 2 日，今天·周一，60 分·一般，打卡 2 / 3），右侧箭头展开当日全部记录，可就地编辑。睡眠与不适在无记录处断开、指数连续绘制——指数是每日必有的派生值，断开反而掩盖了断记这一事实（4.8.3）。（FR‑11、FR‑12；AC‑13–14、AC‑23）</p>
+<h2>7.10 设置与关于：外观、目标与数据</h2>
+<figure><img src="../docs/report/r-web-settings.png" alt="图 R‑13 设置"><figcaption>图 R‑13　设置（1440 × 1000；主题、品种、每日目标、当前配置与数据入口）</figcaption></figure>
+<figure><img src="../docs/report/r-web-about.png" alt="图 R‑14 关于"><figcaption>图 R‑14　关于（1440 × 1000；三条取向、九个页面清单、项目信息）</figcaption></figure>
+<p>设置页分四块。外观：晨雾绿与云朵蓝两套主题，切换即时生效并写入 <code>chealth.settings</code>，正文对比度保持在 4.5:1 以上。植物品种：五个品种可换，页内写明「品种只改形象，成长值、水分与枯萎次数都沿用」。每日目标：目标睡眠 7.0 小时，范围 0.5–14、步长 0.5，下方给出口径「与目标相差 1 分钟以内得 25 分，1 小时以内得 15 分，超过 1 小时得 5 分，当天没有睡眠记录得 0 分」。右侧当前配置显示主题、目标睡眠、品种与占用 29.4 KB——这是九个键的合计，对应表 7‑1 的演示规模；6.8 的 143.3 KB 是 1000 条记录的压测数据。</p>
+<p>数据与存储位于页面下方：导出把九个键写成一个 JSON（含 <code>version</code>、<code>exportedAt</code>、<code>data</code>），导入先校验版本、键名与类型，覆盖前二次确认，损坏文件整份拒绝、不写一半；清空二次确认后回到默认值。导出格式保留 <code>version</code> 字段，是为了字段变更后仍能按版本迁移。</p>
+<p>关于页给出三条取向（安静记录、长期陪伴；先看趋势，再谈改变；数据只属于你）、九个页面的能力清单与项目信息（运行方式、技术栈、数据存储），免责声明写明「指数只做参考，不做诊断，也不替代医嘱」；页面顶部显示版本号，版本记录写明当前构建时间，用于核对打开的是哪一版（6.6）。（FR‑13–15；AC‑15–17、AC‑24）</p>
+<h2>7.11 移动端：同一套语言</h2>
+<p>移动端形态见图 R‑2：≤1023 px 切换为页头 + 底部四个 Tab + 中央「＋」快速记录面板，九页在两套主题下均无横向滚动。两端共用同一套设计令牌，同一张卡片在桌面端是两列、在移动端变成单列，圆角、阴影、毛玻璃强度与字号阶梯都取自同一批变量；触控目标不小于 44 px，关闭系统透明度时毛玻璃退为实心雾面。（FR‑14、NFR‑02）</p>
+<h2>7.12 一次完整的使用流程</h2>
+<p>把九个页面串起来，一次典型使用是这样：</p>
+<p class="li">1. 首次打开，首页只有一句引导与空状态；进「慢病」添加高血压，勾选「高盐、腌制」两个忌口标签。</p>
+<p class="li">2. 进「药品」搜索或手动新增三种药，填单次用量与频率；回到首页，打卡卡已按台账生成当日三项。</p>
+<p class="li">3. 一天里依次记录：早餐、午餐、晚餐（勾选忌口时当天指数扣分）、一条症状（关联高血压、3 / 10）、昨夜睡眠（只填两个时刻，归到入睡日）。</p>
+<p class="li">4. 记录与打卡各得 1 滴，指数 ≥85 再得 2 滴；用 1 滴浇水，水分 +30、成长 +8，每日浇水上限 3 次。</p>
+<p class="li">5. 次日打开时跨日结算自动补上衰减与状态迁移；进「历史与趋势」按区间回看，切换 7 / 30 天看三条线；换设备时在「设置」导出 JSON。</p>
+<p>（UC01–UC19 的主流程即由此展开，见 2.8。）</p>
+<h2>7.13 关键实现片段</h2>
+<p><strong>（1）跨键事务与逆序回滚。</strong> 花园浇水同时改两个键，任何一步失败都要回到起点：</p>
+<pre><code>const g0 = C02.snapshot(&#x27;chealth.garden&#x27;);
+const w0 = C02.snapshot(&#x27;chealth.waterWallet&#x27;);
+try {
+  C02.write(&#x27;chealth.garden&#x27;, nextGarden);
+  C02.write(&#x27;chealth.waterWallet&#x27;, nextWallet);
+} catch (error) {
+  C02.restore(&#x27;chealth.garden&#x27;, g0);
+  C02.restore(&#x27;chealth.waterWallet&#x27;, w0);
+  throw error;
+}</code></pre>
+<p>顺序固定「先花园、后水滴」，回滚按逆序——如果反过来先恢复水滴再恢复花园，中间态会出现「水滴扣了但花没浇」。</p>
+<p><strong>（2）软上限前置校验。</strong> 不依赖浏览器配额异常：</p>
+<pre><code>write(key, value):
+  serialized = JSON.stringify(value)
+  nextTotal  = 九键总量 - 旧值长度 + serialized 长度
+  if nextTotal &gt; SOFT_LIMIT and 新值不小于旧值:
+      throw StorageError(&#x27;QUOTA&#x27;)
+  rawWrite(key, serialized)</code></pre>
+<p><code>新值不小于旧值</code> 对应「已超限时仍允许写入更小值」，用于避免清理死锁。</p>
+<p><strong>（3）指数：先判全空。</strong> 这段逻辑对应需求里两条规则的冲突：</p>
+<pre><code>if 无饮食 且 无睡眠 且 无打卡项 且 无未归档药品: return 0
+...四维计分...
+服药维度 = 台账为空 ? 25 : 按打卡算</code></pre>
+<p><strong>（4）Settle 的幂等。</strong> 每次结算后立刻把 <code>lastSettleDate</code> 前移，同一天调多次不会重复扣水：</p>
+<pre><code>settle(today):
+  n = diffDays(lastSettleDate, today)
+  if n &lt;= 0: return garden          // 幂等出口
+  for i in 1..n: 衰减 → 判状态
+  lastSettleDate = today</code></pre>
+<p><strong>（5）内联 SVG 折线。</strong> 三条线共用一个绘制函数，区别只在 <code>null</code> 的处理：</p>
+<pre><code>for 每个点 i:
+  if value[i] == null:
+      if !spanGaps: path += &#x27; M&#x27;   // 断点：起新段
+      continue
+  path += (首次 ? &#x27; M&#x27; : &#x27; L&#x27;) + x(i) + &#x27;,&#x27; + y(value[i])</code></pre>
+<p>指数用 <code>spanGaps: true</code>（无记录日取 0 分，连续绘制），睡眠与不适用 <code>false</code>（无记录就断开）。</p>
+<h2>7.14 运行与发布</h2>
+<p><strong>本地运行</strong>：双击 <code>index.html</code>。不需要 <code>npm install</code>、不需要服务器、不需要联网。</p>
+<p><strong>在线访问</strong>：<code>tools/build-dist.py</code> 从源码裁出发布目录（80 个文件 / 1261 KB，排除文档、截图、测试脚本与原图），部署为静态站点。访问时需要 <code>?sharecode=</code> 参数种一次会话 cookie，之后的资源请求都带这个 cookie。</p>
+<p><strong>版本与缓存</strong>：<code>tools/bump-version.py</code> 给 60 处资源引用打分钟级版本号，同步写 <code>&lt;html data-build&gt;</code>。关于页「版本记录」显示当前构建时间，用户可自行确认打开的是哪一版。</p>
+<p><strong>打包交付</strong>：<code>tools/pack.py</code> 生成完整 zip（350 个文件 / 28.8 MB，含文档、图、截图与脚本）。</p>
+<p>&lt;div style=&quot;page-break-after: always;&quot;&gt;&lt;/div&gt;</p></main></body></html>

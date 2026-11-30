@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="617" height="842" viewBox="0 0 617 842">
+<rect width="617" height="842" fill="#FFFFFF"/>
+<polyline points="177.2,330.0 229.5,254.0" fill="none" stroke="#8B8179" stroke-width="1.1" stroke-dasharray="5,4" stroke-linejoin="round"/>
+<path d="M228.6,261.9 L229.5,254.0 L222.4,257.7" fill="none" stroke="#8B8179" stroke-width="1.1"/>
+<polyline points="307.6,306.0 308.0,254.0" fill="none" stroke="#8B8179" stroke-width="1.1" stroke-dasharray="5,4" stroke-linejoin="round"/>
+<path d="M311.7,261.1 L308.0,254.0 L304.2,261.0" fill="none" stroke="#8B8179" stroke-width="1.1"/>
+<polyline points="428.1,314.0 387.2,254.0" fill="none" stroke="#8B8179" stroke-width="1.1" stroke-dasharray="5,4" stroke-linejoin="round"/>
+<path d="M394.3,257.7 L387.2,254.0 L388.1,262.0" fill="none" stroke="#8B8179" stroke-width="1.1"/>
+<polyline points="308.0,604.0 307.6,552.0" fill="none" stroke="#8B8179" stroke-width="1.1" stroke-dasharray="5,4" stroke-linejoin="round"/>
+<path d="M311.4,559.0 L307.6,552.0 L303.9,559.1" fill="none" stroke="#8B8179" stroke-width="1.1"/>
+<rect x="221.8" y="24.0" width="173.8" height="230.0" fill="#E4F3F6" stroke="#2E7B8E" stroke-width="1.1"/>
+<text x="308.7" y="46.0" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="13.5" font-weight="600" fill="#16323B">回顾与分析簇</text>
+<text x="308.7" y="63.0" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="10" fill="#4A7A88">图 5-5A / 5-5B · 9 类</text>
+<line x1="221.8" y1="75.0" x2="395.6" y2="75.0" stroke="#2E7B8E" stroke-width="1.1"/>
+<text x="232.8" y="93.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">B02 首页视图、B09 历史视</text>
+<text x="244.8" y="109.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">图</text>
+<text x="232.8" y="128.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">C10 历史、C11 指数、C12</text>
+<text x="244.8" y="144.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">图表</text>
+<text x="232.8" y="163.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">V01 指数、V02 指标、V03</text>
+<text x="244.8" y="179.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">数据集、V04 分组</text>
+<text x="232.8" y="198.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">特征：唯一零写操作簇</text>
+<line x1="221.8" y1="209.0" x2="395.6" y2="209.0" stroke="#2E7B8E" stroke-width="1.1"/>
+<text x="232.8" y="228.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">calcDaily(date)</text>
+<text x="244.8" y="244.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">buildDataset(days)</text>
+<rect x="24.0" y="330.0" width="169.9" height="198.0" fill="#E4F3F6" stroke="#2E7B8E" stroke-width="1.1"/>
+<text x="109.0" y="352.0" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="13.5" font-weight="600" fill="#16323B">健康记录簇</text>
+<text x="109.0" y="369.0" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="10" fill="#4A7A88">图 5-3A / 5-3B · 12 类</text>
+<line x1="24.0" y1="381.0" x2="193.9" y2="381.0" stroke="#2E7B8E" stroke-width="1.1"/>
+<text x="35.0" y="399.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">B03–B06 四个记录视图</text>
+<text x="35.0" y="418.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">C03–C06 四个记录控制器</text>
+<text x="35.0" y="437.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">E01 慢病、E02–E04 三类</text>
+<text x="47.0" y="453.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">日志</text>
+<text x="35.0" y="472.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">特征：慢病是症状的父实体</text>
+<line x1="24.0" y1="483.0" x2="193.9" y2="483.0" stroke="#2E7B8E" stroke-width="1.1"/>
+<text x="35.0" y="502.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">create / update /</text>
+<text x="47.0" y="518.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">remove tabooUnion()</text>
+<rect x="219.9" y="306.0" width="173.8" height="246.0" fill="#E4F3F6" stroke="#2E7B8E" stroke-width="1.1"/>
+<text x="306.8" y="328.0" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="13.5" font-weight="600" fill="#16323B">药品与打卡簇</text>
+<text x="306.8" y="345.0" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="10" fill="#4A7A88">图 5-4A / 5-4B · 10 类</text>
+<line x1="219.9" y1="357.0" x2="393.7" y2="357.0" stroke="#2E7B8E" stroke-width="1.1"/>
+<text x="230.9" y="375.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">B07 药品视图、B08 打卡面</text>
+<text x="242.9" y="391.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">板</text>
+<text x="230.9" y="410.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">C07 药品、C08 检索、C09</text>
+<text x="242.9" y="426.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">打卡</text>
+<text x="230.9" y="445.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">E05 药品、E06 记录、E07</text>
+<text x="242.9" y="461.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">打卡项、E11 库条目</text>
+<text x="230.9" y="480.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">V05 打卡摘要</text>
+<line x1="219.9" y1="491.0" x2="393.7" y2="491.0" stroke="#2E7B8E" stroke-width="1.1"/>
+<text x="230.9" y="510.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">generateItems()</text>
+<text x="242.9" y="526.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">toggle(id, taken)</text>
+<text x="242.9" y="542.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">save()</text>
+<rect x="419.7" y="314.0" width="173.8" height="230.0" fill="#E4F3F6" stroke="#2E7B8E" stroke-width="1.1"/>
+<text x="506.6" y="336.0" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="13.5" font-weight="600" fill="#16323B">花园与配置簇</text>
+<text x="506.6" y="353.0" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="10" fill="#4A7A88">图 5-6A / 5-6B · 8 类</text>
+<line x1="419.7" y1="365.0" x2="593.4" y2="365.0" stroke="#2E7B8E" stroke-width="1.1"/>
+<text x="430.7" y="383.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">B10 设置视图、B11 关于视</text>
+<text x="442.7" y="399.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">图</text>
+<text x="430.7" y="418.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">C13 花园控制器、C14 设置</text>
+<text x="442.7" y="434.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">控制器</text>
+<text x="430.7" y="453.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">E08 花园、E09 水滴、E10</text>
+<text x="442.7" y="469.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">设置</text>
+<text x="430.7" y="488.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">特征：三个 1:1 单例状态</text>
+<line x1="419.7" y1="499.0" x2="593.4" y2="499.0" stroke="#2E7B8E" stroke-width="1.1"/>
+<text x="430.7" y="518.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">water() settle()</text>
+<text x="442.7" y="534.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">getView()</text>
+<rect x="221.8" y="604.0" width="173.8" height="214.0" fill="#E4F3F6" stroke="#2E7B8E" stroke-width="1.1"/>
+<text x="308.7" y="626.0" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="13.5" font-weight="600" fill="#16323B">基础支撑簇</text>
+<text x="308.7" y="643.0" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="10" fill="#4A7A88">图 5-2A / 5-2B · 10 类</text>
+<line x1="221.8" y1="655.0" x2="395.6" y2="655.0" stroke="#2E7B8E" stroke-width="1.1"/>
+<text x="232.8" y="673.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">B01 应用外壳、B12 通用表</text>
+<text x="244.8" y="689.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">单弹窗</text>
+<text x="232.8" y="708.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">C01 路由控制器、C02 存储</text>
+<text x="244.8" y="724.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">控制器</text>
+<text x="232.8" y="743.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">U01–U06 校验/ 日期/ 聚</text>
+<text x="244.8" y="759.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">合/ 图片/ 通知/ 标识</text>
+<text x="232.8" y="778.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">特征：C02 是唯一存储入口</text>
+<line x1="221.8" y1="789.0" x2="395.6" y2="789.0" stroke="#2E7B8E" stroke-width="1.1"/>
+<text x="232.8" y="808.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">read(key)  write(...)</text>
+<rect x="164.5" y="283.0" width="77.6" height="17.5" fill="#FFFFFF" opacity="0.9"/><text x="203.3" y="292.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="11" fill="#6B5F55" text-anchor="middle" dominant-baseline="central">R35 记录查询</text>
+<rect x="317.8" y="271.0" width="55.6" height="17.5" fill="#FFFFFF" opacity="0.9"/><text x="317.8" y="280.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="11" fill="#6B5F55" text-anchor="start" dominant-baseline="central">R27 摘要</text>
+<rect x="379.8" y="275.0" width="55.6" height="17.5" fill="#FFFFFF" opacity="0.9"/><text x="407.6" y="284.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="11" fill="#6B5F55" text-anchor="middle" dominant-baseline="central">R38 判定</text>
+<rect x="317.8" y="569.0" width="93.9" height="17.5" fill="#FFFFFF" opacity="0.9"/><text x="317.8" y="578.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="11" fill="#6B5F55" text-anchor="start" dominant-baseline="central">R32 / R61–R66</text>
+</svg>

@@ -1,0 +1,59 @@
+@startuml
+title 图 6-1 新增饮食记录（写入链路）\nUC05 / FR-05
+
+autonumber
+hide footbox
+skinparam defaultFontName "Microsoft YaHei"
+skinparam defaultFontSize 13
+skinparam sequenceMessageAlign left
+skinparam responseMessageBelowArrow false
+skinparam shadowing false
+skinparam sequenceArrowColor #0EA5E9
+skinparam sequenceLifeLineBorderColor #CBD5E1
+skinparam sequenceParticipantBorderColor #94A3B8
+skinparam sequenceParticipantBackgroundColor #F0F9FF
+skinparam sequenceGroupBorderColor #94A3B8
+skinparam sequenceGroupBackgroundColor #F8FAFC
+skinparam noteBackgroundColor #FFFBEB
+skinparam noteBorderColor #F59E0B
+skinparam noteFontSize 12
+
+actor "用户\nUser" as User
+
+participant "B05\nDietView\n饮食视图" as B05
+participant "B12\nFormDialog\n表单弹窗" as B12
+participant "C05\nDietController\n饮食控制器" as C05
+participant "U01\nValidator\n校验器" as U01
+participant "C02\nStorageController\n存储控制器" as C02
+
+User -> B05 : 点击「新增饮食」
+B05 -> B05 : openForm()
+B05 -> B12 : open(饮食表单)
+B12 --> User : 显示表单
+User -> B12 : 填写并提交
+B12 -> B05 : readValues()
+B05 -> C05 : create(values)
+
+C05 -> U01 : validate("diet", ...)
+U01 --> C05 : errors[]
+
+alt errors 非空：校验失败
+  C05 --> B05 : 字段级错误
+  B05 -> B12 : showError(字段提示)
+  B12 --> User : 提示修正重试
+else 校验通过
+  C05 -> C05 : «create» DietLog
+  C05 -> C02 : read("chealth.dietLogs")
+  C02 --> C05 : logs[]
+  C05 -> C05 : push(dietLog)
+  C05 -> C02 : write("chealth.dietLogs")
+  C02 --> C05 : true
+  C05 --> B05 : DietLog
+end
+B05 --> User : toast「已保存」
+
+note over User, C02
+  id 由 U06.next("diet") 生成，实体自检 validate() 后入内存；
+  写入失败时 C02 内部 restore(snapshot) 后返回 false，C05 转译 StorageError，经 U05 提示。
+end note
+@enduml

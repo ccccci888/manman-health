@@ -1,0 +1,100 @@
+@startuml
+title 图 6-2 每日服药打卡与同日覆盖\nUC08 / FR-08、FR-17、FR-18
+
+autonumber
+hide footbox
+skinparam defaultFontName "Microsoft YaHei"
+skinparam defaultFontSize 13
+skinparam sequenceMessageAlign left
+skinparam responseMessageBelowArrow true
+skinparam maxMessageSize 150
+skinparam shadowing false
+skinparam sequenceArrowColor #0EA5E9
+skinparam sequenceLifeLineBorderColor #CBD5E1
+skinparam sequenceParticipantBorderColor #94A3B8
+skinparam sequenceParticipantBackgroundColor #F0F9FF
+skinparam sequenceGroupBorderColor #94A3B8
+skinparam sequenceGroupBackgroundColor #F8FAFC
+skinparam noteBackgroundColor #FFFBEB
+skinparam noteBorderColor #F59E0B
+skinparam noteFontSize 12
+
+actor "用户\nUser" as User
+
+participant "B02\nHomeView\n首页视图" as B02
+participant "B08\nCheckinPanel\n打卡面板" as B08
+participant "C09\nCheckinController\n打卡控制器" as C09
+participant "C07\nMedicineController\n药品控制器" as C07
+participant "C02\nStorageController\n存储控制器" as C02
+participant "E06\nCheckinRecord\n打卡记录" as E06
+participant "E07\nCheckinItem\n打卡项" as E07
+participant "U06\nIdGenerator\n标识生成器" as U06
+participant "U05\nNotifier\n通知器" as U05
+
+== 阶段一：生成当日打卡清单 ==
+User -> B02 : 打开首页 #/home
+activate B02
+B02 -> B08 : render(today)
+activate B08
+B08 -> C09 : getOrInitToday()
+activate C09
+C09 -> C07 : listActive()
+C07 -> C02 : read("chealth.medicines", [])
+C02 --> C07 : medicines[]
+C07 --> C09 : Medicine[]（未归档）
+
+alt 台账为空
+  C09 --> B08 : 空清单
+  B08 --> User : 「今日无服药任务」，按时服药维度记满分
+else 台账非空
+  C09 -> C02 : read("chealth.medicationCheckins", [])
+  C02 --> C09 : records[]
+  alt 当日记录不存在
+    C09 -> U06 : next("checkin")
+    U06 --> C09 : id
+    C09 -> C09 : generateItems()
+    loop 每个未归档药品
+      C09 -> E07 : «create» new CheckinItem(medicineId)
+    end
+    create E06
+    C09 -> E06 : «create» new CheckinRecord(id, today, items)
+    C09 -> C02 : write("chealth.medicationCheckins", records)
+    C02 --> C09 : true
+  else 当日记录已存在：同日覆盖
+    note right of C09 : 复用当日记录，保留原有打卡项
+  end
+  C09 --> B08 : E06
+  deactivate C09
+  B08 -> B08 : renderItems(E06.items, medicines)
+  B08 --> User : 展示逐项清单
+
+  == 阶段二：勾选并提交 ==
+  User -> B08 : 勾选药品
+  B08 -> C09 : toggle(medicineId, true)
+  activate C09
+  C09 -> E06 : setTaken(medicineId, true)
+  E06 -> E07 : toggle()
+  C09 --> B08 : E06（内存态）
+  deactivate C09
+
+  User -> B08 : 点击提交
+  B08 -> B08 : submit()
+  B08 -> C09 : save(E06)（同日覆盖）
+  activate C09
+  C09 -> C02 : write("chealth.medicationCheckins", records)
+  C02 --> C09 : true
+  C09 -> E06 : toSummary()
+  E06 --> C09 : V05 CheckinSummary
+  C09 --> B08 : V05
+  deactivate C09
+  B08 -> B08 : showSummary(V05)
+  B08 -> U05 : toast("打卡已保存")
+end
+deactivate B08
+deactivate B02
+
+note over User, U05
+  返回首页后由 B02 调用 C11.calcDaily 刷新指数、C13.onCheckinDone 发放 +1 水滴；
+  两者不改写打卡记录，B08 不直接依赖 C11、C13。
+end note
+@enduml

@@ -1,0 +1,615 @@
+/*
+ * 药品台账页（#/medicine）
+ * 搜索候选是浮层（实心雾面 + 演示数据角标），打卡面板内嵌在页面里，卡片网格两列。
+ */
+
+/* ---------- 搜索 ---------- */
+
+.medicine-search {
+  position: relative;
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-card);
+  z-index: var(--z-sticky);
+}
+
+.medicine-search__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.medicine-search__box {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  min-width: 220px;
+  min-height: var(--touch-target);
+  padding: 0 14px;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-control);
+  background: var(--surface-solid);
+  transition: border-color var(--duration-fast) var(--ease-gentle);
+}
+
+.medicine-search__box:focus-within {
+  border-color: var(--accent);
+  box-shadow: var(--shadow-focus);
+}
+
+.medicine-search__icon {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  fill: none;
+  stroke: var(--text-secondary);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+.medicine-search__input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* 去掉 Safari / Chrome 自带的搜索清除按钮，用自定义的那个 */
+.medicine-search__input::-webkit-search-cancel-button,
+.medicine-search__input::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.medicine-search__input::placeholder {
+  color: var(--text-secondary);
+  opacity: .8;
+}
+
+.medicine-search__clear {
+  display: grid;
+  width: 26px;
+  height: 26px;
+  flex: 0 0 auto;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--surface-muted);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.medicine-search__clear .btn__icon {
+  width: 13px;
+  height: 13px;
+}
+
+.medicine-search__clear:hover {
+  color: var(--accent-strong);
+}
+
+/* ---------- 候选浮层 ---------- */
+
+.medicine-candidates {
+  position: absolute;
+  z-index: var(--z-overlay);
+  top: calc(100% + 6px);
+  right: var(--space-5);
+  left: var(--space-5);
+  max-height: 340px;
+  overflow-y: auto;
+  padding: 8px;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-float);
+}
+
+.medicine-candidates[hidden] {
+  display: none;
+}
+
+.medicine-candidates__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 10px;
+  margin: 2px 6px 8px;
+  color: var(--text-secondary);
+  font-size: 11px;
+}
+
+.medicine-candidates__empty {
+  margin: 0;
+  padding: 10px 8px 12px;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  line-height: 1.65;
+}
+
+.medicine-candidate {
+  display: grid;
+  gap: 3px;
+  width: 100%;
+  min-height: 52px;
+  padding: 9px 12px;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.medicine-candidate:hover,
+.medicine-candidate.is-active {
+  background: var(--accent-faint);
+}
+
+.medicine-candidate__name {
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.medicine-candidate__meta {
+  color: var(--text-secondary);
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+
+/* ---------- 打卡面板 ---------- */
+
+.checkin-dates .segmented__item {
+  min-height: var(--touch-target);
+  padding: 0 14px;
+  font-size: 12.5px;
+}
+
+.checkin-body {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.checkin-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.checkin-row__label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 10px 14px;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-control);
+  background: var(--surface-muted);
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-gentle);
+}
+
+.checkin-row__label:hover {
+  background: var(--accent-faint);
+}
+
+/* 原生复选框只留语义，视觉用下面那个方块 */
+.checkin-row__label input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.checkin-row__box {
+  display: grid;
+  width: 22px;
+  height: 22px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1.5px solid var(--border-glass);
+  border-radius: 7px;
+  background: var(--surface-solid);
+  color: transparent;
+  transition:
+    background-color var(--duration-fast) var(--ease-gentle),
+    border-color var(--duration-fast) var(--ease-gentle);
+}
+
+.checkin-row__box .btn__icon {
+  width: 13px;
+  height: 13px;
+  stroke-width: 2.6;
+}
+
+.checkin-row__label input:checked + .checkin-row__box {
+  border-color: var(--accent-strong);
+  background: var(--accent-strong);
+  color: var(--text-on-accent);
+}
+
+.checkin-row__label input:focus-visible + .checkin-row__box {
+  box-shadow: var(--shadow-focus);
+}
+
+.checkin-row__text {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.checkin-row__text strong {
+  font-size: 13.5px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.checkin-row__text span {
+  color: var(--text-secondary);
+  font-size: 11.5px;
+}
+
+.checkin-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border-soft);
+}
+
+.checkin-actions__right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.checkin-count {
+  min-width: 46px;
+  color: var(--accent-strong);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  text-align: right;
+}
+
+/* ---------- 药品卡片 ---------- */
+
+.medicine-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.medicine-card {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border-radius: var(--radius-card);
+}
+
+.medicine-card__thumb {
+  display: grid;
+  width: 64px;
+  height: 64px;
+  flex: 0 0 auto;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--surface-muted);
+}
+
+.medicine-card__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.medicine-card__thumb--empty {
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+}
+
+.medicine-card__thumb--empty .btn__icon {
+  width: 26px;
+  height: 26px;
+}
+
+.medicine-card__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.medicine-card__name {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 0 0 4px;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.medicine-card__dosage {
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.medicine-card__meta {
+  margin: 3px 0 0;
+  color: var(--text-secondary);
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+
+.medicine-card__actions {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  gap: 2px;
+  border-left: 1px solid var(--border-soft);
+  padding-left: 6px;
+}
+
+/* ---------- 已归档清单 ---------- */
+
+.medicine-archived__list {
+  display: grid;
+  gap: 8px;
+}
+
+.medicine-archived__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius-control);
+  background: var(--surface-muted);
+}
+
+.medicine-archived__name {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.medicine-archived__meta {
+  flex: 1;
+  min-width: 120px;
+  color: var(--text-secondary);
+  font-size: 11.5px;
+}
+
+/* ---------- 图片上传 ---------- */
+
+.medicine-uploader {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  align-items: center;
+  padding: var(--space-3);
+  border: 1px dashed var(--border-soft);
+  border-radius: var(--radius-control);
+  background: var(--surface-muted);
+}
+
+.medicine-uploader__preview {
+  display: grid;
+  width: 88px;
+  height: 88px;
+  flex: 0 0 auto;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--surface-solid);
+}
+
+.medicine-uploader__preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.medicine-uploader__preview--empty {
+  color: var(--accent-strong);
+  background: var(--accent-soft);
+}
+
+.medicine-uploader__placeholder {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.6;
+}
+
+.medicine-uploader__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 160px;
+}
+
+.medicine-uploader__size {
+  color: var(--text-secondary);
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+
+/* 文件输入只由「选择图片」按钮触发，自身不占位 */
+.medicine-uploader__file {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (max-width: 900px) {
+  .medicine-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 767px) {
+  .medicine-search {
+    padding: var(--space-4);
+  }
+
+  .medicine-search__row .btn {
+    width: 100%;
+  }
+
+  .medicine-candidates {
+    right: var(--space-4);
+    left: var(--space-4);
+  }
+
+  .checkin-actions {
+    align-items: stretch;
+  }
+
+  .checkin-actions__right {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .checkin-actions .btn {
+    flex: 1;
+  }
+
+  .medicine-card__actions .btn {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 520px) {
+  .medicine-card {
+    flex-wrap: wrap;
+  }
+
+  .medicine-card__actions {
+    flex-direction: row;
+    width: 100%;
+    justify-content: flex-end;
+    padding-left: 0;
+    border-left: 0;
+    border-top: 1px solid var(--border-soft);
+    padding-top: 6px;
+  }
+}
+
+/* ---------- 用量与频次的「选 + 填」控件（D-24） ---------- */
+
+/* 数量与单位并排：数量窄、单位宽，视觉上像一句话「1 粒」 */
+.dose-row {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.dose-row__amount {
+  flex: 0 0 96px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.dose-row__unit {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* 次数用步进器：点加减比敲键盘快，输入框仍可直接改数字 */
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.stepper__btn {
+  flex: 0 0 auto;
+  width: var(--touch-target);
+  height: var(--touch-target);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-pill);
+  background: var(--surface-solid);
+  color: var(--text-primary);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  transition:/n    background var(--duration-fast) var(--ease-gentle),
+    border-color var(--duration-fast) var(--ease-gentle);
+}
+
+.stepper__btn:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.stepper__btn:active {
+  transform: scale(0.96);
+}
+
+.stepper__input {
+  flex: 0 0 72px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.stepper__suffix {
+  color: var(--text-secondary);
+  font-size: 12.5px;
+}
+
+/* 实时预览句：把选好的东西拼成一句人话，减少「填完不知道写了什么」 */
+.dose-preview {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: var(--radius-control);
+  background: var(--accent-faint);
+  color: var(--accent-strong);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+@media (max-width: 520px) {
+  .dose-row__amount {
+    flex: 0 0 78px;
+  }
+
+  .stepper__input {
+    flex: 0 0 60px;
+  }
+}
+
+/* 关闭动效偏好时不放大按钮，避免布局跳动 */
+@media (prefers-reduced-motion: reduce) {
+  .stepper__btn:active {
+    transform: none;
+  }
+}

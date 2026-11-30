@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="green">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>CHealth · 双端外壳预览</title>
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/background.css">
+  <link rel="stylesheet" href="../css/glass.css">
+  <link rel="stylesheet" href="../css/shell.css">
+  <style>
+    /* 只用于展示内容画布，不是业务卡片或共享组件 */
+    .demo__heading {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-4);
+      margin: var(--space-5) 0 var(--space-6);
+    }
+
+    .demo__eyebrow {
+      margin-bottom: 6px;
+      color: var(--accent-strong);
+      font-size: 11px;
+      font-weight: 650;
+      letter-spacing: .14em;
+    }
+
+    .demo__heading h1 {
+      margin-bottom: 0;
+      font-family: var(--font-rounded);
+      font-size: clamp(26px, 2.4vw, 34px);
+      font-weight: 600;
+    }
+
+    .demo__heading p {
+      margin: 0;
+      color: var(--text-secondary);
+      font-size: 13px;
+    }
+
+    .demo__grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.65fr) minmax(240px, .85fr);
+      gap: var(--space-5);
+    }
+
+    .demo__canvas {
+      position: relative;
+      min-height: 330px;
+      overflow: hidden;
+      padding: var(--space-8);
+      border-radius: var(--radius-card-lg);
+    }
+
+    .demo__canvas small {
+      color: var(--accent-strong);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: .08em;
+    }
+
+    .demo__canvas h2 {
+      max-width: 440px;
+      margin: var(--space-12) 0 var(--space-4);
+      font-family: var(--font-rounded);
+      font-size: clamp(28px, 3vw, 40px);
+      font-weight: 600;
+      line-height: 1.25;
+    }
+
+    .demo__canvas p {
+      max-width: 420px;
+      color: var(--text-secondary);
+      font-size: 14px;
+    }
+
+    .demo__leaf {
+      position: absolute;
+      z-index: 0;
+      right: -42px;
+      bottom: -58px;
+      width: 250px;
+      height: 250px;
+      border-radius: 58% 42% 58% 42%;
+      background: var(--accent-soft);
+      opacity: .72;
+      transform: rotate(28deg);
+    }
+
+    .demo__canvas > :not(.demo__leaf) {
+      position: relative;
+      z-index: 1;
+    }
+
+    .demo__leaf::after {
+      content: "";
+      position: absolute;
+      top: 46px;
+      left: 48px;
+      width: 116px;
+      height: 116px;
+      border: 1px solid var(--accent);
+      border-radius: 50% 50% 46% 54%;
+      opacity: .36;
+    }
+
+    .demo__aside {
+      display: flex;
+      min-height: 330px;
+      flex-direction: column;
+      padding: var(--space-6);
+      border-radius: var(--radius-card-lg);
+    }
+
+    .demo__aside-label {
+      color: var(--text-secondary);
+      font-size: 12px;
+    }
+
+    .demo__aside strong {
+      margin-top: var(--space-6);
+      color: var(--accent-strong);
+      font-family: var(--font-rounded);
+      font-size: 44px;
+      font-weight: 550;
+      line-height: 1;
+    }
+
+    .demo__aside p {
+      margin-top: var(--space-3);
+      color: var(--text-secondary);
+      font-size: 13px;
+    }
+
+    .demo__aside-lines {
+      display: grid;
+      gap: 12px;
+      margin-top: auto;
+    }
+
+    .demo__aside-lines span {
+      display: block;
+      height: 8px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-soft);
+    }
+
+    .demo__aside-lines span:nth-child(2) { width: 76%; }
+    .demo__aside-lines span:nth-child(3) { width: 88%; }
+
+    .demo__strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-4);
+      margin-top: var(--space-5);
+    }
+
+    .demo__strip div {
+      min-height: 92px;
+      padding: var(--space-4);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-card);
+      background: var(--glass-solid-bg);
+      color: var(--text-secondary);
+      font-size: 12px;
+    }
+
+    .demo__strip strong {
+      display: block;
+      margin-top: 7px;
+      color: var(--text-primary);
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .demo__note {
+      margin: var(--space-6) 0 0;
+      color: var(--text-secondary);
+      font-size: 12px;
+      text-align: center;
+    }
+
+    @media (max-width: 1023px) {
+      .demo__grid {
+        grid-template-columns: minmax(0, 1.35fr) minmax(220px, .85fr);
+      }
+    }
+
+    @media (max-width: 767px) {
+      .demo__heading {
+        display: block;
+        margin-top: 2px;
+      }
+
+      .demo__heading p {
+        margin-top: 7px;
+      }
+
+      .demo__grid,
+      .demo__strip {
+        grid-template-columns: 1fr;
+      }
+
+      .demo__canvas,
+      .demo__aside {
+        min-height: 260px;
+      }
+
+      .demo__canvas {
+        padding: var(--space-6);
+      }
+
+      .demo__canvas h2 {
+        margin-top: var(--space-10);
+        font-size: 30px;
+      }
+
+      .demo__aside {
+        min-height: 220px;
+      }
+
+      .demo__strip {
+        gap: var(--space-3);
+      }
+
+      .demo__strip div {
+        min-height: 76px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v9a2 2 0 0 1-2 2h-4v-7H9v7H5a2 2 0 0 1-2-2Z"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></symbol>
+    <symbol id="i-bowl" viewBox="0 0 24 24"><path d="M3 11h18a9 9 0 0 1-18 0Z"/><path d="M8 7c0-2 2-2 2-4m3 4c0-2 2-2 2-4m3 4c0-2 2-2 2-4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></symbol>
+    <symbol id="i-pill" viewBox="0 0 24 24"><path d="m10.5 4.5 9 9a5 5 0 0 1-7 7l-8-8a5 5 0 0 1 7-7Z"/><path d="m8.5 16.5 7-7"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-2.8 2.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2h-4V21a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L4.2 17l.1-.1a1.7 1.7 0 0 0 .3-1.9A1.7 1.7 0 0 0 3 14H2.8v-4H3a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9L4.2 7 7 4.2l.1.1A1.7 1.7 0 0 0 9 4.6 1.7 1.7 0 0 0 10 3v-.2h4V3a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1L19.8 7l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.2v4H21a1.7 1.7 0 0 0-1.6 1Z"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10h.01"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  </svg>
+
+  <div class="shell">
+    <aside class="shell__sidebar glass glass--nav" aria-label="桌面主导航">
+      <a class="shell__brand" href="#home"><span class="shell__brand-mark" aria-hidden="true"></span><span class="shell__brand-text">慢慢健康</span></a>
+      <nav class="shell__nav">
+        <div class="shell__nav-group">
+          <span class="shell__nav-label">日常记录</span>
+          <a class="shell__nav-item" href="#home" data-label="首页" data-view="首页仪表盘" aria-current="page"><svg class="shell__icon"><use href="#i-home"/></svg><span class="shell__nav-text">首页</span></a>
+          <a class="shell__nav-item" href="#symptom" data-label="症状" data-view="症状记录"><svg class="shell__icon"><use href="#i-heart"/></svg><span class="shell__nav-text">症状</span></a>
+          <a class="shell__nav-item" href="#diet" data-label="饮食" data-view="饮食记录"><svg class="shell__icon"><use href="#i-bowl"/></svg><span class="shell__nav-text">饮食</span></a>
+          <a class="shell__nav-item" href="#sleep" data-label="睡眠" data-view="睡眠记录"><svg class="shell__icon"><use href="#i-moon"/></svg><span class="shell__nav-text">睡眠</span></a>
+          <a class="shell__nav-item" href="#history" data-label="历史" data-view="历史回顾"><svg class="shell__icon"><use href="#i-clock"/></svg><span class="shell__nav-text">历史</span></a>
+        </div>
+        <div class="shell__nav-group">
+          <span class="shell__nav-label">健康档案</span>
+          <a class="shell__nav-item" href="#disease" data-label="慢病" data-view="慢病管理"><svg class="shell__icon"><use href="#i-folder"/></svg><span class="shell__nav-text">慢病</span></a>
+          <a class="shell__nav-item" href="#medicine" data-label="药品" data-view="药品管理"><svg class="shell__icon"><use href="#i-pill"/></svg><span class="shell__nav-text">药品</span></a>
+        </div>
+        <div class="shell__nav-group">
+          <span class="shell__nav-label">系统</span>
+          <a class="shell__nav-item" href="#settings" data-label="设置" data-view="系统设置"><svg class="shell__icon"><use href="#i-settings"/></svg><span class="shell__nav-text">设置</span></a>
+          <a class="shell__nav-item" href="#about" data-label="关于" data-view="关于与隐私"><svg class="shell__icon"><use href="#i-info"/></svg><span class="shell__nav-text">关于</span></a>
+        </div>
+      </nav>
+      <div class="shell__sidebar-footer"><span class="shell__local-dot" aria-hidden="true"></span><span class="shell__sidebar-footer-text">记录只保存在这台设备</span></div>
+    </aside>
+
+    <main class="shell__main">
+      <header class="shell__topbar glass glass--nav">
+        <div><h2 class="shell__topbar-title" data-shell-title>首页仪表盘</h2><span class="shell__topbar-subtitle">今天也不必着急，慢慢记录就好</span></div>
+        <div class="shell__topbar-actions"><span class="shell__date"><svg class="shell__icon" style="width:16px;height:16px"><use href="#i-calendar"/></svg>10月31日 · 周六</span><button class="shell__theme" type="button" data-theme-toggle>切换主题</button></div>
+      </header>
+
+      <header class="shell__mobile-topbar glass glass--nav">
+        <a class="shell__brand" href="#home"><span class="shell__brand-mark" aria-hidden="true"></span><span class="shell__brand-text" data-shell-title>首页仪表盘</span></a>
+        <button class="shell__theme" type="button" data-theme-toggle>换主题</button>
+      </header>
+
+      <div class="shell__content">
+        <div class="demo__heading">
+          <div><div class="demo__eyebrow">SATURDAY · 31 OCTOBER</div><h1>晚上好，今天也辛苦了。</h1></div>
+          <p>内容画布 / 仅作间距与响应式验证</p>
+        </div>
+
+        <div class="demo__grid">
+          <section class="demo__canvas glass glass--card">
+            <span class="demo__leaf" aria-hidden="true"></span>
+            <small>CONTENT CANVAS 01</small>
+            <h2>留一点空白，<br>让记录轻轻发生。</h2>
+            <p>这里未来承载指数与花园。当前只验证玻璃主卡、内容宽度、页面留白与双端阅读节奏。</p>
+          </section>
+          <aside class="demo__aside glass glass--card">
+            <span class="demo__aside-label">CONTENT CANVAS 02</span>
+            <strong>60</strong>
+            <p>占位数字用于检查主辅栏的视觉重量，不代表真实健康指数。</p>
+            <div class="demo__aside-lines" aria-hidden="true"><span></span><span></span><span></span></div>
+          </aside>
+        </div>
+
+        <div class="demo__strip" aria-label="实心雾面内容区示例">
+          <div>CANVAS 03<strong>长内容优先 G3</strong></div>
+          <div>CANVAS 04<strong>保持安静与清晰</strong></div>
+          <div>CANVAS 05<strong>不与玻璃互相嵌套</strong></div>
+        </div>
+        <p class="demo__note">Foundation 03 / shell.css · 侧栏、页头、底部 Tab 与内容画布</p>
+      </div>
+    </main>
+
+    <nav class="shell__tabbar glass glass--nav" aria-label="移动端主导航">
+      <a class="shell__tab" href="#home" data-view="首页仪表盘" aria-current="page"><svg class="shell__icon"><use href="#i-home"/></svg><span class="shell__tabbar-label">首页</span></a>
+      <a class="shell__tab" href="#history" data-view="历史回顾"><svg class="shell__icon"><use href="#i-clock"/></svg><span class="shell__tabbar-label">历史</span></a>
+      <button class="shell__quick-add" type="button" aria-label="记一笔" aria-haspopup="dialog" data-sheet-open><svg class="shell__icon"><use href="#i-plus"/></svg></button>
+      <a class="shell__tab" href="#records" data-view="日常记录"><svg class="shell__icon"><use href="#i-list"/></svg><span class="shell__tabbar-label">记录</span></a>
+      <a class="shell__tab" href="#profile" data-view="我的"><svg class="shell__icon"><use href="#i-user"/></svg><span class="shell__tabbar-label">我的</span></a>
+    </nav>
+
+    <div class="shell-sheet" hidden data-sheet>
+      <button class="shell-sheet__backdrop" type="button" aria-label="关闭记录面板" data-sheet-close></button>
+      <section class="shell-sheet__panel glass glass--solid" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+        <div class="shell-sheet__handle" aria-hidden="true"></div>
+        <h2 class="shell-sheet__title" id="sheet-title">今天想记下什么？</h2>
+        <p class="shell-sheet__desc">不用一次写完整，先留下一点线索也很好。</p>
+        <div class="shell-sheet__actions">
+          <button class="shell-sheet__action" type="button" data-sheet-action="症状"><svg class="shell__icon"><use href="#i-heart"/></svg>记症状</button>
+          <button class="shell-sheet__action" type="button" data-sheet-action="饮食"><svg class="shell__icon"><use href="#i-bowl"/></svg>记饮食</button>
+          <button class="shell-sheet__action" type="button" data-sheet-action="睡眠"><svg class="shell__icon"><use href="#i-moon"/></svg>记睡眠</button>
+        </div>
+        <button class="shell-sheet__cancel" type="button" data-sheet-close>取消</button>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var toggles = document.querySelectorAll('[data-theme-toggle]');
+      toggles.forEach(function (button) {
+        button.addEventListener('click', function () {
+          root.setAttribute('data-theme', root.getAttribute('data-theme') === 'green' ? 'blue' : 'green');
+        });
+      });
+
+      function activate(link, selector) {
+        document.querySelectorAll(selector).forEach(function (item) { item.removeAttribute('aria-current'); });
+        link.setAttribute('aria-current', 'page');
+        document.querySelectorAll('[data-shell-title]').forEach(function (title) { title.textContent = link.getAttribute('data-view'); });
+      }
+      document.querySelectorAll('.shell__nav-item').forEach(function (link) {
+        link.addEventListener('click', function (event) { event.preventDefault(); activate(link, '.shell__nav-item'); });
+      });
+      document.querySelectorAll('.shell__tab').forEach(function (link) {
+        link.addEventListener('click', function (event) { event.preventDefault(); activate(link, '.shell__tab'); });
+      });
+
+      var sheet = document.querySelector('[data-sheet]');
+      var opener = document.querySelector('[data-sheet-open]');
+      function openSheet() {
+        sheet.hidden = false;
+        document.body.style.overflow = 'hidden';
+        var first = sheet.querySelector('.shell-sheet__action');
+        if (first) first.focus();
+      }
+      function closeSheet() {
+        sheet.hidden = true;
+        document.body.style.overflow = '';
+        opener.focus();
+      }
+      opener.addEventListener('click', openSheet);
+      sheet.querySelectorAll('[data-sheet-close]').forEach(function (button) { button.addEventListener('click', closeSheet); });
+      sheet.querySelectorAll('[data-sheet-action]').forEach(function (button) {
+        button.addEventListener('click', function () {
+          document.querySelectorAll('[data-shell-title]').forEach(function (title) { title.textContent = '记' + button.getAttribute('data-sheet-action'); });
+          closeSheet();
+        });
+      });
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && !sheet.hidden) closeSheet();
+      });
+
+      var requested = new URLSearchParams(window.location.search).get('theme');
+      if (requested === 'blue' || requested === 'green') root.setAttribute('data-theme', requested);
+    }());
+  </script>
+</body>
+</html>

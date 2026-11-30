@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="green">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>CHealth · 共享组件预览</title>
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/background.css">
+  <link rel="stylesheet" href="../css/glass.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <style>
+    /* 仅用于组件标本排版，不属于组件库 */
+    .preview {
+      width: min(calc(100% - 56px), 1100px);
+      margin: 0 auto;
+      padding: 30px 0 64px;
+    }
+
+    .preview__nav,
+    .preview__brand,
+    .preview__actions,
+    .preview__button-row {
+      display: flex;
+      align-items: center;
+    }
+
+    .preview__nav {
+      justify-content: space-between;
+      gap: var(--space-4);
+      margin-bottom: var(--space-12);
+    }
+
+    .preview__brand {
+      gap: 10px;
+      font-family: var(--font-rounded);
+      font-size: 17px;
+      font-weight: 650;
+    }
+
+    .preview__seed {
+      width: 29px;
+      height: 29px;
+      border-radius: 50% 50% 46% 54%;
+      background: var(--accent);
+      box-shadow: inset 6px 5px 12px rgba(255,255,255,.35);
+      transform: rotate(-18deg);
+    }
+
+    .preview__actions,
+    .preview__button-row {
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .preview__hero {
+      max-width: 680px;
+      margin-bottom: var(--space-10);
+    }
+
+    .preview__eyebrow {
+      margin-bottom: var(--space-3);
+      color: var(--accent-strong);
+      font-size: 11px;
+      font-weight: 650;
+      letter-spacing: .15em;
+    }
+
+    .preview__hero h1 {
+      margin-bottom: var(--space-4);
+      font-family: var(--font-rounded);
+      font-size: clamp(34px, 3.5vw, 46px);
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    .preview__hero p {
+      margin: 0;
+      color: var(--text-secondary);
+    }
+
+    .preview__section {
+      margin-top: var(--space-10);
+    }
+
+    .preview__section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-4);
+      margin-bottom: var(--space-4);
+    }
+
+    .preview__section h2 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 650;
+    }
+
+    .preview__section-head span {
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+
+    .preview__grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-5);
+    }
+
+    .preview__panel {
+      min-width: 0;
+      padding: var(--space-6);
+      border-radius: var(--radius-card-lg);
+    }
+
+    .preview__form {
+      display: grid;
+      gap: var(--space-4);
+    }
+
+    .preview__choice {
+      display: grid;
+      align-content: start;
+      gap: var(--space-6);
+    }
+
+    .preview__label {
+      display: block;
+      margin-bottom: 10px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .preview__empty {
+      display: grid;
+      place-items: center;
+    }
+
+    .preview__footer {
+      margin-top: var(--space-10);
+      padding-top: var(--space-5);
+      border-top: 1px solid var(--border-soft);
+      color: var(--text-secondary);
+      font-size: 12px;
+      text-align: center;
+    }
+
+    @media (max-width: 767px) {
+      .preview {
+        width: min(calc(100% - 32px), 1100px);
+        padding: 22px 0 48px;
+      }
+
+      .preview__nav {
+        align-items: flex-start;
+        margin-bottom: var(--space-10);
+      }
+
+      .preview__brand {
+        min-height: 44px;
+        font-size: 15px;
+      }
+
+      .preview__actions {
+        justify-content: flex-end;
+        gap: 6px;
+      }
+
+      .preview__actions .btn {
+        min-height: 44px;
+        padding: 0 11px;
+        font-size: 12px;
+      }
+
+      .preview__hero h1 {
+        max-width: 330px;
+        font-size: 35px;
+      }
+
+      .preview__hero p {
+        font-size: 14px;
+      }
+
+      .preview__grid {
+        grid-template-columns: 1fr;
+      }
+
+      .preview__panel {
+        padding: var(--space-5);
+      }
+
+      .preview__section-head span {
+        display: none;
+      }
+
+      .preview__button-row .btn {
+        flex: 1 1 auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></symbol>
+    <symbol id="i-bowl" viewBox="0 0 24 24"><path d="M3 11h18a9 9 0 0 1-18 0Z"/><path d="M8 7c0-2 2-2 2-4m3 4c0-2 2-2 2-4m3 4c0-2 2-2 2-4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10h.01"/></symbol>
+  </svg>
+
+  <main class="preview">
+    <nav class="preview__nav" aria-label="组件预览操作">
+      <div class="preview__brand"><span class="preview__seed" aria-hidden="true"></span>慢慢健康</div>
+      <div class="preview__actions">
+        <button class="btn btn--ghost" type="button" data-toast-trigger>预览 Toast</button>
+        <button class="btn btn--secondary" type="button" data-modal-open>预览弹窗</button>
+        <button class="btn btn--primary" type="button" data-theme-toggle>换主题</button>
+      </div>
+    </nav>
+
+    <header class="preview__hero">
+      <div class="preview__eyebrow">CHEALTH · DESIGN FOUNDATION 04</div>
+      <h1>让每一次操作，<br>都轻一点。</h1>
+      <p>柔和不等于含糊。选中、错误、禁用与危险操作都有明确反馈，手机上的每一次点击也保留足够空间。</p>
+    </header>
+
+    <section class="preview__section" aria-labelledby="buttons-title">
+      <div class="preview__section-head"><h2 id="buttons-title">按钮与操作层级</h2><span>PRIMARY / SECONDARY / GHOST / DANGER</span></div>
+      <div class="preview__button-row">
+        <button class="btn btn--primary" type="button"><svg class="btn__icon"><use href="#i-plus"/></svg>新增记录</button>
+        <button class="btn btn--secondary" type="button">保存草稿</button>
+        <button class="btn btn--ghost" type="button">稍后再说</button>
+        <button class="btn btn--danger" type="button">删除</button>
+        <button class="btn btn--primary" type="button" disabled>不可用</button>
+        <button class="btn btn--secondary btn--icon" type="button" aria-label="查看详情"><svg class="btn__icon"><use href="#i-arrow"/></svg></button>
+      </div>
+    </section>
+
+    <section class="preview__section" aria-labelledby="forms-title">
+      <div class="preview__section-head"><h2 id="forms-title">表单与选择</h2><span>44PX TOUCH TARGET / CLEAR ERROR</span></div>
+      <div class="preview__grid">
+        <div class="preview__panel glass glass--solid">
+          <form class="preview__form" onsubmit="return false">
+            <div class="field">
+              <label class="field__label" for="demo-title">记录标题<span class="field__optional">选填</span></label>
+              <input class="field__control" id="demo-title" type="text" placeholder="给今天留一句简短描述">
+              <p class="field__hint">不需要写完整句子，方便以后认出这一刻就好。</p>
+            </div>
+            <div class="field field--invalid">
+              <label class="field__label" for="demo-content">记录内容</label>
+              <textarea class="field__control" id="demo-content" aria-invalid="true" aria-describedby="demo-error" placeholder="还没有填写"></textarea>
+              <p class="field__error" id="demo-error">请填写 1–50 个字的内容。</p>
+            </div>
+            <div class="field">
+              <label class="field__label" for="demo-select">关联档案</label>
+              <select class="field__control" id="demo-select"><option>不关联</option><option>慢性胃炎</option></select>
+            </div>
+          </form>
+        </div>
+
+        <div class="preview__panel glass glass--solid preview__choice">
+          <div>
+            <span class="preview__label">忌口标签 / 可多选</span>
+            <div class="chip-group" role="group" aria-label="忌口标签">
+              <button class="chip" type="button" aria-pressed="true">辛辣</button>
+              <button class="chip" type="button" aria-pressed="false">油腻</button>
+              <button class="chip" type="button" aria-pressed="false">生冷</button>
+              <button class="chip" type="button" aria-pressed="true">高糖</button>
+              <button class="chip" type="button" aria-pressed="false">酒精</button>
+            </div>
+          </div>
+          <div>
+            <span class="preview__label">时间范围 / 单选</span>
+            <div class="segmented" role="group" aria-label="时间范围">
+              <button class="segmented__item" type="button" aria-pressed="true">近 7 天</button>
+              <button class="segmented__item" type="button" aria-pressed="false">近 30 天</button>
+            </div>
+          </div>
+          <div>
+            <span class="preview__label">小尺寸操作</span>
+            <div class="preview__button-row"><button class="btn btn--secondary btn--small" type="button">编辑</button><button class="btn btn--ghost btn--small" type="button">归档</button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="preview__section" aria-labelledby="lists-title">
+      <div class="preview__section-head"><h2 id="lists-title">列表与空状态</h2><span>G3 / QUIET CONTENT</span></div>
+      <div class="preview__grid">
+        <div class="list">
+          <a class="list-item" href="#demo-diet">
+            <span class="list-item__leading"><svg class="btn__icon"><use href="#i-bowl"/></svg></span>
+            <span class="list-item__body"><span class="list-item__title">午餐 · 番茄鸡蛋面</span><span class="list-item__meta">今天 12:30 · 清淡、温热</span></span>
+            <span class="list-item__trailing">12:30</span>
+          </a>
+          <a class="list-item" href="#demo-symptom">
+            <span class="list-item__leading"><svg class="btn__icon"><use href="#i-heart"/></svg></span>
+            <span class="list-item__body"><span class="list-item__title">轻微胃部不适</span><span class="list-item__meta">今天 09:20 · 程度 2 / 5</span></span>
+            <span class="list-item__trailing">09:20</span>
+          </a>
+          <a class="list-item" href="#demo-sleep">
+            <span class="list-item__leading"><svg class="btn__icon"><use href="#i-moon"/></svg></span>
+            <span class="list-item__body"><span class="list-item__title">昨夜睡眠</span><span class="list-item__meta">23:10 – 06:40 · 跨天记录</span></span>
+            <span class="list-item__trailing">7.5h</span>
+          </a>
+        </div>
+        <div class="preview__panel glass glass--solid preview__empty">
+          <div class="empty-state">
+            <svg class="empty-state__art" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+              <ellipse cx="60" cy="102" rx="38" ry="7" fill="var(--accent-soft)"/>
+              <path d="M43 66h34l-4 34H47l-4-34Z" fill="var(--apricot-100)" stroke="var(--accent)" stroke-width="1.5"/>
+              <path d="M60 67V38" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+              <path d="M60 47C43 46 35 35 36 23c14-1 25 8 24 24Z" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+              <path d="M60 57c17-1 25-12 24-24-14-1-25 8-24 24Z" fill="var(--rose-100)" stroke="var(--accent)" stroke-width="1.5"/>
+              <circle cx="29" cy="56" r="3" fill="var(--rose-300)"/><circle cx="90" cy="48" r="4" fill="var(--apricot-300)"/>
+            </svg>
+            <h3 class="empty-state__title">还没有症状记录</h3>
+            <p class="empty-state__desc">如果今天有一点不舒服，可以先记下轻微的感受，不用一次写得很完整。</p>
+            <button class="btn btn--primary" type="button"><svg class="btn__icon"><use href="#i-plus"/></svg>记下第一条</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="preview__footer">Foundation 04 / components.css · 原生按钮与输入控件 · 无外部依赖</footer>
+  </main>
+
+  <div class="toast-region" aria-live="polite" aria-atomic="true" data-toast-region></div>
+
+  <div class="modal" hidden data-modal>
+    <button class="modal__backdrop" type="button" aria-label="关闭弹窗" data-modal-close></button>
+    <section class="modal__panel glass glass--solid" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-desc">
+      <button class="modal__close" type="button" aria-label="关闭" data-modal-close><svg class="btn__icon"><use href="#i-close"/></svg></button>
+      <h2 class="modal__title" id="modal-title">删除这条记录？</h2>
+      <p class="modal__desc" id="modal-desc">删除后将不再出现在历史和统计中。这个操作需要再确认一次，不会因为误触直接发生。</p>
+      <div class="modal__actions"><button class="btn btn--ghost" type="button" data-modal-close>保留记录</button><button class="btn btn--danger" type="button" data-modal-confirm>确认删除</button></div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      document.querySelector('[data-theme-toggle]').addEventListener('click', function () {
+        root.setAttribute('data-theme', root.getAttribute('data-theme') === 'green' ? 'blue' : 'green');
+      });
+
+      document.querySelectorAll('.chip').forEach(function (chip) {
+        chip.addEventListener('click', function () { chip.setAttribute('aria-pressed', String(chip.getAttribute('aria-pressed') !== 'true')); });
+      });
+      document.querySelectorAll('.segmented__item').forEach(function (item) {
+        item.addEventListener('click', function () {
+          item.parentElement.querySelectorAll('.segmented__item').forEach(function (peer) { peer.setAttribute('aria-pressed', 'false'); });
+          item.setAttribute('aria-pressed', 'true');
+        });
+      });
+
+      var region = document.querySelector('[data-toast-region]');
+      function showToast(message) {
+        var toast = document.createElement('div');
+        toast.className = 'toast glass glass--card';
+        toast.setAttribute('role', 'status');
+        toast.innerHTML = '<span class="toast__icon"><svg class="btn__icon"><use href="#i-check"/></svg></span><p class="toast__message"></p><button class="toast__close" type="button" aria-label="关闭提示"><svg class="btn__icon"><use href="#i-close"/></svg></button>';
+        toast.querySelector('.toast__message').textContent = message;
+        toast.querySelector('.toast__close').addEventListener('click', function () { toast.remove(); });
+        region.appendChild(toast);
+        window.setTimeout(function () { if (toast.isConnected) toast.remove(); }, 5000);
+      }
+      document.querySelector('[data-toast-trigger]').addEventListener('click', function () { showToast('已经轻轻保存，记录只留在这台设备上。'); });
+
+      var modal = document.querySelector('[data-modal]');
+      var modalOpener = document.querySelector('[data-modal-open]');
+      function openModal() {
+        modal.hidden = false;
+        document.body.style.overflow = 'hidden';
+        modal.querySelector('[data-modal-close]:not(.modal__backdrop)').focus();
+      }
+      function closeModal() {
+        modal.hidden = true;
+        document.body.style.overflow = '';
+        modalOpener.focus();
+      }
+      modalOpener.addEventListener('click', openModal);
+      modal.querySelectorAll('[data-modal-close]').forEach(function (button) { button.addEventListener('click', closeModal); });
+      modal.querySelector('[data-modal-confirm]').addEventListener('click', function () { closeModal(); showToast('这是组件预览，没有删除任何数据。'); });
+      document.addEventListener('keydown', function (event) {
+        if (modal.hidden) return;
+        if (event.key === 'Escape') closeModal();
+        if (event.key === 'Tab') {
+          var focusable = Array.prototype.slice.call(modal.querySelectorAll('button:not(.modal__backdrop)'));
+          var first = focusable[0];
+          var last = focusable[focusable.length - 1];
+          if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+          else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+        }
+      });
+
+      var requested = new URLSearchParams(window.location.search).get('theme');
+      if (requested === 'blue' || requested === 'green') root.setAttribute('data-theme', requested);
+    }());
+  </script>
+</body>
+</html>

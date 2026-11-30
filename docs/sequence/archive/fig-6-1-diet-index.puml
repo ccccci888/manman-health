@@ -1,0 +1,104 @@
+@startuml
+title 图 6-1 新增饮食记录并刷新健康指数\nUC05、UC13 / FR-05、FR-17
+
+autonumber
+hide footbox
+skinparam defaultFontName "Microsoft YaHei"
+skinparam defaultFontSize 13
+skinparam sequenceMessageAlign left
+skinparam responseMessageBelowArrow true
+skinparam maxMessageSize 150
+skinparam shadowing false
+skinparam sequenceArrowColor #0EA5E9
+skinparam sequenceLifeLineBorderColor #CBD5E1
+skinparam sequenceParticipantBorderColor #94A3B8
+skinparam sequenceParticipantBackgroundColor #F0F9FF
+skinparam sequenceGroupBorderColor #94A3B8
+skinparam sequenceGroupBackgroundColor #F8FAFC
+skinparam noteBackgroundColor #FFFBEB
+skinparam noteBorderColor #F59E0B
+skinparam noteFontSize 12
+
+actor "用户\nUser" as User
+
+participant "B01\nAppShell\n应用外壳" as B01
+participant "B02\nHomeView\n首页视图" as B02
+participant "C11\nIndexController\n指数控制器" as C11
+
+participant "B05\nDietView\n饮食视图" as B05
+participant "B12\nFormDialog\n表单弹窗" as B12
+participant "C05\nDietController\n饮食控制器" as C05
+participant "U01\nValidator\n校验器" as U01
+participant "U06\nIdGenerator\n标识生成器" as U06
+participant "E03\nDietLog\n饮食记录" as E03
+participant "C02\nStorageController\n存储控制器" as C02
+participant "U05\nNotifier\n通知器" as U05
+
+== 阶段一：新增饮食记录 ==
+User -> B05 : 点击「新增饮食」
+activate B05
+B05 -> B05 : openForm()
+B05 -> B12 : open("饮食记录", 字段配置)
+B12 --> User : 显示表单
+User -> B12 : 填写并提交
+B12 -> B05 : readValues()
+B05 -> C05 : create(mealType, content, note, ...)
+activate C05
+C05 -> U01 : validate("diet", values)
+U01 --> C05 : errors[]
+
+alt errors 非空：校验失败
+  C05 --> B05 : 字段级错误集合
+  B05 -> B12 : showError(field, message)
+  B12 --> User : 提示修正后重试
+else 校验通过
+  C05 -> U06 : next("diet")
+  U06 --> C05 : id
+  create E03
+  C05 -> E03 : «create» new DietLog(id, ...)
+  C05 -> E03 : validate()
+  E03 --> C05 : []
+  C05 -> C02 : read("chealth.dietLogs", [])
+  C02 --> C05 : logs[]
+  C05 -> C05 : logs.push(dietLog)
+  C05 -> C02 : write("chealth.dietLogs", logs)
+  alt 写入失败：容量不足
+    C02 --> C05 : false
+    C02 -> C02 : restore(snapshot)
+    C05 --> B05 : StorageError
+    B05 -> U05 : error("存储空间不足，未保存")
+  else 写入成功
+    C02 --> C05 : true
+    C05 --> B05 : DietLog
+    deactivate C05
+    B05 -> B05 : render()
+    B05 -> U05 : toast("饮食记录已保存")
+  end
+end
+deactivate B05
+
+== 阶段二：返回首页刷新健康指数 ==
+User -> B01 : 点击导航「首页」
+B01 -> B01 : mount("#/home")
+B01 -> B02 : render()
+activate B02
+B02 -> C11 : calcDaily(today)
+activate C11
+note right of C11
+  内部只读调用：
+  C03.tabooUnion()、C05.listByDate(today)、
+  C06.listByDate(today)、C09.getByDate(today)、
+  C14.get().sleepTargetHours
+end note
+C11 -> C05 : listByDate(today)
+C05 --> C11 : DietLog[]
+C11 --> B02 : V01 HealthIndexResult
+deactivate C11
+B02 -> B02 : renderIndexCard(V01)
+deactivate B02
+
+note over User, C02
+  指数为派生值，仅在内存中计算，不写入 localStorage；
+  首页、历史页与趋势图共用同一 calcDaily 口径。
+end note
+@enduml

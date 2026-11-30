@@ -1,0 +1,39 @@
+@startuml 打卡回顾与设置用例图
+' 图 10-2：打卡、回顾与设置。渲染版见 fig-10-2-review.svg（build_usecase_svg.py 生成）。
+left to right direction
+skinparam packageStyle rectangle
+skinparam defaultFontName "Microsoft YaHei"
+skinparam defaultFontSize 12
+skinparam shadowing false
+
+actor 用户 as U
+
+rectangle "个人慢性病综合健康日志管理系统 · 打卡、回顾与设置" {
+  usecase "归档药品条目" as UC17
+  usecase "维护药品台账" as UC07
+  usecase "每日服药打卡" as UC08
+  usecase "搜索药品库添加药品" as UC19
+  usecase "查看今日健康指数" as UC13
+  usecase "查看趋势图表" as UC12
+  usecase "按日期区间查询历史" as UC11
+  usecase "修改主题与目标睡眠" as UC14
+  usecase "浇灌养成植物" as UC18
+  usecase "查看关于与免责" as UC15
+}
+
+U --> UC07
+U --> UC08
+U --> UC11
+U --> UC12
+U --> UC13
+U --> UC14
+U --> UC15
+U --> UC17
+U --> UC18
+U --> UC19
+UC07 ..> UC17 : <<include>>
+UC19 ..> UC07 : <<extend>>
+UC08 ..> UC07 : <<include>>
+UC13 ..> UC08 : <<include>>
+UC13 ..> UC12 : <<include>>
+@enduml

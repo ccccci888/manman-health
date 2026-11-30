@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="618" height="752" viewBox="0 0 618 752">
+<rect width="618" height="752" fill="#FFFFFF"/>
+<polyline points="166.4,161.0 166.4,217.0" fill="none" stroke="#8B8179" stroke-width="1.1" stroke-linejoin="round"/>
+<path d="M162.7,209.9 L166.4,217.0 L170.2,209.9" fill="none" stroke="#8B8179" stroke-width="1.1"/>
+<polyline points="451.3,161.0 451.3,236.0" fill="none" stroke="#8B8179" stroke-width="1.1" stroke-linejoin="round"/>
+<path d="M447.6,228.9 L451.3,236.0 L455.1,228.9" fill="none" stroke="#8B8179" stroke-width="1.1"/>
+<polyline points="166.4,411.0 166.4,467.0" fill="none" stroke="#8B8179" stroke-width="1.1" stroke-linejoin="round"/>
+<path d="M162.7,459.9 L166.4,467.0 L170.2,459.9" fill="none" stroke="#8B8179" stroke-width="1.1"/>
+<polyline points="451.3,392.0 451.3,486.0" fill="none" stroke="#8B8179" stroke-width="1.1" stroke-linejoin="round"/>
+<path d="M447.6,478.9 L451.3,486.0 L455.1,478.9" fill="none" stroke="#8B8179" stroke-width="1.1"/>
+<polyline points="249.0,597.5 362.0,597.5" fill="none" stroke="#8B8179" stroke-width="1.1" stroke-linejoin="round"/>
+<path d="M355.0,601.3 L362.0,597.5 L355.0,593.7" fill="none" stroke="#8B8179" stroke-width="1.1"/>
+<polyline points="341.9,314.0 259.1,314.0" fill="none" stroke="#8B8179" stroke-width="1.1" stroke-dasharray="5,4" stroke-linejoin="round"/>
+<path d="M266.1,310.2 L259.1,314.0 L266.1,317.8" fill="none" stroke="#8B8179" stroke-width="1.1"/>
+<rect x="103.4" y="24.0" width="126.0" height="137.0" fill="#E4F3F6" stroke="#2E7B8E" stroke-width="1.1"/>
+<text x="166.4" y="46.0" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="13.5" font-weight="600" fill="#16323B">慢病视图</text>
+<text x="166.4" y="63.0" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="10" fill="#4A7A88">B03  DiseaseView</text>
+<line x1="103.4" y1="75.0" x2="229.4" y2="75.0" stroke="#2E7B8E" stroke-width="1.1"/>
+<text x="114.4" y="94.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">render()</text>
+<text x="114.4" y="113.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">openCreate()</text>
+<text x="114.4" y="132.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">openEdit(id)</text>
+<text x="114.4" y="151.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">archive(id)</text>
+<rect x="365.4" y="24.0" width="171.8" height="137.0" fill="#E4F3F6" stroke="#2E7B8E" stroke-width="1.1"/>
+<text x="451.3" y="46.0" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="13.5" font-weight="600" fill="#16323B">症状视图</text>
+<text x="451.3" y="63.0" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="10" fill="#4A7A88">B04  SymptomView</text>
+<line x1="365.4" y1="75.0" x2="537.2" y2="75.0" stroke="#2E7B8E" stroke-width="1.1"/>
+<text x="376.4" y="94.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">render()</text>
+<text x="376.4" y="113.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">openForm(logId)</text>
+<text x="376.4" y="132.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">remove(id)</text>
+<text x="376.4" y="151.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">renderDiseaseOptions()</text>
+<rect x="73.8" y="217.0" width="185.3" height="194.0" fill="#E4F3F6" stroke="#2E7B8E" stroke-width="1.1"/>
+<text x="166.4" y="239.0" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="13.5" font-weight="600" fill="#16323B">慢病控制器</text>
+<text x="166.4" y="256.0" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="10" fill="#4A7A88">C03  DiseaseController</text>
+<line x1="73.8" y1="268.0" x2="259.1" y2="268.0" stroke="#2E7B8E" stroke-width="1.1"/>
+<text x="84.8" y="287.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">Disease[] listActive()</text>
+<text x="84.8" y="306.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">Disease[] listAll()</text>
+<text x="84.8" y="325.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">Disease create(...)</text>
+<text x="84.8" y="344.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">Disease update(...)</text>
+<text x="84.8" y="363.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">Boolean archive(id)</text>
+<text x="84.8" y="382.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">String[] tabooUnion()</text>
+<text x="84.8" y="401.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">Boolean existsName(name)</text>
+<rect x="341.9" y="236.0" width="218.9" height="156.0" fill="#E4F3F6" stroke="#2E7B8E" stroke-width="1.1"/>
+<text x="451.3" y="258.0" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="13.5" font-weight="600" fill="#16323B">症状控制器</text>
+<text x="451.3" y="275.0" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="10" fill="#4A7A88">C04  SymptomController</text>
+<line x1="341.9" y1="287.0" x2="560.8" y2="287.0" stroke="#2E7B8E" stroke-width="1.1"/>
+<text x="352.9" y="306.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">SymptomLog[] listByDate(date)</text>
+<text x="352.9" y="325.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">SymptomLog create(...)</text>
+<text x="352.9" y="344.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">SymptomLog update(...)</text>
+<text x="352.9" y="363.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">Boolean remove(id)</text>
+<text x="352.9" y="382.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">Boolean hasRecordOn(date)</text>
+<rect x="83.9" y="467.0" width="165.1" height="261.0" fill="#E4F3F6" stroke="#2E7B8E" stroke-width="1.1"/>
+<text x="166.4" y="489.0" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="13.5" font-weight="600" fill="#16323B">慢性病</text>
+<text x="166.4" y="506.0" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="10" fill="#4A7A88">E01  Disease</text>
+<line x1="83.9" y1="518.0" x2="249.0" y2="518.0" stroke="#2E7B8E" stroke-width="1.1"/>
+<text x="94.9" y="536.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">String id</text>
+<text x="94.9" y="555.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">String name</text>
+<text x="94.9" y="574.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">String[] tabooTags</text>
+<text x="94.9" y="593.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">Boolean archived</text>
+<text x="94.9" y="612.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">String createdAt</text>
+<line x1="83.9" y1="623.0" x2="249.0" y2="623.0" stroke="#2E7B8E" stroke-width="1.1"/>
+<text x="94.9" y="642.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">Boolean isArchived()</text>
+<text x="94.9" y="661.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">Boolean hasTaboo(tag)</text>
+<text x="94.9" y="680.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">void rename(name)</text>
+<text x="94.9" y="699.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">void archive()</text>
+<text x="94.9" y="718.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">String[] validate()</text>
+<rect x="362.0" y="486.0" width="178.6" height="223.0" fill="#E4F3F6" stroke="#2E7B8E" stroke-width="1.1"/>
+<text x="451.3" y="508.0" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="13.5" font-weight="600" fill="#16323B">症状日志</text>
+<text x="451.3" y="525.0" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="10" fill="#4A7A88">E02  SymptomLog</text>
+<line x1="362.0" y1="537.0" x2="540.6" y2="537.0" stroke="#2E7B8E" stroke-width="1.1"/>
+<text x="373.0" y="555.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">String id</text>
+<text x="373.0" y="574.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">String diseaseId</text>
+<text x="373.0" y="593.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">int severity</text>
+<text x="373.0" y="612.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">String description</text>
+<text x="373.0" y="631.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">String recordedAt</text>
+<line x1="362.0" y1="642.0" x2="540.6" y2="642.0" stroke="#2E7B8E" stroke-width="1.1"/>
+<text x="373.0" y="661.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">Boolean belongsTo(date)</text>
+<text x="373.0" y="680.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">void update(...)</text>
+<text x="373.0" y="699.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">String[] validate()</text>
+<rect x="176.4" y="180.0" width="55.6" height="17.5" fill="#FFFFFF" opacity="0.9"/><text x="176.4" y="189.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="11" fill="#6B5F55" text-anchor="start" dominant-baseline="central">R06 委托</text>
+<text x="154.4" y="184.5" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="10.5" fill="#6B5F55" text-anchor="middle" dominant-baseline="central">1</text>
+<text x="154.4" y="193.5" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="10.5" fill="#6B5F55" text-anchor="middle" dominant-baseline="central">1</text>
+<rect x="461.3" y="189.5" width="55.6" height="17.5" fill="#FFFFFF" opacity="0.9"/><text x="461.3" y="198.5" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="11" fill="#6B5F55" text-anchor="start" dominant-baseline="central">R07 委托</text>
+<text x="439.3" y="185.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="10.5" fill="#6B5F55" text-anchor="middle" dominant-baseline="central">1</text>
+<text x="439.3" y="212.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="10.5" fill="#6B5F55" text-anchor="middle" dominant-baseline="central">1</text>
+<rect x="176.4" y="430.0" width="55.6" height="17.5" fill="#FFFFFF" opacity="0.9"/><text x="176.4" y="439.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="11" fill="#6B5F55" text-anchor="start" dominant-baseline="central">R22 管理</text>
+<text x="154.4" y="434.5" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="10.5" fill="#6B5F55" text-anchor="middle" dominant-baseline="central">1</text>
+<text x="154.4" y="443.5" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="10.5" fill="#6B5F55" text-anchor="middle" dominant-baseline="central">0..*</text>
+<rect x="461.3" y="430.0" width="55.6" height="17.5" fill="#FFFFFF" opacity="0.9"/><text x="461.3" y="439.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="11" fill="#6B5F55" text-anchor="start" dominant-baseline="central">R23 管理</text>
+<text x="439.3" y="416.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="10.5" fill="#6B5F55" text-anchor="middle" dominant-baseline="central">1</text>
+<text x="439.3" y="462.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="10.5" fill="#6B5F55" text-anchor="middle" dominant-baseline="central">0..*</text>
+<rect x="277.7" y="573.5" width="55.6" height="17.5" fill="#FFFFFF" opacity="0.9"/><text x="305.5" y="582.5" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="11" fill="#6B5F55" text-anchor="middle" dominant-baseline="central">R39 引用</text>
+<text x="273.0" y="609.5" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="10.5" fill="#6B5F55" text-anchor="middle" dominant-baseline="central">1</text>
+<text x="338.0" y="609.5" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="10.5" fill="#6B5F55" text-anchor="middle" dominant-baseline="central">0..*</text>
+<rect x="272.7" y="290.0" width="55.6" height="17.5" fill="#FFFFFF" opacity="0.9"/><text x="300.5" y="299.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="11" fill="#6B5F55" text-anchor="middle" dominant-baseline="central">R33 校验</text>
+</svg>

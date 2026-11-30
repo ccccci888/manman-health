@@ -1,0 +1,773 @@
+/*
+ * 应用外壳的组合层（联调阶段）
+ * 只做视图容器、页头与骨架卡片；颜色、圆角、阴影全部来自 tokens.css。
+ */
+
+/* hidden 必须始终生效，否则被组件里的 display 规则覆盖后元素会「藏不住」 */
+[hidden] {
+  display: none !important;
+}
+
+[data-view][hidden] {
+  display: none;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 100;
+  top: -60px;
+  left: 16px;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target);
+  padding: 10px 16px;
+  border-radius: var(--radius-control);
+  background: var(--surface-solid);
+  color: var(--accent-strong);
+  font-size: 13px;
+  text-decoration: none;
+  transition: top var(--duration-fast) var(--ease-gentle);
+}
+
+.skip-link:focus-visible {
+  top: 12px;
+}
+
+.view__head {
+  margin: 4px 0 var(--space-6);
+}
+
+/* 首页的标题由问候语承担，页头只保留给屏幕阅读器与路由聚焦使用 */
+.view__head--home {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.view__eyebrow {
+  margin: 0 0 8px;
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+}
+
+.view__title {
+  margin: 0;
+  font-family: var(--font-rounded);
+  font-size: var(--fs-h1);
+  font-weight: 600;
+  letter-spacing: var(--tracking-heading);
+  line-height: var(--lh-heading);
+}
+
+.view__title:focus {
+  outline: none;
+}
+
+.view__desc {
+  max-width: 62ch;
+  margin: 8px 0 0;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.app-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.app-grid--aside {
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  align-items: start;
+}
+
+.app-stack {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.app-card {
+  padding: var(--space-6);
+  border-radius: var(--radius-card);
+}
+
+.app-card--large {
+  border-radius: var(--radius-card-lg);
+  padding: var(--space-6) var(--space-8);
+}
+
+.app-card__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.app-card__title {
+  margin: 0;
+  font-size: var(--fs-h3);
+  font-weight: 650;
+}
+
+.app-card__sub {
+  display: block;
+  margin-top: 3px;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.app-hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-8);
+  border-radius: var(--radius-card-lg);
+}
+
+.app-hero__greeting {
+  margin: 0;
+  font-family: var(--font-rounded);
+  font-size: var(--fs-h1);
+  font-weight: 600;
+  letter-spacing: var(--tracking-heading);
+  line-height: 1.25;
+}
+
+.app-hero__line {
+  margin: 8px 0 0;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.app-hero__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 32px;
+  padding: 0 14px;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-pill);
+  background: var(--surface-soft);
+  color: var(--accent-strong);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.app-kv {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+}
+
+.app-kv__row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.app-kv__row:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.app-kv dt {
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.app-kv dd {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: right;
+}
+
+.app-kv dd small {
+  display: block;
+  color: var(--text-secondary);
+  font-size: 11.5px;
+  font-weight: 400;
+}
+
+.app-key-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.app-key {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-muted);
+}
+
+.app-key code {
+  min-width: 0;
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.app-key span {
+  color: var(--text-secondary);
+  font-size: 11.5px;
+  white-space: nowrap;
+}
+
+.app-key__flag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 6px;
+  border-radius: var(--radius-pill);
+  background: var(--warm-soft);
+  color: var(--warm-ink);
+  font-size: 10.5px;
+}
+
+.app-meter {
+  height: 8px;
+  margin: 12px 0 8px;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--surface-muted);
+}
+
+.app-meter__fill {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+  transition: width var(--duration-normal) var(--ease-gentle);
+}
+
+.app-meter__fill--warn {
+  background: var(--warm);
+}
+
+.app-note {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  line-height: 1.7;
+}
+
+.app-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: var(--space-4);
+}
+
+.app-steps {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.app-steps li {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  gap: 10px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.7;
+  counter-increment: step;
+}
+
+.app-steps li::before {
+  display: grid;
+  width: 22px;
+  height: 22px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--accent-faint);
+  color: var(--accent-strong);
+  content: counter(step);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.app-steps strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.app-fail {
+  padding: var(--space-6);
+  border-radius: var(--radius-card);
+}
+
+.app-fail strong {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.app-fail p {
+  margin: 0 0 var(--space-4);
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+/* 设置页的控件排版 */
+.app-field-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.app-field-row:last-of-type {
+  border-bottom: 0;
+}
+
+.app-field-row__text {
+  min-width: 200px;
+  flex: 1;
+}
+
+.app-field-row__text strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.app-field-row__text span {
+  display: block;
+  margin-top: 3px;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.app-stepper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.app-stepper output {
+  min-width: 96px;
+  font-family: var(--font-rounded);
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* 步进按钮：浅底 + 实心面，保证在奶油底上看得见边界 */
+.app-stepper .btn {
+  width: 44px;
+  min-width: 44px;
+  padding: 0;
+  border: 1px solid var(--border-soft);
+  background: var(--surface-solid);
+  box-shadow: var(--shadow-rest);
+  font-size: 17px;
+  line-height: 1;
+}
+
+.app-stepper .btn:disabled {
+  box-shadow: none;
+  opacity: .5;
+}
+
+/* 滑杆：自绘轨道与滑钮，避免各浏览器默认样式过重 */
+.app-range {
+  width: 100%;
+  max-width: 320px;
+  height: var(--touch-target);
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+}
+
+.app-range::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-muted);
+  box-shadow: inset 0 0 0 1px var(--border-soft);
+}
+
+.app-range::-webkit-slider-thumb {
+  width: 20px;
+  height: 20px;
+  margin-top: -7px;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  background: var(--surface-solid);
+  box-shadow: var(--shadow-rest);
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.app-range:focus-visible::-webkit-slider-thumb {
+  box-shadow: var(--shadow-focus);
+  outline: none;
+}
+
+.app-range::-moz-range-track {
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-muted);
+}
+
+.app-range::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  background: var(--surface-solid);
+}
+
+.app-range::-moz-range-progress {
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+}
+
+.app-range-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+}
+
+.app-range-row__scale {
+  color: var(--text-secondary);
+  font-size: 11.5px;
+  white-space: nowrap;
+}
+
+.app-plant-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* 关于页 */
+.about-lead {
+  max-width: 68ch;
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 13.5px;
+  line-height: 1.8;
+}
+
+.about-values {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+.about-value {
+  padding: var(--space-4);
+  border-radius: var(--radius-control);
+  background: var(--accent-faint);
+}
+
+.about-value strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--accent-strong);
+  font-size: 13px;
+}
+
+.about-value span {
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.about-legal {
+  border: 1px solid var(--apricot-300);
+  border-radius: var(--radius-card);
+  background: var(--warm-soft);
+}
+
+.about-legal ol {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding-left: 20px;
+  color: var(--text-primary);
+  font-size: 12.5px;
+  line-height: 1.75;
+}
+
+
+/* ---------- 记录页与台账页共用 ---------- */
+
+/* 页面纵向堆叠：与 .record-page / .history-page 同宽同节奏 */
+.page-stack {
+  display: grid;
+  gap: var(--space-5);
+}
+
+/* 页头的三个数字：今天几条、平均多少、最近一次 */
+.record-brief {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-6);
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-card);
+}
+
+.record-brief__item {
+  min-width: 96px;
+}
+
+.record-brief__item span {
+  display: block;
+  color: var(--text-secondary);
+  font-size: 11.5px;
+}
+
+.record-brief__item strong {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--font-rounded);
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+/* 台账页顶部工具条 */
+.page-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-card);
+}
+
+.page-toolbar__title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.page-toolbar__sub {
+  margin: 3px 0 0;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+/* 最近记录卡 */
+.record-recent .list-item {
+  min-height: 62px;
+}
+
+.record-recent__empty {
+  margin: 0;
+  padding: 18px 0;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  text-align: center;
+}
+
+.record-row__actions {
+  display: flex;
+  gap: 2px;
+}
+
+/* 静态标签：只展示，不可点 */
+.chip--static {
+  cursor: default;
+}
+
+/* 幽灵危险按钮：平时像普通文字，hover 才显出危险色 */
+.btn--quiet-danger {
+  color: var(--text-secondary);
+}
+
+.btn--quiet-danger:hover:not(:disabled) {
+  background: var(--danger-soft);
+  color: var(--danger-strong);
+}
+
+/* 弹窗内的表单：字段之间留出呼吸 */
+.modal-form {
+  display: grid;
+  gap: var(--space-4);
+  margin-bottom: var(--space-2);
+}
+
+/* 标签编辑器 */
+.tag-editor__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  min-height: 40px;
+  padding: 8px 10px;
+  border: 1px dashed var(--border-soft);
+  border-radius: var(--radius-control);
+  background: var(--surface-muted);
+}
+
+.tag-editor__empty {
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.tag-editor__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding-right: 4px;
+}
+
+.tag-editor__remove {
+  display: grid;
+  width: 20px;
+  height: 20px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--accent-strong);
+  cursor: pointer;
+}
+
+.tag-editor__remove:hover {
+  background: var(--surface-solid);
+}
+
+.tag-editor__remove .btn__icon {
+  width: 12px;
+  height: 12px;
+}
+
+.tag-editor__input {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.tag-editor__input .field__control {
+  flex: 1;
+  min-width: 0;
+}
+
+@media (max-width: 767px) {
+  /* 手机端改为三等分，避免第三个数被 min-width 挤到下一行 */
+  .record-brief {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-3);
+    padding: var(--space-4);
+  }
+
+  .record-brief__item {
+    min-width: 0;
+  }
+
+  .record-brief__item strong {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .record-row__actions .btn {
+    min-height: 44px;
+  }
+
+  .page-toolbar {
+    align-items: flex-start;
+  }
+
+  .page-toolbar .btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 1023px) {
+  .app-grid,
+  .app-grid--aside {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .app-card--large {
+    padding: var(--space-5);
+  }
+
+  .app-hero {
+    padding: var(--space-6);
+  }
+}
+
+@media (max-width: 767px) {
+  .app-stepper .btn {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 640px) {
+  .about-values {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .app-hero__greeting {
+    font-size: 24px;
+  }
+
+  .app-field-row {
+    align-items: flex-start;
+  }
+
+  .app-range,
+  .app-range-row {
+    max-width: none;
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  border: 0;
+  white-space: nowrap;
+}

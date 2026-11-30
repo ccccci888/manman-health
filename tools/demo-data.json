@@ -1,0 +1,697 @@
+{
+  "app": "CHealth",
+  "version": "1.0.0",
+  "exportedAt": "2026-11-02T09:20:03.553Z",
+  "keys": {
+    "chealth.diseases": [
+      {
+        "id": "dis_mvz1styq01llz",
+        "name": "高血压",
+        "tabooTags": [
+          "高盐",
+          "腌制"
+        ],
+        "archived": false,
+        "createdAt": "2026-11-02T17:20:03"
+      },
+      {
+        "id": "dis_mvz1styq02bpm",
+        "name": "2 型糖尿病",
+        "tabooTags": [
+          "高糖",
+          "精制碳水"
+        ],
+        "archived": false,
+        "createdAt": "2026-11-02T17:20:03"
+      },
+      {
+        "id": "dis_mvz1styr030nm",
+        "name": "慢性胃炎",
+        "tabooTags": [
+          "辛辣",
+          "生冷"
+        ],
+        "archived": false,
+        "createdAt": "2026-11-02T17:20:03"
+      }
+    ],
+    "chealth.medicines": [
+      {
+        "id": "med_mvz1styv04mdy",
+        "name": "氨氯地平片",
+        "imageData": "data:image/jpeg;base64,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",
+        "archived": false,
+        "createdAt": "2026-11-02T17:20:03",
+        "dosage": "5 mg / 次",
+        "frequency": "每日 1 次，早饭后",
+        "doseAmount": "",
+        "doseUnit": "",
+        "timesPerDay": "",
+        "timing": null
+      },
+      {
+        "id": "med_mvz1styx05qzf",
+        "name": "二甲双胍缓释片",
+        "imageData": "data:image/jpeg;base64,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",
+        "archived": false,
+        "createdAt": "2026-11-02T17:20:03",
+        "dosage": "0.5 g / 次",
+        "frequency": "每日 2 次，随餐",
+        "doseAmount": "",
+        "doseUnit": "",
+        "timesPerDay": "",
+        "timing": null
+      },
+      {
+        "id": "med_mvz1styy06v6s",
+        "name": "铝碳酸镁咀嚼片",
+        "imageData": null,
+        "archived": false,
+        "createdAt": "2026-11-02T17:20:03",
+        "dosage": "1 片 / 次",
+        "frequency": "胃部不适时服用",
+        "doseAmount": "",
+        "doseUnit": "",
+        "timesPerDay": "",
+        "timing": null
+      }
+    ],
+    "chealth.symptomLogs": [
+      {
+        "id": "sym_mvz1stz90frio",
+        "diseaseId": "dis_mvz1styq01llz",
+        "severity": 2,
+        "description": "午后头有点沉，量了血压 138/86",
+        "recordedAt": "2026-10-21T14:10"
+      },
+      {
+        "id": "sym_mvz1stzc0o1eb",
+        "diseaseId": "dis_mvz1styq02bpm",
+        "severity": 3,
+        "description": "饭后胃部隐隐发胀",
+        "recordedAt": "2026-10-23T15:17"
+      },
+      {
+        "id": "sym_mvz1stzg0xsd9",
+        "diseaseId": "dis_mvz1styr030nm",
+        "severity": 2,
+        "description": "手指有点发麻，活动后缓解",
+        "recordedAt": "2026-10-25T16:24"
+      },
+      {
+        "id": "sym_mvz1stzj17rdx",
+        "diseaseId": "dis_mvz1styq01llz",
+        "severity": 4,
+        "description": "早起口干，喝水后好转",
+        "recordedAt": "2026-10-27T17:31"
+      },
+      {
+        "id": "sym_mvz1stzm1i50s",
+        "diseaseId": "dis_mvz1styq02bpm",
+        "severity": 3,
+        "description": "下午乏力，小睡二十分钟",
+        "recordedAt": "2026-10-29T18:38"
+      },
+      {
+        "id": "sym_mvz1stzr1tx8u",
+        "diseaseId": "dis_mvz1styr030nm",
+        "severity": 2,
+        "description": "午后头有点沉，量了血压 138/86",
+        "recordedAt": "2026-10-31T14:45"
+      },
+      {
+        "id": "sym_mvz1stzw24b4f",
+        "diseaseId": "dis_mvz1styq01llz",
+        "severity": 3,
+        "description": "饭后胃部隐隐发胀",
+        "recordedAt": "2026-11-02T17:19"
+      }
+    ],
+    "chealth.dietLogs": [
+      {
+        "id": "diet_mvz1styz08b3u",
+        "mealType": "breakfast",
+        "content": "小米粥、水煮蛋、凉拌菠菜",
+        "note": "",
+        "tabooTags": [],
+        "recordedAt": "2026-10-20T08:23"
+      },
+      {
+        "id": "diet_mvz1styz096de",
+        "mealType": "lunch",
+        "content": "杂粮饭、清蒸鲈鱼、蒜蓉西兰花",
+        "note": "",
+        "tabooTags": [],
+        "recordedAt": "2026-10-20T12:23"
+      },
+      {
+        "id": "diet_mvz1stz00ao4i",
+        "mealType": "dinner",
+        "content": "南瓜山药粥、白灼菜心",
+        "note": "",
+        "tabooTags": [],
+        "recordedAt": "2026-10-20T18:23"
+      },
+      {
+        "id": "diet_mvz1stz10ceb8",
+        "mealType": "breakfast",
+        "content": "小米粥、水煮蛋、凉拌菠菜",
+        "note": "",
+        "tabooTags": [],
+        "recordedAt": "2026-10-21T08:22"
+      },
+      {
+        "id": "diet_mvz1stz10dv18",
+        "mealType": "lunch",
+        "content": "杂粮饭、清蒸鲈鱼、蒜蓉西兰花",
+        "note": "",
+        "tabooTags": [],
+        "recordedAt": "2026-10-21T12:22"
+      },
+      {
+        "id": "diet_mvz1stz20efal",
+        "mealType": "dinner",
+        "content": "南瓜山药粥、白灼菜心",
+        "note": "",
+        "tabooTags": [],
+        "recordedAt": "2026-10-21T18:22"
+      },
+      {
+        "id": "diet_mvz1stza0hljc",
+        "mealType": "breakfast",
+        "content": "小米粥、水煮蛋、凉拌菠菜",
+        "note": "",
+        "tabooTags": [],
+        "recordedAt": "2026-10-22T08:21"
+      },
+      {
+        "id": "diet_mvz1stza0ism7",
+        "mealType": "lunch",
+        "content": "杂粮饭、清蒸鲈鱼、蒜蓉西兰花",
+        "note": "",
+        "tabooTags": [],
+        "recordedAt": "2026-10-22T12:21"
+      },
+      {
+        "id": "diet_mvz1stzb0jmzb",
+        "mealType": "dinner",
+        "content": "南瓜山药粥、白灼菜心",
+        "note": "",
+        "tabooTags": [],
+        "recordedAt": "2026-10-22T18:21"
+      },
+      {
+        "id": "diet_mvz1stzb0l7vl",
+        "mealType": "breakfast",
+        "content": "小米粥、水煮蛋、凉拌菠菜",
+        "note": "",
+        "tabooTags": [],
+        "recordedAt": "2026-10-23T08:20"
+      },
+      {
+        "id": "diet_mvz1stzc0mxgr",
+        "mealType": "lunch",
+        "content": "杂粮饭、清蒸鲈鱼、蒜蓉西兰花",
+        "note": "",
+        "tabooTags": [],
+        "recordedAt": "2026-10-23T12:20"
+      },
+      {
+        "id": "diet_mvz1stzc0nhzl",
+        "mealType": "dinner",
+        "content": "南瓜山药粥、白灼菜心",
+        "note": "",
+        "tabooTags": [],
+        "recordedAt": "2026-10-23T18:20"
+      },
+      {
+        "id": "diet_mvz1stzd0qavv",
+        "mealType": "breakfast",
+        "content": "小米粥、水煮蛋、凉拌菠菜",
+        "note": "",
+        "tabooTags": [],
+        "recordedAt": "2026-10-24T08:19"
+      },
+      {
+        "id": "diet_mvz1stzd0rvur",
+        "mealType": "lunch",
+        "content": "杂粮饭、清蒸鲈鱼、蒜蓉西兰花",
+        "note": "",
+        "tabooTags": [],
+        "recordedAt": "2026-10-24T12:19"
+      },
+      {
+        "id": "diet_mvz1stze0sz3z",
+        "mealType": "dinner",
+        "content": "南瓜山药粥、白灼菜心",
+        "note": "",
+        "tabooTags": [],
+        "recordedAt": "2026-10-24T18:19"
+      },
+      {
+        "id": "diet_mvz1stzf0uggl",
+        "mealType": "breakfast",
+        "content": "小米粥、水煮蛋、凉拌菠菜",
+        "note": "",
+        "tabooTags": [],
+        "recordedAt": "2026-10-25T08:18"
+      },
+      {
+        "id": "diet_mvz1stzf0vebs",
+        "mealType": "lunch",
+        "content": "杂粮饭、清蒸鲈鱼、蒜蓉西兰花",
+        "note": "",
+        "tabooTags": [],
+        "recordedAt": "2026-10-25T12:18"
+      },
+      {
+        "id": "diet_mvz1stzg0w10e",
+        "mealType": "dinner",
+        "content": "南瓜山药粥、白灼菜心",
+        "note": "",
+        "tabooTags": [],
+        "recordedAt": "2026-10-25T18:18"
+      },
+      {
+        "id": "diet_mvz1stzg0z5n4",
+        "mealType": "breakfast",
+        "content": "小米粥、水煮蛋、凉拌菠菜",
+        "note": "",
+        "tabooTags": [],
+        "recordedAt": "2026-10-26T08:17"
+      },
+      {
+        "id": "diet_mvz1stzh10klo",
+        "mealType": "lunch",
+        "content": "杂粮饭、清蒸鲈鱼、蒜蓉西兰花",
+        "note": "",
+        "tabooTags": [],
+        "recordedAt": "2026-10-26T12:17"
+      },
+      {
+        "id": "diet_mvz1stzh1115j",
+        "mealType": "dinner",
+        "content": "南瓜山药粥、白灼菜心",
+        "note": "",
+        "tabooTags": [],
+        "recordedAt": "2026-10-26T18:17"
+      },
+      {
+        "id": "diet_mvz1stzi134np",
+        "mealType": "breakfast",
+        "content": "小米粥、水煮蛋、凉拌菠菜",
+        "note": "",
+        "tabooTags": [],
+        "recordedAt": "2026-10-27T08:16"
+      },
+      {
+        "id": "diet_mvz1stzi14ywb",
+        "mealType": "lunch",
+        "content": "杂粮饭、清蒸鲈鱼、蒜蓉西兰花",
+        "note": "",
+        "tabooTags": [],
+        "recordedAt": "2026-10-27T12:16"
+      },
+      {
+        "id": "diet_mvz1stzi15txd",
+        "mealType": "dinner",
+        "content": "南瓜山药粥、白灼菜心",
+        "note": "",
+        "tabooTags": [],
+        "recordedAt": "2026-10-27T18:16"
+      },
+      {
+        "id": "diet_mvz1stzi16f60",
+        "mealType": "snack",
+        "content": "一个苹果",
+        "note": "",
+        "tabooTags": [],
+        "recordedAt": "2026-10-27T15:16"
+      },
+      {
+        "id": "diet_mvz1stzj1931x",
+        "mealType": "breakfast",
+        "content": "小米粥、水煮蛋、凉拌菠菜",
+        "note": "",
+        "tabooTags": [],
+        "recordedAt": "2026-10-28T08:15"
+      },
+      {
+        "id": "diet_mvz1stzk1agfw",
+        "mealType": "lunch",
+        "content": "杂粮饭、清蒸鲈鱼、蒜蓉西兰花",
+        "note": "",
+        "tabooTags": [],
+        "recordedAt": "2026-10-28T12:15"
+      },
+      {
+        "id": "diet_mvz1stzk1bbou",
+        "mealType": "dinner",
+        "content": "南瓜山药粥、白灼菜心",
+        "note": "",
+        "tabooTags": [],
+        "recordedAt": "2026-10-28T18:15"
+      },
+      {
+        "id": "diet_mvz1stzk1c7jh",
+        "mealType": "snack",
+        "content": "一个苹果",
+        "note": "",
+        "tabooTags": [],
+        "recordedAt": "2026-10-28T15:15"
+      },
+      {
+        "id": "diet_mvz1stzl1euzl",
+        "mealType": "breakfast",
+        "content": "小米粥、水煮蛋、凉拌菠菜",
+        "note": "",
+        "tabooTags": [],
+        "recordedAt": "2026-10-29T08:14"
+      },
+      {
+        "id": "diet_mvz1stzl1fcnf",
+        "mealType": "lunch",
+        "content": "杂粮饭、清蒸鲈鱼、蒜蓉西兰花",
+        "note": "",
+        "tabooTags": [],
+        "recordedAt": "2026-10-29T12:14"
+      },
+      {
+        "id": "diet_mvz1stzl1ggfz",
+        "mealType": "dinner",
+        "content": "南瓜山药粥、白灼菜心",
+        "note": "",
+        "tabooTags": [],
+        "recordedAt": "2026-10-29T18:14"
+      },
+      {
+        "id": "diet_mvz1stzm1hzxw",
+        "mealType": "snack",
+        "content": "一个苹果",
+        "note": "",
+        "tabooTags": [],
+        "recordedAt": "2026-10-29T15:14"
+      },
+      {
+        "id": "diet_mvz1stzn1kiam",
+        "mealType": "breakfast",
+        "content": "小米粥、水煮蛋、凉拌菠菜",
+        "note": "",
+        "tabooTags": [],
+        "recordedAt": "2026-10-30T08:13"
+      },
+      {
+        "id": "diet_mvz1stzn1lz1t",
+        "mealType": "lunch",
+        "content": "杂粮饭、清蒸鲈鱼、蒜蓉西兰花",
+        "note": "",
+        "tabooTags": [],
+        "recordedAt": "2026-10-30T12:13"
+      },
+      {
+        "id": "diet_mvz1stzo1mhgd",
+        "mealType": "dinner",
+        "content": "南瓜山药粥、白灼菜心",
+        "note": "",
+        "tabooTags": [],
+        "recordedAt": "2026-10-30T18:13"
+      },
+      {
+        "id": "diet_mvz1stzo1nqn9",
+        "mealType": "snack",
+        "content": "一个苹果",
+        "note": "",
+        "tabooTags": [],
+        "recordedAt": "2026-10-30T15:13"
+      },
+      {
+        "id": "diet_mvz1stzq1p110",
+        "mealType": "breakfast",
+        "content": "小米粥、水煮蛋、凉拌菠菜",
+        "note": "",
+        "tabooTags": [],
+        "recordedAt": "2026-10-31T08:12"
+      },
+      {
+        "id": "diet_mvz1stzq1qwhb",
+        "mealType": "lunch",
+        "content": "杂粮饭、清蒸鲈鱼、蒜蓉西兰花",
+        "note": "",
+        "tabooTags": [],
+        "recordedAt": "2026-10-31T12:12"
+      },
+      {
+        "id": "diet_mvz1stzq1r9mx",
+        "mealType": "dinner",
+        "content": "南瓜山药粥、白灼菜心",
+        "note": "",
+        "tabooTags": [],
+        "recordedAt": "2026-10-31T18:12"
+      },
+      {
+        "id": "diet_mvz1stzr1s644",
+        "mealType": "snack",
+        "content": "一个苹果",
+        "note": "",
+        "tabooTags": [],
+        "recordedAt": "2026-10-31T15:12"
+      },
+      {
+        "id": "diet_mvz1stzs1v9h4",
+        "mealType": "breakfast",
+        "content": "小米粥、水煮蛋、凉拌菠菜",
+        "note": "",
+        "tabooTags": [],
+        "recordedAt": "2026-11-01T08:11"
+      },
+      {
+        "id": "diet_mvz1stzs1wc09",
+        "mealType": "lunch",
+        "content": "杂粮饭、清蒸鲈鱼、蒜蓉西兰花",
+        "note": "",
+        "tabooTags": [],
+        "recordedAt": "2026-11-01T12:11"
+      },
+      {
+        "id": "diet_mvz1stzt1xfr1",
+        "mealType": "dinner",
+        "content": "南瓜山药粥、白灼菜心",
+        "note": "",
+        "tabooTags": [],
+        "recordedAt": "2026-11-01T18:11"
+      },
+      {
+        "id": "diet_mvz1stzt1yosz",
+        "mealType": "snack",
+        "content": "一个苹果",
+        "note": "",
+        "tabooTags": [],
+        "recordedAt": "2026-11-01T15:11"
+      },
+      {
+        "id": "diet_mvz1stzu20qiu",
+        "mealType": "breakfast",
+        "content": "小米粥、水煮蛋、凉拌菠菜",
+        "note": "",
+        "tabooTags": [],
+        "recordedAt": "2026-11-02T17:20"
+      },
+      {
+        "id": "diet_mvz1stzu21e24",
+        "mealType": "lunch",
+        "content": "杂粮饭、清蒸鲈鱼、蒜蓉西兰花",
+        "note": "",
+        "tabooTags": [],
+        "recordedAt": "2026-11-02T17:17"
+      },
+      {
+        "id": "diet_mvz1stzv22k9l",
+        "mealType": "dinner",
+        "content": "南瓜山药粥、白灼菜心",
+        "note": "",
+        "tabooTags": [],
+        "recordedAt": "2026-11-02T17:14"
+      },
+      {
+        "id": "diet_mvz1stzv23nbd",
+        "mealType": "snack",
+        "content": "一个苹果",
+        "note": "",
+        "tabooTags": [],
+        "recordedAt": "2026-11-02T17:11"
+      }
+    ],
+    "chealth.sleepLogs": [
+      {
+        "id": "sleep_mvz1styy07x80",
+        "bedTime": "2026-10-19T23:23",
+        "wakeTime": "2026-10-20T07:43",
+        "sleepDate": "2026-10-19",
+        "durationMinutes": 500,
+        "rating": 3,
+        "note": ""
+      },
+      {
+        "id": "sleep_mvz1stz10b6ub",
+        "bedTime": "2026-10-20T22:22",
+        "wakeTime": "2026-10-21T06:42",
+        "sleepDate": "2026-10-20",
+        "durationMinutes": 500,
+        "rating": 4,
+        "note": "夜里醒了一次，很快又睡着"
+      },
+      {
+        "id": "sleep_mvz1stza0g1tr",
+        "bedTime": "2026-10-21T23:21",
+        "wakeTime": "2026-10-22T07:41",
+        "sleepDate": "2026-10-21",
+        "durationMinutes": 500,
+        "rating": 3,
+        "note": ""
+      },
+      {
+        "id": "sleep_mvz1stzb0k21w",
+        "bedTime": "2026-10-22T22:20",
+        "wakeTime": "2026-10-23T06:40",
+        "sleepDate": "2026-10-22",
+        "durationMinutes": 500,
+        "rating": 3,
+        "note": ""
+      },
+      {
+        "id": "sleep_mvz1stzd0pxuq",
+        "bedTime": "2026-10-23T23:19",
+        "wakeTime": "2026-10-24T07:39",
+        "sleepDate": "2026-10-23",
+        "durationMinutes": 500,
+        "rating": 4,
+        "note": ""
+      },
+      {
+        "id": "sleep_mvz1stzf0tbvk",
+        "bedTime": "2026-10-24T22:18",
+        "wakeTime": "2026-10-25T06:38",
+        "sleepDate": "2026-10-24",
+        "durationMinutes": 500,
+        "rating": 3,
+        "note": "夜里醒了一次，很快又睡着"
+      },
+      {
+        "id": "sleep_mvz1stzg0ys3i",
+        "bedTime": "2026-10-25T23:17",
+        "wakeTime": "2026-10-26T07:37",
+        "sleepDate": "2026-10-25",
+        "durationMinutes": 500,
+        "rating": 3,
+        "note": ""
+      },
+      {
+        "id": "sleep_mvz1stzh12jcq",
+        "bedTime": "2026-10-26T22:16",
+        "wakeTime": "2026-10-27T06:36",
+        "sleepDate": "2026-10-26",
+        "durationMinutes": 500,
+        "rating": 4,
+        "note": ""
+      },
+      {
+        "id": "sleep_mvz1stzj18xm4",
+        "bedTime": "2026-10-27T23:15",
+        "wakeTime": "2026-10-28T07:35",
+        "sleepDate": "2026-10-27",
+        "durationMinutes": 500,
+        "rating": 3,
+        "note": ""
+      },
+      {
+        "id": "sleep_mvz1stzl1dh7p",
+        "bedTime": "2026-10-28T22:14",
+        "wakeTime": "2026-10-29T06:34",
+        "sleepDate": "2026-10-28",
+        "durationMinutes": 500,
+        "rating": 3,
+        "note": "夜里醒了一次，很快又睡着"
+      },
+      {
+        "id": "sleep_mvz1stzn1jqh5",
+        "bedTime": "2026-10-29T23:13",
+        "wakeTime": "2026-10-30T07:33",
+        "sleepDate": "2026-10-29",
+        "durationMinutes": 500,
+        "rating": 4,
+        "note": ""
+      },
+      {
+        "id": "sleep_mvz1stzp1ojin",
+        "bedTime": "2026-10-30T22:12",
+        "wakeTime": "2026-10-31T06:32",
+        "sleepDate": "2026-10-30",
+        "durationMinutes": 500,
+        "rating": 3,
+        "note": ""
+      },
+      {
+        "id": "sleep_mvz1stzr1ungx",
+        "bedTime": "2026-10-31T23:11",
+        "wakeTime": "2026-11-01T07:31",
+        "sleepDate": "2026-10-31",
+        "durationMinutes": 500,
+        "rating": 3,
+        "note": ""
+      },
+      {
+        "id": "sleep_mvz1stzu1z4lp",
+        "bedTime": "2026-11-01T23:10",
+        "wakeTime": "2026-11-02T06:40",
+        "sleepDate": "2026-11-01",
+        "durationMinutes": 450,
+        "rating": 4,
+        "note": "夜里醒了一次，很快又睡着"
+      }
+    ],
+    "chealth.medicationCheckins": [
+      {
+        "id": "chk_mvz1stzw25oev",
+        "date": "2026-11-02",
+        "items": [
+          {
+            "medicineId": "med_mvz1styv04mdy",
+            "taken": true
+          },
+          {
+            "medicineId": "med_mvz1styx05qzf",
+            "taken": true
+          },
+          {
+            "medicineId": "med_mvz1styy06v6s",
+            "taken": false
+          }
+        ]
+      }
+    ],
+    "chealth.garden": {
+      "growthPoints": 8,
+      "water": 90,
+      "status": "healthy",
+      "wiltCount": 0,
+      "lastSettleDate": "2026-11-02",
+      "lastRecordDate": "2026-11-02",
+      "lastWaterDate": "2026-11-02",
+      "waterCountToday": 1,
+      "waterStreak": 1
+    },
+    "chealth.waterWallet": {
+      "balance": 0,
+      "date": "2026-11-02",
+      "earnedToday": 1,
+      "sources": [
+        "checkin"
+      ]
+    },
+    "chealth.settings": {
+      "theme": "green",
+      "sleepTargetHours": 7,
+      "plantType": "sunflower"
+    }
+  }
+}

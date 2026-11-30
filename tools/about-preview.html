@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="green">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>CHealth · 关于预览</title>
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/background.css">
+  <link rel="stylesheet" href="../css/glass.css">
+  <link rel="stylesheet" href="../css/shell.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/about.css">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v9a2 2 0 0 1-2 2h-4v-7H9v7H5a2 2 0 0 1-2-2Z"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></symbol>
+    <symbol id="i-bowl" viewBox="0 0 24 24"><path d="M3 11h18a9 9 0 0 1-18 0Z"/><path d="M8 7c0-2 2-2 2-4m3 4c0-2 2-2 2-4m3 4c0-2 2-2 2-4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></symbol>
+    <symbol id="i-pill" viewBox="0 0 24 24"><path d="m10.5 4.5 9 9a5 5 0 0 1-7 7l-8-8a5 5 0 0 1 7-7Z"/><path d="m8.5 16.5 7-7"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-2.8 2.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2h-4V21a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L4.2 17l.1-.1a1.7 1.7 0 0 0 .3-1.9A1.7 1.7 0 0 0 3 14H2.8v-4H3a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9L4.2 7 7 4.2l.1.1A1.7 1.7 0 0 0 9 4.6 1.7 1.7 0 0 0 10 3v-.2h4V3a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1L19.8 7l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.2v4H21a1.7 1.7 0 0 0-1.6 1Z"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10h.01"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M8.5 15.5a5 5 0 0 1 7 0"/><path d="M5 12a10 10 0 0 1 4-2.4"/><path d="M15 9.6A10 10 0 0 1 19 12"/><path d="M12 19h.01"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M4 20c0-9 6-15 16-16 1 10-5 16-16 16Z"/><path d="M4 20C8 15 12 12 17 10"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 3 20h18Z"/><path d="M12 10v4m0 3h.01"/></symbol>
+    <symbol id="i-activity" viewBox="0 0 24 24"><path d="M3 12h4l3 8 4-16 3 8h4"/></symbol>
+    <symbol id="i-bar" viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h15"/><path d="m13 6 6 6-6 6"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 5h5v5"/><path d="M19 5 11 13"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v18H6a2 2 0 0 1-2-2Z"/><path d="M4 17h15"/></symbol>
+  </svg>
+
+  <div class="shell">
+    <aside class="shell__sidebar glass glass--nav" aria-label="桌面主导航">
+      <a class="shell__brand" href="#home" data-preview-only><span class="shell__brand-mark" aria-hidden="true"></span><span class="shell__brand-text">慢慢健康</span></a>
+      <nav class="shell__nav">
+        <div class="shell__nav-group"><span class="shell__nav-label">日常记录</span>
+          <a class="shell__nav-item" href="#home" data-label="首页" data-preview-only><svg class="shell__icon"><use href="#i-home"/></svg><span class="shell__nav-text">首页</span></a>
+          <a class="shell__nav-item" href="#symptom" data-label="症状" data-preview-only><svg class="shell__icon"><use href="#i-heart"/></svg><span class="shell__nav-text">症状</span></a>
+          <a class="shell__nav-item" href="#diet" data-label="饮食" data-preview-only><svg class="shell__icon"><use href="#i-bowl"/></svg><span class="shell__nav-text">饮食</span></a>
+          <a class="shell__nav-item" href="#sleep" data-label="睡眠" data-preview-only><svg class="shell__icon"><use href="#i-moon"/></svg><span class="shell__nav-text">睡眠</span></a>
+          <a class="shell__nav-item" href="#history" data-label="历史" data-preview-only><svg class="shell__icon"><use href="#i-clock"/></svg><span class="shell__nav-text">历史</span></a>
+        </div>
+        <div class="shell__nav-group"><span class="shell__nav-label">健康档案</span>
+          <a class="shell__nav-item" href="#disease" data-label="慢病" data-preview-only><svg class="shell__icon"><use href="#i-folder"/></svg><span class="shell__nav-text">慢病</span></a>
+          <a class="shell__nav-item" href="#medicine" data-label="药品" data-preview-only><svg class="shell__icon"><use href="#i-pill"/></svg><span class="shell__nav-text">药品</span></a>
+        </div>
+        <div class="shell__nav-group"><span class="shell__nav-label">系统</span>
+          <a class="shell__nav-item" href="#settings" data-label="设置" data-preview-only><svg class="shell__icon"><use href="#i-settings"/></svg><span class="shell__nav-text">设置</span></a>
+          <a class="shell__nav-item is-active" href="#about" data-label="关于" aria-current="page"><svg class="shell__icon"><use href="#i-info"/></svg><span class="shell__nav-text">关于</span></a>
+        </div>
+      </nav>
+      <div class="shell__sidebar-footer"><span class="shell__local-dot" aria-hidden="true"></span><span class="shell__sidebar-footer-text">记录只保存在这台设备</span></div>
+    </aside>
+
+    <main class="shell__main">
+      <header class="shell__topbar glass glass--nav">
+        <div><h2 class="shell__topbar-title">关于</h2><span class="shell__topbar-subtitle">它是什么，能做什么，不能做什么</span></div>
+        <div class="shell__topbar-actions"><span class="shell__date"><svg class="shell__icon" style="width:16px;height:16px"><use href="#i-calendar"/></svg><span>2026年11月1日 · 周日</span></span><button class="shell__theme" type="button" data-theme-toggle>切换主题</button></div>
+      </header>
+      <header class="shell__mobile-topbar glass glass--nav">
+        <a class="shell__brand" href="#about"><span class="shell__brand-mark" aria-hidden="true"></span><span class="shell__brand-text">关于</span></a>
+        <button class="shell__theme" type="button" data-theme-toggle>换主题</button>
+      </header>
+
+      <div class="shell__content about-page">
+        <section class="about-hero glass glass--card">
+          <span class="about-hero__glow" aria-hidden="true"></span>
+          <div>
+            <div class="about-hero__brand">
+              <span class="about-hero__mark" aria-hidden="true"></span>
+              <span>
+                <span class="about-hero__brand-text">慢慢健康</span>
+                <span class="about-hero__brand-sub">C HEALTH · LOCAL FIRST</span>
+              </span>
+            </div>
+            <h1 class="about-hero__title">一个只属于你的、慢慢来的健康记录本</h1>
+            <p class="about-hero__tagline">不催你达标，也不替你判断病情。它只是把每天的饮食、睡眠、症状和吃药，安静地收在一起，等你想回头看的时候，线索都还在。</p>
+            <div class="about-hero__badges">
+              <span class="about-badge"><svg class="btn__icon" aria-hidden="true"><use href="#i-lock"/></svg>数据留在本机</span>
+              <span class="about-badge"><svg class="btn__icon" aria-hidden="true"><use href="#i-wifi-off"/></svg>不联网、不上传</span>
+              <span class="about-badge"><svg class="btn__icon" aria-hidden="true"><use href="#i-leaf"/></svg>离线可用</span>
+            </div>
+          </div>
+          <div class="about-version glass glass--solid">
+            <div>
+              <span class="about-version__label">CURRENT VERSION</span>
+              <span class="about-version__number">v1.0.0</span>
+              <span class="about-version__date">2026 年 11 月 1 日</span>
+            </div>
+            <ul class="about-version__list">
+              <li><span>页面</span><strong>8 个</strong></li>
+              <li><span>功能需求</span><strong>19 条</strong></li>
+              <li><span>验收标准</span><strong>30 条</strong></li>
+              <li><span>存储键</span><strong>9 个</strong></li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="about-values" aria-label="三条设计取向">
+          <article class="about-value glass glass--solid">
+            <span class="about-value__icon" aria-hidden="true"><svg class="btn__icon"><use href="#i-lock"/></svg></span>
+            <h2 class="about-value__title">数据不出这台设备</h2>
+            <p class="about-value__desc">没有账号、没有服务器、没有统计脚本。断网也能记，记完就存在浏览器的 localStorage 里。</p>
+          </article>
+          <article class="about-value glass glass--solid">
+            <span class="about-value__icon" aria-hidden="true"><svg class="btn__icon"><use href="#i-heart"/></svg></span>
+            <h2 class="about-value__title">记录，不诊断</h2>
+            <p class="about-value__desc">指数只衡量「记录得规不规律」，不衡量病好不好。任何结论都该交给医生。</p>
+          </article>
+          <article class="about-value glass glass--solid">
+            <span class="about-value__icon" aria-hidden="true"><svg class="btn__icon"><use href="#i-leaf"/></svg></span>
+            <h2 class="about-value__title">慢一点也没关系</h2>
+            <p class="about-value__desc">漏记一天不会归零，植物也只是渴了一点。补上就好，不用从头再来。</p>
+          </article>
+        </section>
+
+        <div class="about-layout">
+          <div class="about-main">
+            <section class="about-card glass glass--solid" aria-labelledby="story-title">
+              <div class="about-card__head">
+                <div>
+                  <div class="about-card__eyebrow">WHY THIS EXISTS</div>
+                  <h2 class="about-card__title" id="story-title">为什么做这个</h2>
+                </div>
+              </div>
+              <div class="about-card__body">
+                <p>慢病管理里最麻烦的从来不是某一次用药，而是<strong>长期、低强度的自我观察</strong>：今天胃有没有胀，昨晚睡够没有，这周的外卖是不是又踩了忌口。这些事单独看都很小，攒上一个月才有意义，可纸笔和备忘录很难坚持。</p>
+                <p>于是有了「慢慢健康」。它只做四件事：<strong>把记录变短</strong>，一次只问几个字段；<strong>把线索连起来</strong>，让症状能和那天的饮食、睡眠对上；<strong>给一点正反馈</strong>，用一棵会渴也会长的植物代替打卡红点；<strong>把数据还给你</strong>，随时导出成一份看得懂的 JSON。</p>
+                <p>它同时是面向对象分析与设计的课程作品——需求、用例、类图、顺序图与这份界面，来自同一套模型。所以在「关于」里，你能看到它背后的规模与版本基线。</p>
+                <blockquote class="about-quote">「不用每天都很好，只要还愿意记下来。」</blockquote>
+              </div>
+            </section>
+
+            <section class="about-card glass glass--solid" aria-labelledby="features-title">
+              <div class="about-card__head">
+                <div>
+                  <div class="about-card__eyebrow">WHAT IT DOES</div>
+                  <h2 class="about-card__title" id="features-title">能做什么</h2>
+                </div>
+                <span class="about-card__eyebrow" style="margin:0">8 个页面 · 一个闭环</span>
+              </div>
+              <div class="about-features">
+                <div class="about-feature"><span class="about-feature__icon" aria-hidden="true"><svg class="btn__icon"><use href="#i-folder"/></svg></span><span class="about-feature__text"><span class="about-feature__name">慢病档案</span><span class="about-feature__desc">登记病种、确诊时间与忌口标签</span></span></div>
+                <div class="about-feature"><span class="about-feature__icon" aria-hidden="true"><svg class="btn__icon"><use href="#i-heart"/></svg></span><span class="about-feature__text"><span class="about-feature__name">症状记录</span><span class="about-feature__desc">按 1–10 分记不适强度，可回看当天情境</span></span></div>
+                <div class="about-feature"><span class="about-feature__icon" aria-hidden="true"><svg class="btn__icon"><use href="#i-bowl"/></svg></span><span class="about-feature__text"><span class="about-feature__name">饮食日志</span><span class="about-feature__desc">餐次、内容与忌口命中，自动比对标签</span></span></div>
+                <div class="about-feature"><span class="about-feature__icon" aria-hidden="true"><svg class="btn__icon"><use href="#i-moon"/></svg></span><span class="about-feature__text"><span class="about-feature__name">睡眠记录</span><span class="about-feature__desc">跨天时长自动换算，附主观质量星级</span></span></div>
+                <div class="about-feature"><span class="about-feature__icon" aria-hidden="true"><svg class="btn__icon"><use href="#i-pill"/></svg></span><span class="about-feature__text"><span class="about-feature__name">药品与打卡</span><span class="about-feature__desc">药品台账、每日勾选，历史快照不随药品改动</span></span></div>
+                <div class="about-feature"><span class="about-feature__icon" aria-hidden="true"><svg class="btn__icon"><use href="#i-activity"/></svg></span><span class="about-feature__text"><span class="about-feature__name">健康指数</span><span class="about-feature__desc">四个维度各 25 分，按日计算，规则公开</span></span></div>
+                <div class="about-feature"><span class="about-feature__icon" aria-hidden="true"><svg class="btn__icon"><use href="#i-bar"/></svg></span><span class="about-feature__text"><span class="about-feature__name">趋势回看</span><span class="about-feature__desc">7 天与 30 天三线对照，空值如实断开</span></span></div>
+                <div class="about-feature"><span class="about-feature__icon" aria-hidden="true"><svg class="btn__icon"><use href="#i-leaf"/></svg></span><span class="about-feature__text"><span class="about-feature__name">健康花园</span><span class="about-feature__desc">记录换水滴，浇水换成长，久缺记录会枯萎</span></span></div>
+              </div>
+            </section>
+
+            <section class="about-card glass glass--solid" aria-labelledby="meta-title">
+              <div class="about-card__head">
+                <div>
+                  <div class="about-card__eyebrow">PROJECT INFO</div>
+                  <h2 class="about-card__title" id="meta-title">项目信息</h2>
+                </div>
+              </div>
+              <dl class="about-meta">
+                <div><dt>课程</dt><dd>面向对象分析与设计 · 课程综合项目</dd></div>
+                <div><dt>题目</dt><dd>个人慢性病综合健康日志管理系统</dd></div>
+                <div><dt>形态</dt><dd>纯前端单页应用，无构建步骤，双击即可运行</dd></div>
+                <div><dt>技术栈</dt><dd>原生 HTML / CSS / JavaScript（ES2019）、<code>localStorage</code>、手写 SVG 图表</dd></div>
+                <div><dt>模型规模</dt><dd>16 个功能模块 · 49 个类 · 66 条关系 · 19 条功能需求 · 19 个用例 · 30 条验收标准</dd></div>
+                <div><dt>文档基线</dt><dd>需求规格 v2.3.1 · 分析文档 v0.9 · 设计文档 v1.2</dd></div>
+                <div><dt>存储</dt><dd>9 个 <code>chealth.*</code> 键，单键结构固定，写入失败整体回滚</dd></div>
+              </dl>
+            </section>
+
+            <section class="about-disclaimer" aria-labelledby="disclaimer-title">
+              <div class="about-disclaimer__head">
+                <span class="about-disclaimer__icon" aria-hidden="true"><svg class="btn__icon"><use href="#i-alert"/></svg></span>
+                <h2 class="about-disclaimer__title" id="disclaimer-title">医疗免责声明</h2>
+                <span class="about-disclaimer__tag">请先读这一节</span>
+              </div>
+              <ol class="about-disclaimer__list">
+                <li><span><strong>本工具不是医疗器械</strong>，不具备诊断、治疗或用药建议功能，也不能替代任何一次门诊。</span></li>
+                <li><span><strong>健康指数与趋势图由固定规则算出</strong>，只反映记录的完整度与规律性：漏记、未打卡都会扣分，这不等于病情变差或变好。</span></li>
+                <li><span><strong>症状持续、加重或出现新情况时</strong>，请及时就医或联系你的主治医生，不要依据本工具的任何分数延迟处理。</span></li>
+                <li><span><strong>数据只存在当前浏览器</strong>。清理浏览器数据、使用无痕模式、更换设备或重装系统都可能导致记录丢失，请定期导出备份。</span></li>
+                <li><span><strong>在共用电脑上使用后请清空数据</strong>，路径：设置 → 数据与存储 → 清空全部记录。</span></li>
+              </ol>
+            </section>
+
+            <section class="about-card glass glass--solid" aria-labelledby="a11y-title">
+              <div class="about-card__head">
+                <div>
+                  <div class="about-card__eyebrow">ACCESSIBILITY</div>
+                  <h2 class="about-card__title" id="a11y-title">无障碍与键盘</h2>
+                </div>
+              </div>
+              <div class="about-card__body">
+                <p>所有交互控件都能用键盘完成，触控目标不小于 44×44 像素，正文对比度不低于 4.5:1；系统开启「减少动态效果」或「降低透明度」时，界面会自动降级。</p>
+              </div>
+              <ul class="about-keys">
+                <li><span class="kbd">Tab</span><span>在导航、表单与图表数据点之间移动</span></li>
+                <li><span class="kbd">Shift</span><span class="kbd">Tab</span><span>反向移动</span></li>
+                <li><span class="kbd">Enter</span><span class="kbd">Space</span><span>触发按钮、切换开关与选项</span></li>
+                <li><span class="kbd">Esc</span><span>关闭弹窗与快速记录面板</span></li>
+                <li><span class="kbd">←</span><span class="kbd">→</span><span>调整目标睡眠滑块与分段选项</span></li>
+              </ul>
+            </section>
+
+            <section class="about-card glass glass--solid" aria-labelledby="changelog-title">
+              <div class="about-card__head">
+                <div>
+                  <div class="about-card__eyebrow">CHANGELOG</div>
+                  <h2 class="about-card__title" id="changelog-title">版本记录</h2>
+                </div>
+              </div>
+              <ul class="about-timeline">
+                <li>
+                  <div class="about-timeline__version">v1.0.0 <span>2026-11-01</span></div>
+                  <span class="about-timeline__desc">设置与关于接入，八个页面连成完整闭环；主题、目标睡眠与植物品种即时生效。</span>
+                </li>
+                <li>
+                  <div class="about-timeline__version">v0.9.0 <span>2026-10-31</span></div>
+                  <span class="about-timeline__desc">玻璃外壳、共享组件与首页花园落地，双端导航统一为同一套语言。</span>
+                </li>
+                <li>
+                  <div class="about-timeline__version">v0.5.0 <span>2026-10-28</span></div>
+                  <span class="about-timeline__desc">视觉方向从医疗白转向生活化治愈：奶油底、低饱和主色、弱阴影。</span>
+                </li>
+                <li>
+                  <div class="about-timeline__version">v0.1.0 <span>2026-10-24</span></div>
+                  <span class="about-timeline__desc">需求 v2.3 与领域模型定稿，确定 16 模块、49 类与 9 个存储键。</span>
+                </li>
+              </ul>
+            </section>
+          </div>
+
+          <aside class="about-rail" aria-label="技术信息">
+            <section class="rail-card glass glass--solid">
+              <h2 class="about-rail__title">技术栈</h2>
+              <ul class="about-stack">
+                <li><span>结构与样式</span><code>HTML + CSS</code></li>
+                <li><span>交互</span><code>Vanilla JS</code></li>
+                <li><span>持久化</span><code>localStorage</code></li>
+                <li><span>图表</span><code>手写 SVG</code></li>
+                <li><span>第三方依赖</span><code>0</code></li>
+              </ul>
+              <p class="about-rail__note">没有框架、没有打包、不引在线字体。把整个文件夹拷走，断网也能打开。</p>
+              <a class="about-rail__link" href="#settings" data-preview-only>去设置看看<span aria-hidden="true"><svg class="btn__icon"><use href="#i-arrow-right"/></svg></span></a>
+            </section>
+
+            <section class="rail-card glass glass--solid">
+              <h2 class="about-rail__title">数据说明</h2>
+              <p class="about-rail__note" style="margin-top:0;padding-top:0;border-top:0">全部记录存于浏览器 localStorage 的 9 个键中，可在「设置 → 数据与存储」查看占用、导出或清空。移除浏览器数据会一并清除记录。</p>
+              <a class="about-rail__link" href="#settings" data-preview-only>管理本机数据<span aria-hidden="true"><svg class="btn__icon"><use href="#i-external"/></svg></span></a>
+            </section>
+          </aside>
+        </div>
+
+        <footer class="about-footer">
+          <span>慢慢健康 CHealth · v1.0.0 · 课程作品，仅供学习与自用</span>
+          <span class="about-footer__links"><a href="#settings" data-preview-only>设置</a><a href="#home" data-preview-only>返回首页</a><a href="#disclaimer-title">免责声明</a></span>
+        </footer>
+      </div>
+    </main>
+
+    <nav class="shell__tabbar glass glass--nav" aria-label="移动端主导航">
+      <a class="shell__tab" href="#home" data-preview-only><svg class="shell__icon"><use href="#i-home"/></svg><span class="shell__tabbar-label">首页</span></a>
+      <a class="shell__tab" href="#history" data-preview-only><svg class="shell__icon"><use href="#i-clock"/></svg><span class="shell__tabbar-label">历史</span></a>
+      <button class="shell__quick-add" type="button" aria-label="记一笔" aria-haspopup="dialog" data-sheet-open><svg class="shell__icon"><use href="#i-plus"/></svg></button>
+      <a class="shell__tab" href="#records" data-preview-only><svg class="shell__icon"><use href="#i-list"/></svg><span class="shell__tabbar-label">记录</span></a>
+      <a class="shell__tab" href="#about" aria-current="page"><svg class="shell__icon"><use href="#i-info"/></svg><span class="shell__tabbar-label">我的</span></a>
+    </nav>
+
+    <div class="shell-sheet" hidden data-sheet>
+      <button class="shell-sheet__backdrop" type="button" aria-label="关闭记录面板" data-sheet-close></button>
+      <section class="shell-sheet__panel glass glass--solid" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+        <div class="shell-sheet__handle" aria-hidden="true"></div><h2 class="shell-sheet__title" id="sheet-title">今天想记下什么？</h2><p class="shell-sheet__desc">不用一次写完整，先留下一点线索也很好。</p>
+        <div class="shell-sheet__actions"><button class="shell-sheet__action" type="button" data-sheet-action="症状"><svg class="shell__icon"><use href="#i-heart"/></svg>记症状</button><button class="shell-sheet__action" type="button" data-sheet-action="饮食"><svg class="shell__icon"><use href="#i-bowl"/></svg>记饮食</button><button class="shell-sheet__action" type="button" data-sheet-action="睡眠"><svg class="shell__icon"><use href="#i-moon"/></svg>记睡眠</button></div>
+        <button class="shell-sheet__cancel" type="button" data-sheet-close>取消</button>
+      </section>
+    </div>
+  </div>
+
+  <div class="toast-region" aria-live="polite" aria-atomic="true" data-toast-region></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var root = document.documentElement;
+      var toastRegion = document.querySelector('[data-toast-region]');
+
+      function toast(message) {
+        var item = document.createElement('div');
+        item.className = 'toast glass glass--card';
+        item.setAttribute('role', 'status');
+        item.innerHTML = '<span class="toast__icon"><svg class="btn__icon"><use href="#i-check"/></svg></span><p class="toast__message"></p><button class="toast__close" type="button" aria-label="关闭提示"><svg class="btn__icon"><use href="#i-close"/></svg></button>';
+        item.querySelector('.toast__message').textContent = message;
+        item.querySelector('.toast__close').addEventListener('click', function () { item.remove(); });
+        toastRegion.appendChild(item);
+        window.setTimeout(function () { if (item.isConnected) item.remove(); }, 4600);
+      }
+
+      function each(selector, callback) {
+        Array.prototype.forEach.call(document.querySelectorAll(selector), callback);
+      }
+
+      each('[data-preview-only]', function (link) {
+        link.addEventListener('click', function (event) {
+          event.preventDefault();
+          toast('这一轮只预览设置与关于，其他页面尚未接入。');
+        });
+      });
+      each('[data-theme-toggle]', function (button) {
+        button.addEventListener('click', function () {
+          root.setAttribute('data-theme', root.getAttribute('data-theme') === 'green' ? 'blue' : 'green');
+        });
+      });
+
+      var sheet = document.querySelector('[data-sheet]');
+      var sheetOpener = document.querySelector('[data-sheet-open]');
+      function openSheet() {
+        sheet.hidden = false;
+        document.body.style.overflow = 'hidden';
+        sheet.querySelector('.shell-sheet__action').focus();
+      }
+      function closeSheet() {
+        sheet.hidden = true;
+        document.body.style.overflow = '';
+        window.requestAnimationFrame(function () { sheetOpener.focus(); });
+      }
+      sheetOpener.addEventListener('click', openSheet);
+      each('[data-sheet-close]', function (button) { button.addEventListener('click', closeSheet); });
+      each('[data-sheet-action]', function (button) {
+        button.addEventListener('click', function () {
+          closeSheet();
+          toast('「记' + button.getAttribute('data-sheet-action') + '」将在对应记录页面接入。');
+        });
+      });
+
+      function trapFocus(event, panel) {
+        if (event.key !== 'Tab' || !panel) return;
+        var focusable = Array.prototype.filter.call(
+          panel.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])'),
+          function (element) { return element.offsetParent !== null; }
+        );
+        if (!focusable.length) return;
+        var first = focusable[0];
+        var last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && !sheet.hidden) { closeSheet(); return; }
+        if (event.key === 'Tab' && !sheet.hidden) trapFocus(event, sheet.querySelector('.shell-sheet__panel'));
+      });
+
+      var requestedTheme = new URLSearchParams(window.location.search).get('theme');
+      if (requestedTheme === 'green' || requestedTheme === 'blue') root.setAttribute('data-theme', requestedTheme);
+    }());
+  </script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="458" viewBox="0 0 760 458">
+<rect width="760" height="458" fill="#FFFFFF"/>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#0EA5E9"/></marker></defs>
+<text x="380" y="26" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="16" font-weight="600" fill="#0F172A" text-anchor="middle">图 R-4  缺陷收敛：四轮测试 95 处，全部当轮清零</text>
+<g transform="translate(0,40)">
+<line x1="126.0" y1="36.0" x2="126.0" y2="224.0" stroke="#EEF2F6" stroke-width="1"/>
+<text x="126.0" y="30.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="9.5" font-weight="normal" fill="#94A3B8" text-anchor="middle">0</text>
+<line x1="232.3" y1="36.0" x2="232.3" y2="224.0" stroke="#EEF2F6" stroke-width="1"/>
+<text x="232.3" y="30.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="9.5" font-weight="normal" fill="#94A3B8" text-anchor="middle">20</text>
+<line x1="338.5" y1="36.0" x2="338.5" y2="224.0" stroke="#EEF2F6" stroke-width="1"/>
+<text x="338.5" y="30.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="9.5" font-weight="normal" fill="#94A3B8" text-anchor="middle">40</text>
+<line x1="444.8" y1="36.0" x2="444.8" y2="224.0" stroke="#EEF2F6" stroke-width="1"/>
+<text x="444.8" y="30.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="9.5" font-weight="normal" fill="#94A3B8" text-anchor="middle">60</text>
+<text x="114.0" y="60.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="11" font-weight="normal" fill="#64748B" text-anchor="end">迭代 7  设计评审</text>
+<rect x="126.0" y="44.0" width="74.4" height="24.0" rx="3" fill="#CBD5E1" stroke="none" stroke-width="1"/>
+<text x="163.2" y="60.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="10.5" font-weight="600" fill="#475569" text-anchor="middle">14</text>
+<text x="208.9" y="60.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="10.5" font-weight="600" fill="#64748B" text-anchor="start">14</text>
+<text x="498.0" y="60.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="12" font-weight="700" fill="#15803D" text-anchor="start">→ 0</text>
+<text x="540.0" y="60.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="10.5" font-weight="normal" fill="#64748B" text-anchor="start">阈值、签名、路由不同源</text>
+<text x="114.0" y="112.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="11" font-weight="normal" fill="#64748B" text-anchor="end">迭代 8  全项目复查</text>
+<rect x="126.0" y="96.0" width="58.4" height="24.0" rx="3" fill="#CBD5E1" stroke="none" stroke-width="1"/>
+<text x="155.2" y="112.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="10.5" font-weight="600" fill="#475569" text-anchor="middle">11</text>
+<text x="192.9" y="112.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="10.5" font-weight="600" fill="#64748B" text-anchor="start">11</text>
+<text x="498.0" y="112.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="12" font-weight="700" fill="#15803D" text-anchor="start">→ 0</text>
+<text x="540.0" y="112.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="10.5" font-weight="normal" fill="#64748B" text-anchor="start">P0：单图 1.6 pt、日志缺失</text>
+<text x="114.0" y="164.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="11" font-weight="normal" fill="#64748B" text-anchor="end">迭代 14  实现自检</text>
+<rect x="126.0" y="148.0" width="15.9" height="24.0" rx="3" fill="#CBD5E1" stroke="none" stroke-width="1"/>
+<text x="150.4" y="164.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="10.5" font-weight="600" fill="#64748B" text-anchor="start">3</text>
+<text x="498.0" y="164.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="12" font-weight="700" fill="#15803D" text-anchor="start">→ 0</text>
+<text x="540.0" y="164.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="10.5" font-weight="normal" fill="#64748B" text-anchor="start">软上限不拦截、失败无提示</text>
+<text x="114.0" y="216.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="11" font-weight="600" fill="#0F172A" text-anchor="end">迭代 15  全矩阵</text>
+<rect x="126.0" y="200.0" width="10.6" height="24.0" rx="3" fill="#94A3B8" stroke="none" stroke-width="1"/>
+<rect x="138.1" y="200.0" width="191.3" height="24.0" rx="3" fill="#F59E0B" stroke="none" stroke-width="1"/>
+<text x="233.8" y="216.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="10.5" font-weight="600" fill="#FFFFFF" text-anchor="middle">36</text>
+<rect x="330.9" y="200.0" width="154.1" height="24.0" rx="3" fill="#0EA5E9" stroke="none" stroke-width="1"/>
+<text x="408.0" y="216.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="10.5" font-weight="600" fill="#FFFFFF" text-anchor="middle">29</text>
+<text x="498.0" y="216.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="12" font-weight="700" fill="#15803D" text-anchor="start">→ 0</text>
+<text x="540.0" y="216.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="10.5" font-weight="normal" fill="#64748B" text-anchor="start">分三类，见图例</text>
+<rect x="126.0" y="247.0" width="11.0" height="11.0" rx="2" fill="#94A3B8" stroke="none" stroke-width="1"/>
+<text x="142.0" y="256.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="10.5" font-weight="normal" fill="#64748B" text-anchor="start">文字截断 2</text>
+<rect x="205.6" y="247.0" width="11.0" height="11.0" rx="2" fill="#F59E0B" stroke="none" stroke-width="1"/>
+<text x="221.6" y="256.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="10.5" font-weight="normal" fill="#64748B" text-anchor="start">触控 &lt; 44 px 36</text>
+<rect x="316.1" y="247.0" width="11.0" height="11.0" rx="2" fill="#0EA5E9" stroke="none" stroke-width="1"/>
+<text x="332.1" y="256.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="10.5" font-weight="normal" fill="#64748B" text-anchor="start">对比度 &lt; 4.5:1 29</text>
+<rect x="437.1" y="247.0" width="11.0" height="11.0" rx="2" fill="#CBD5E1" stroke="none" stroke-width="1"/>
+<text x="453.1" y="256.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="10.5" font-weight="normal" fill="#64748B" text-anchor="start">文档与规格 25</text>
+<rect x="532.9" y="247.0" width="11.0" height="11.0" rx="2" fill="#CBD5E1" stroke="none" stroke-width="1"/>
+<text x="548.9" y="256.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="10.5" font-weight="normal" fill="#64748B" text-anchor="start">实现缺口 3</text>
+<rect x="28.0" y="286.0" width="704.0" height="112.0" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+<text x="44.0" y="310.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="12" font-weight="700" fill="#475569" text-anchor="start">三类修法的落点</text>
+<text x="44.0" y="332.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="10.5" font-weight="normal" fill="#64748B" text-anchor="start">截断：存储键名不再用省略号，改 overflow-wrap: anywhere 折行。</text>
+<text x="44.0" y="350.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="10.5" font-weight="normal" fill="#64748B" text-anchor="start">触控：12 类控件统一读 --touch-target；图标按钮保持 32 px 视觉，用 ::after 把热区补到 44。</text>
+<text x="44.0" y="368.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="10.5" font-weight="normal" fill="#64748B" text-anchor="start">对比度：令牌按最差背景反推；品牌色拆「纯色版（图形）+ -ink（小字）」两支。</text>
+<text x="44.0" y="386.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif" font-size="10.5" font-weight="normal" fill="#64748B" text-anchor="start">复跑 test-matrix.mjs 跑满 108 组合，末行 PASS 全矩阵无问题。</text>
+</g>
+</svg>

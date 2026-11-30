@@ -1,0 +1,874 @@
+/* 首页与花园页面：依赖 tokens / glass / shell / components */
+
+.home {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.home__hero {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-5);
+  margin: var(--space-4) 0 var(--space-2);
+}
+
+.home__eyebrow {
+  margin-bottom: 6px;
+  color: var(--accent-strong);
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: .13em;
+}
+
+.home__hero h1 {
+  margin-bottom: 7px;
+  font-family: var(--font-rounded);
+  font-size: clamp(27px, 2.4vw, 34px);
+  font-weight: 600;
+}
+
+.home__hero p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.home__hero-note {
+  flex: 0 0 auto;
+  padding-bottom: 4px;
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+/* 陪伴形象：只在首页出现，尺寸克制，不与指数环抢视觉重心 */
+.home__hero-side {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.home__mascot {
+  width: 150px;
+  height: auto;
+  flex: 0 0 auto;
+  filter: drop-shadow(0 10px 18px rgba(120, 96, 70, 0.16));
+}
+
+.home__primary,
+.home__secondary {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(280px, .85fr);
+  gap: var(--space-5);
+  /* 两栏卡片各自按内容收高：右侧花园卡更高，左侧指数卡不该被拉到同高留出空白 */
+  align-items: start;
+}
+
+.home__card {
+  min-width: 0;
+  padding: var(--space-6);
+  border-radius: var(--radius-card-lg);
+}
+
+.home__card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.home__card-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 650;
+}
+
+.home__card-subtitle {
+  display: block;
+  margin-top: 4px;
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.home__quiet-label {
+  flex: 0 0 auto;
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+/* 健康指数 */
+.home__index-layout {
+  display: flex;
+  align-items: center;
+  gap: clamp(24px, 3vw, 44px);
+}
+
+.score-ring {
+  position: relative;
+  width: 154px;
+  height: 154px;
+  flex: 0 0 auto;
+}
+
+.score-ring svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.score-ring__track,
+.score-ring__value {
+  fill: none;
+  stroke-width: 10;
+}
+
+.score-ring__track {
+  stroke: var(--accent-soft);
+}
+
+/* 指数环按等级换色：优秀绿、良雾蓝、一般暖砂、需关注陶土红（设计 9.4.1） */
+.score-ring {
+  --ring-color: var(--accent);
+}
+
+.score-ring--excellent { --ring-color: var(--success); }
+.score-ring--good { --ring-color: var(--info); }
+.score-ring--fair { --ring-color: var(--warm); }
+.score-ring--poor { --ring-color: var(--danger); }
+
+.score-ring__value {
+  stroke: var(--ring-color);
+  stroke-linecap: round;
+  transition: stroke-dashoffset var(--duration-slow) var(--ease-gentle);
+}
+
+.score-ring__center {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+}
+
+.score-ring__number {
+  font-family: var(--font-rounded);
+  font-size: 48px;
+  font-weight: 550;
+  line-height: 1;
+}
+
+.score-ring__caption {
+  margin-top: 7px;
+  color: var(--text-secondary);
+  font-size: 11px;
+}
+
+.home__dimensions {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  gap: 14px;
+}
+
+.dimension__head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 6px;
+  font-size: 12px;
+}
+
+.dimension__head span:last-child {
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.dimension__track {
+  height: 7px;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+}
+
+.dimension__bar {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+}
+
+.dimension:nth-child(2) .dimension__bar { background: var(--rose-300); }
+.dimension:nth-child(3) .dimension__bar { background: var(--apricot-300); }
+.dimension:nth-child(4) .dimension__bar { background: var(--lavender-300); }
+
+.home__index-note {
+  margin: var(--space-5) 0 0;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border-soft);
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+/* 花园 */
+.home__garden {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.garden-scene {
+  position: relative;
+  display: grid;
+  min-height: 186px;
+  margin: -4px 0 var(--space-4);
+  place-items: center;
+  border-radius: var(--radius-card);
+  background:
+    radial-gradient(circle at 50% 80%, var(--accent-soft), transparent 66%),
+    linear-gradient(180deg, var(--accent-faint), transparent);
+}
+
+.garden-scene::after {
+  content: "";
+  position: absolute;
+  bottom: 15px;
+  width: 150px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  opacity: .72;
+}
+
+.plant-scene__svg {
+  position: relative;
+  z-index: 1;
+  width: 186px;
+  height: 176px;
+  overflow: visible;
+}
+
+/* 插画版植物（向日葵 / 多肉）：沿用 SVG 的尺寸盒，但保持原始比例、贴底对齐 */
+.plant-scene__img {
+  object-fit: contain;
+  object-position: center bottom;
+  overflow: hidden;
+}
+
+/* 口渴没有独立插画：沿用当前阶段图，降一点饱和表示「还撑得住」 */
+.plant--thirsty .plant-scene__img {
+  filter: saturate(0.62) brightness(1.01);
+}
+
+/* 首页里的行内空状态：比整页空状态轻一档 */
+.empty-state--inline {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+  padding: var(--space-4) 0 0;
+  text-align: left;
+}
+
+.empty-state--inline .empty-state__desc {
+  margin: 0;
+}
+
+/* —— 植物部件：颜色全部来自令牌，状态只换类名 —— */
+.plant__stem {
+  fill: none;
+  stroke: var(--plant-stem);
+  stroke-linecap: round;
+}
+
+.plant__leaf { fill: var(--plant-leaf); }
+.plant__leaf--alt { fill: var(--plant-leaf-alt); }
+
+/* 叶脉只用来提亮层次，颜色跟着茎走，状态切换时一并变淡 */
+.plant__vein {
+  fill: none;
+  stroke: var(--plant-stem);
+  stroke-width: 1;
+  stroke-linecap: round;
+  opacity: .38;
+}
+
+.plant__petal { fill: var(--apricot-300); }
+.plant__petal--pale { fill: var(--surface-solid); stroke: var(--apricot-300); stroke-width: 1; }
+.plant__core { fill: var(--warm); }
+
+.plant__bud {
+  fill: var(--accent-soft);
+  stroke: var(--accent);
+  stroke-width: 1.1;
+}
+
+.plant__shadow { fill: var(--accent-soft); opacity: .55; }
+.plant__soil { fill: var(--apricot-300); opacity: .5; }
+
+.plant__pot {
+  fill: var(--apricot-100);
+  stroke: var(--warm);
+  stroke-width: 1.2;
+  stroke-opacity: .38;
+}
+
+.plant__rim { fill: var(--apricot-300); opacity: .86; }
+
+/* 四种状态：颜色与姿态，不看数值也能分辨 */
+.plant--thirsty .plant__leaf { fill: var(--plant-leaf-alt); }
+.plant--thirsty .plant__leaf--alt { fill: var(--plant-leaf-pale); }
+.plant--thirsty .plant__stem { stroke: var(--plant-stem); opacity: .82; }
+.plant--thirsty .plant__crown { transform: translateY(2px); }
+
+.plant--sick .plant__leaf,
+.plant--sick .plant__leaf--alt { fill: var(--warm); opacity: .56; }
+.plant--sick .plant__stem { stroke: var(--warm); opacity: .68; }
+.plant--sick .plant__bud { stroke: var(--warm); opacity: .7; }
+.plant--sick .plant__crown { transform: translateY(4px) rotate(-4deg); }
+
+.plant--wilted .plant__leaf,
+.plant--wilted .plant__leaf--alt { fill: var(--warm); opacity: .36; }
+.plant--wilted .plant__stem { stroke: var(--warm); opacity: .5; }
+.plant--sick .plant__vein,
+.plant--wilted .plant__vein { stroke: var(--warm); opacity: .22; }
+.plant--wilted .plant__bud { stroke: var(--warm); opacity: .45; }
+.plant--wilted .plant__crown { transform: translateY(9px) rotate(-10deg); }
+
+.plant--healthy .plant__crown,
+.plant--thirsty .plant__crown,
+.plant--sick .plant__crown,
+.plant--wilted .plant__crown {
+  transform-box: view-box;
+  transform-origin: 90px 108px;
+  transition: transform var(--duration-slow) var(--ease-gentle);
+}
+
+/* 只有健康时才呼吸，其余状态安静下来 */
+.plant--healthy .plant__crown {
+  animation: garden-breathe 6s ease-in-out infinite;
+}
+
+@keyframes garden-breathe {
+  0%, 100% { transform: rotate(-.6deg); }
+  50% { transform: rotate(.8deg); }
+}
+
+.plant-scene__drop {
+  position: absolute;
+  z-index: 2;
+  top: 26px;
+  right: 26px;
+  width: 10px;
+  height: 14px;
+  border-radius: 70% 30% 65% 35%;
+  background: var(--info-soft);
+  transform: rotate(35deg);
+  animation: drop-float 4.2s ease-in-out infinite;
+}
+
+.plant-scene__drop--two {
+  top: 52px;
+  right: 44px;
+  width: 7px;
+  height: 10px;
+  opacity: .8;
+  animation-delay: 1.4s;
+}
+
+.plant--sick .plant-scene__drop,
+.plant--wilted .plant-scene__drop {
+  opacity: .18;
+  animation: none;
+}
+
+@keyframes drop-float {
+  0%, 100% { transform: translateY(0) rotate(35deg); }
+  50% { transform: translateY(5px) rotate(35deg); }
+}
+
+/* —— 水分与状态 —— */
+.garden-verdict {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: var(--space-3);
+}
+
+.garden-verdict__text {
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.garden-status {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.garden-status--thirsty { background: var(--info-soft); color: var(--info-ink); }
+.garden-status--sick { background: var(--warm-soft); color: var(--warm-ink); }
+.garden-status--wilted { background: var(--danger-soft); color: var(--danger-strong); }
+
+.water-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: var(--space-4);
+}
+
+.water-bar__track {
+  height: 8px;
+  flex: 1;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+}
+
+.water-bar__fill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--info), var(--accent));
+  transition: width var(--duration-slow) var(--ease-gentle);
+}
+
+.water-bar__fill--low { background: var(--warm); }
+.water-bar__fill--empty { background: var(--danger); }
+
+.water-bar__value {
+  flex: 0 0 auto;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.home__garden-stats {
+  display: flex;
+  gap: var(--space-5);
+  margin-bottom: var(--space-4);
+}
+
+.garden-stat {
+  flex: 1;
+  min-width: 0;
+}
+
+.garden-stat span {
+  display: block;
+  color: var(--text-secondary);
+  font-size: 11px;
+}
+
+.garden-stat strong {
+  display: block;
+  margin-top: 3px;
+  font-family: var(--font-rounded);
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.garden-stat__note {
+  display: block;
+  margin-top: 2px;
+  color: var(--text-secondary);
+  font-size: 10.5px;
+  font-style: normal;
+  line-height: 1.4;
+}
+
+.home__water {
+  width: 100%;
+  margin-top: auto;
+}
+
+.home__water-hint {
+  min-height: 17px;
+  margin: 8px 0 0;
+  color: var(--text-secondary);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* 打卡 */
+.check-list {
+  display: grid;
+  gap: 10px;
+}
+
+.check-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 62px;
+  padding: 10px 12px;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-control);
+  background: var(--surface-soft);
+}
+
+.check-item__control {
+  position: relative;
+  display: grid;
+  width: 26px;
+  height: 26px;
+  flex: 0 0 auto;
+  place-items: center;
+}
+
+.check-item__control input {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.check-item__box {
+  display: grid;
+  width: 23px;
+  height: 23px;
+  place-items: center;
+  border: 1.5px solid var(--accent);
+  border-radius: 50%;
+  color: transparent;
+  pointer-events: none;
+}
+
+.check-item__box svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+.check-item__control input:checked + .check-item__box {
+  background: var(--accent-strong);
+  color: var(--text-on-accent);
+}
+
+.check-item__control input:focus-visible + .check-item__box {
+  outline: 2px solid var(--accent-strong);
+  outline-offset: 3px;
+}
+
+.check-item__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.check-item__title {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.check-item__meta {
+  display: block;
+  margin-top: 3px;
+  color: var(--text-secondary);
+  font-size: 11px;
+}
+
+.check-item:has(input:checked) .check-item__title {
+  color: var(--text-secondary);
+}
+
+.check-item__time {
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.home__checkin-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: var(--space-4);
+}
+
+.home__checkin-count {
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+/* 今日概览 */
+.today-list {
+  display: grid;
+  gap: 12px;
+}
+
+.today-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.today-item__icon {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 13px;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+}
+
+.today-item__icon .btn__icon {
+  width: 19px;
+  height: 19px;
+}
+
+.today-item__body {
+  flex: 1;
+}
+
+.today-item__label {
+  display: block;
+  color: var(--text-secondary);
+  font-size: 11px;
+}
+
+.today-item__value {
+  display: block;
+  margin-top: 2px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.home__quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: var(--space-5);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border-soft);
+}
+
+/* 本周 */
+.home__week {
+  padding: var(--space-5) var(--space-6);
+}
+
+.home__week .home__card-head {
+  margin-bottom: var(--space-4);
+}
+
+.home__week-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-4);
+}
+
+.week-stat {
+  padding-left: 14px;
+  border-left: 2px solid var(--accent-soft);
+}
+
+.week-stat span {
+  display: block;
+  color: var(--text-secondary);
+  font-size: 11px;
+}
+
+.week-stat strong {
+  display: block;
+  margin-top: 5px;
+  font-family: var(--font-rounded);
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.week-stat small {
+  margin-left: 2px;
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 400;
+}
+
+/* 快捷入口：九个入口铺成三列，移动端仍保持 44px 以上的可点高度 */
+.home__quick-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.quick-tile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 54px;
+  padding: 10px 14px;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-control);
+  background: var(--surface-soft);
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 550;
+  text-decoration: none;
+  transition:
+    background var(--duration-fast) var(--ease-gentle),
+    border-color var(--duration-fast) var(--ease-gentle),
+    transform var(--duration-fast) var(--ease-gentle);
+}
+
+.quick-tile:hover {
+  border-color: var(--accent-soft);
+  background: var(--accent-faint);
+}
+
+.quick-tile:active {
+  transform: translateY(1px);
+}
+
+.quick-tile:focus-visible {
+  outline: 2px solid var(--accent-strong);
+  outline-offset: 2px;
+}
+
+.quick-tile__icon {
+  width: 19px;
+  height: 19px;
+  flex: 0 0 auto;
+  color: var(--accent-strong);
+}
+
+.quick-tile--current {
+  border-color: var(--accent-soft);
+  background: var(--accent-faint);
+  color: var(--accent-strong);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plant--healthy .plant__crown,
+  .plant-scene__drop {
+    animation: none;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .home__primary,
+  .home__secondary {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 767px) {
+  .home {
+    gap: var(--space-4);
+  }
+
+  .home__hero {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+    margin-top: 0;
+  }
+
+  .home__hero h1 {
+    font-size: 27px;
+  }
+
+  .home__hero-side {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+  }
+
+  .home__mascot {
+    width: 84px;
+  }
+
+  .home__hero-note {
+    display: block;
+    margin-top: 0;
+    max-width: 108px;
+    text-align: right;
+  }
+
+  .home__primary,
+  .home__secondary {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+
+  .home__card {
+    padding: var(--space-5);
+  }
+
+  .home__index-layout {
+    gap: var(--space-5);
+  }
+
+  .score-ring {
+    width: 124px;
+    height: 124px;
+  }
+
+  .score-ring__number {
+    font-size: 40px;
+  }
+
+  .home__dimensions {
+    gap: 12px;
+  }
+
+  .home__card-head {
+    margin-bottom: var(--space-4);
+  }
+
+  .garden-scene {
+    min-height: 200px;
+  }
+
+  .plant-scene__svg {
+    width: 202px;
+    height: 192px;
+  }
+
+  .home__week-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-5) var(--space-4);
+  }
+
+  .home__quick-grid {
+    gap: 8px;
+  }
+
+  .quick-tile {
+    min-height: 58px;
+    padding: 8px 10px;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    font-size: 12px;
+  }
+
+  .home__quick .btn {
+    flex: 1;
+    padding: 0 10px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 359px) {
+  .home__index-layout {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .home__dimensions {
+    width: 100%;
+  }
+}

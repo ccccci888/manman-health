@@ -1,0 +1,91 @@
+@startuml
+' ============================================================
+' 个人慢性病综合健康日志管理系统 — 用例图
+' 对应文档：docs/01-requirements.md 第 10.1 节
+' 版本：v1.0
+' 说明：参与者为单个用户，全部数据保存在浏览器 localStorage
+' ============================================================
+
+title 个人慢性病综合健康日志管理系统用例图
+
+left to right direction
+skinparam packageStyle rectangle
+
+skinparam actor {
+  BackgroundColor #E0F2FE
+  BorderColor #0EA5E9
+  FontColor #0F172A
+}
+
+skinparam usecase {
+  BackgroundColor #F8FAFC
+  BorderColor #0EA5E9
+  FontColor #0F172A
+}
+
+actor 用户 as U
+
+rectangle "个人慢性病综合健康日志管理系统" {
+  usecase "进入首页仪表盘" as UC01
+  usecase "管理自定义慢性病" as UC02
+  usecase "新增症状日志" as UC03
+  usecase "编辑删除症状日志" as UC04
+  usecase "新增饮食记录" as UC05
+  usecase "编辑删除饮食记录" as UC06
+  usecase "维护药品台账" as UC07
+  usecase "每日服药打卡" as UC08
+  usecase "新增睡眠记录" as UC09
+  usecase "编辑删除睡眠记录" as UC10
+  usecase "按日期区间查询历史记录" as UC11
+  usecase "查看7天与30天趋势图表" as UC12
+  usecase "查看今日健康指数" as UC13
+  usecase "修改系统主题设置" as UC14
+  usecase "查看关于与免责声明" as UC15
+  usecase "归档慢病条目" as UC16
+  usecase "归档药品条目" as UC17
+  usecase "浇灌养成植物" as UC18
+  usecase "搜索药品库添加药品" as UC19
+}
+
+U --> UC01
+U --> UC02
+U --> UC03
+U --> UC04
+U --> UC05
+U --> UC06
+U --> UC07
+U --> UC08
+U --> UC09
+U --> UC10
+U --> UC11
+U --> UC12
+U --> UC13
+U --> UC14
+U --> UC15
+U --> UC18
+
+UC02 ..> UC16 : <<include>>
+UC07 ..> UC17 : <<include>>
+UC19 ..> UC07 : <<extend>>
+UC08 ..> UC07 : <<include>>
+UC13 ..> UC08 : <<include>>
+UC13 ..> UC12 : <<include>>
+
+note right of UC01
+  首页提供九个模块快捷入口，
+  点击跳转至对应视图
+end note
+
+note bottom of UC18
+  水滴来源为每日记录、服药打卡
+  与健康指数达标，浇灌与指数
+  合并展示于首页同一卡片
+end note
+
+legend right
+  参与者：单个用户
+  用例数：19
+  数据存储：浏览器 localStorage
+endlegend
+
+@enduml

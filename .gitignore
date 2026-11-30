@@ -1,0 +1,37 @@
+# 原始素材：57 MB，2048px PNG，右下角带「豆包AI生成」水印。
+# 发布版只带 assets/ 下处理过的 WebP，需要重新处理时在本地保留此目录即可。
+/plantsfigures/
+
+# 构建产物：由 tools/build-dist.py 裁出，可随时重建
+/dist/
+
+# 会话记录、文件快照与记忆：含个人健康描述与历史版本
+/.workbuddy/
+
+# 课程交付物：含姓名、学号、指导教师。公开前需先脱敏，脱敏后可删掉这两条
+/docs/08-course-report*.md
+*.docx
+
+# 课程方下发的作业说明，不属于本项目内容
+/Coding Agent项目作业介绍.pdf
+
+# 过程截图：30 MB，均可由 tools/tests/*.mjs 重新生成；只保留一张首页总览给 README
+/screenshots/*
+!/screenshots/route-home.png
+
+# Word 转换中间件与报告生成链（封面脚本里写着姓名学号，且依赖本机 Word）
+/tools/_docx_assets/
+/tools/_docx_pages.json
+/tools/_docx_word.ps1
+/tools/_build_docx.py
+/tools/_sec53.md
+
+# 编辑器、系统与工具残留
+.DS_Store
+Thumbs.db
+*.swp
+*.genie
+.wbapp_*
+
+# 依赖与缓存（当前项目零依赖，留位防止将来误提交）
+node_modules/

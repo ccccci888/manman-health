@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="657" height="625" viewBox="0 0 657 625">
+<rect width="657" height="625" fill="#FFFFFF"/>
+<polyline points="328.6,352.5 328.6,426.0" fill="none" stroke="#8B8179" stroke-width="1.1" stroke-dasharray="5,4" stroke-linejoin="round"/>
+<path d="M324.8,418.9 L328.6,426.0 L332.3,418.9" fill="none" stroke="#8B8179" stroke-width="1.1"/>
+<polyline points="278.6,253.5 194.7,170.5" fill="none" stroke="#8B8179" stroke-width="1.1" stroke-dasharray="5,4" stroke-linejoin="round"/>
+<path d="M202.4,172.8 L194.7,170.5 L197.1,178.1" fill="none" stroke="#8B8179" stroke-width="1.1"/>
+<polyline points="328.6,253.5 328.6,180.0" fill="none" stroke="#8B8179" stroke-width="1.1" stroke-dasharray="5,4" stroke-linejoin="round"/>
+<path d="M332.3,187.1 L328.6,180.0 L324.8,187.1" fill="none" stroke="#8B8179" stroke-width="1.1"/>
+<polyline points="378.6,253.5 462.4,170.5" fill="none" stroke="#8B8179" stroke-width="1.1" stroke-dasharray="5,4" stroke-linejoin="round"/>
+<path d="M460.0,178.1 L462.4,170.5 L454.7,172.8" fill="none" stroke="#8B8179" stroke-width="1.1"/>
+<polyline points="251.0,303.0 190.7,303.0" fill="none" stroke="#8B8179" stroke-width="1.1" stroke-dasharray="5,4" stroke-linejoin="round"/>
+<path d="M197.8,299.2 L190.7,303.0 L197.8,306.8" fill="none" stroke="#8B8179" stroke-width="1.1"/>
+<polyline points="406.1,303.0 468.6,303.0" fill="none" stroke="#8B8179" stroke-width="1.1" stroke-dasharray="5,4" stroke-linejoin="round"/>
+<path d="M461.5,306.8 L468.6,303.0 L461.5,299.2" fill="none" stroke="#8B8179" stroke-width="1.1"/>
+<rect x="251.0" y="253.5" width="155.0" height="99.0" fill="#F2F8F9" stroke="#2E7B8E" stroke-width="1.1"/>
+<text x="328.6" y="275.5" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="13.5" font-weight="600" fill="#16323B">业务控制器（折叠）</text>
+<text x="328.6" y="292.5" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="10" fill="#4A7A88">C03–C14 共 12 个</text>
+<line x1="251.0" y1="304.5" x2="406.1" y2="304.5" stroke="#2E7B8E" stroke-width="1.1"/>
+<text x="262.0" y="322.5" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">8 个写入类经 C02 读写</text>
+<text x="262.0" y="341.5" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">C10/C11/C12 只读</text>
+<rect x="252.7" y="426.0" width="151.7" height="175.0" fill="#E4F3F6" stroke="#2E7B8E" stroke-width="1.1"/>
+<text x="328.6" y="448.0" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="13.5" font-weight="600" fill="#16323B">存储控制器</text>
+<text x="328.6" y="465.0" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="10" fill="#4A7A88">C02  StorageController</text>
+<line x1="252.7" y1="477.0" x2="404.4" y2="477.0" stroke="#2E7B8E" stroke-width="1.1"/>
+<text x="263.7" y="496.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">read(key, fallback)</text>
+<text x="263.7" y="515.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">write(key, value)</text>
+<text x="263.7" y="534.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">ensureDefaults()</text>
+<text x="263.7" y="553.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">estimateUsage()</text>
+<text x="263.7" y="572.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">snapshot(key)</text>
+<text x="263.7" y="591.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">restore(key, data)</text>
+<rect x="49.7" y="33.5" width="151.7" height="137.0" fill="#E4F3F6" stroke="#2E7B8E" stroke-width="1.1"/>
+<text x="125.5" y="55.5" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="13.5" font-weight="600" fill="#16323B">校验器</text>
+<text x="125.5" y="72.5" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="10" fill="#4A7A88">U01  Validator</text>
+<line x1="49.7" y1="84.5" x2="201.4" y2="84.5" stroke="#2E7B8E" stroke-width="1.1"/>
+<text x="60.7" y="103.5" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">required(value)</text>
+<text x="60.7" y="122.5" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">lengthBetween(...)</text>
+<text x="60.7" y="141.5" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">notFuture(dateTime)</text>
+<text x="60.7" y="160.5" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">validate(...)</text>
+<rect x="252.7" y="24.0" width="151.7" height="156.0" fill="#E4F3F6" stroke="#2E7B8E" stroke-width="1.1"/>
+<text x="328.6" y="46.0" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="13.5" font-weight="600" fill="#16323B">日期工具</text>
+<text x="328.6" y="63.0" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="10" fill="#4A7A88">U02  DateUtils</text>
+<line x1="252.7" y1="75.0" x2="404.4" y2="75.0" stroke="#2E7B8E" stroke-width="1.1"/>
+<text x="263.7" y="94.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">todayKey()</text>
+<text x="263.7" y="113.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">weekRange(date)</text>
+<text x="263.7" y="132.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">enumerateDays(...)</text>
+<text x="263.7" y="151.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">isCrossDay(...)</text>
+<text x="263.7" y="170.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">minutesBetween(...)</text>
+<rect x="455.8" y="33.5" width="151.7" height="137.0" fill="#E4F3F6" stroke="#2E7B8E" stroke-width="1.1"/>
+<text x="531.6" y="55.5" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="13.5" font-weight="600" fill="#16323B">聚合工具</text>
+<text x="531.6" y="72.5" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="10" fill="#4A7A88">U03  Aggregator</text>
+<line x1="455.8" y1="84.5" x2="607.4" y2="84.5" stroke="#2E7B8E" stroke-width="1.1"/>
+<text x="466.8" y="103.5" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">groupByDate(...)</text>
+<text x="466.8" y="122.5" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">dailyAverage(...)</text>
+<text x="466.8" y="141.5" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">average(values)</text>
+<text x="466.8" y="160.5" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">sortByTimeDesc(...)</text>
+<rect x="60.3" y="236.0" width="130.4" height="134.0" fill="#E4F3F6" stroke="#2E7B8E" stroke-width="1.1"/>
+<text x="125.5" y="258.0" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="13.5" font-weight="600" fill="#16323B">图片处理器</text>
+<text x="125.5" y="275.0" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="10" fill="#4A7A88">U04  ImageProcessor</text>
+<line x1="60.3" y1="287.0" x2="190.7" y2="287.0" stroke="#2E7B8E" stroke-width="1.1"/>
+<text x="71.3" y="306.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">validate(file)</text>
+<text x="71.3" y="325.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">compress(...)</text>
+<text x="71.3" y="344.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">estimateBytes(</text>
+<text x="83.3" y="360.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">base64)</text>
+<rect x="468.6" y="263.0" width="126.0" height="80.0" fill="#E4F3F6" stroke="#2E7B8E" stroke-width="1.1"/>
+<text x="531.6" y="285.0" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="13.5" font-weight="600" fill="#16323B">标识生成器</text>
+<text x="531.6" y="302.0" text-anchor="middle" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="10" fill="#4A7A88">U06  IdGenerator</text>
+<line x1="468.6" y1="314.0" x2="594.6" y2="314.0" stroke="#2E7B8E" stroke-width="1.1"/>
+<text x="479.6" y="333.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="12" fill="#1F3B45">next(prefix)</text>
+<rect x="338.6" y="380.2" width="66.6" height="17.5" fill="#FFFFFF" opacity="0.9"/><text x="338.6" y="389.2" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="11" fill="#6B5F55" text-anchor="start" dominant-baseline="central">R32 写入口</text>
+<rect x="208.8" y="203.0" width="55.6" height="17.5" fill="#FFFFFF" opacity="0.9"/><text x="236.6" y="212.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="11" fill="#6B5F55" text-anchor="middle" dominant-baseline="central">R61 校验</text>
+<rect x="338.6" y="207.8" width="55.6" height="17.5" fill="#FFFFFF" opacity="0.9"/><text x="338.6" y="216.8" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="11" fill="#6B5F55" text-anchor="start" dominant-baseline="central">R62 日期</text>
+<rect x="392.7" y="203.0" width="55.6" height="17.5" fill="#FFFFFF" opacity="0.9"/><text x="420.5" y="212.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="11" fill="#6B5F55" text-anchor="middle" dominant-baseline="central">R63 聚合</text>
+<rect x="193.1" y="279.0" width="55.6" height="17.5" fill="#FFFFFF" opacity="0.9"/><text x="220.9" y="288.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="11" fill="#6B5F55" text-anchor="middle" dominant-baseline="central">R64 图片</text>
+<rect x="409.5" y="279.0" width="55.6" height="17.5" fill="#FFFFFF" opacity="0.9"/><text x="437.3" y="288.0" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="11" fill="#6B5F55" text-anchor="middle" dominant-baseline="central">R66 标识</text>
+</svg>
