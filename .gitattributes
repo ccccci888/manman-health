@@ -1,0 +1,17 @@
+# 换行统一为 LF：Windows 默认 autocrlf 会把 html/css/js 转成 CRLF，
+# 而 macOS / Linux 的贡献者拿到的是 LF，同一个文件两边改就会整片 diff。
+* text=auto eol=lf
+
+# 二进制资源不参与换行与文本 diff
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.gif binary
+*.ico binary
+*.pdf binary
+*.docx binary
+
+# 生成物：GitHub 语言统计里不计入，避免把 HTML 预览页算成主语言
+tools/*.html linguist-documentation
+docs/**/*.svg linguist-documentation
