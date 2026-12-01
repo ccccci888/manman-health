@@ -1,0 +1,60 @@
+name: Deploy to GitHub Pages
+
+# 只发布运行必需的文件：index.html + css/ + js/ + assets/。
+# 复用 tools/build-dist.py，保证线上产物与本地 dist/ 完全一致。
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Assemble site
+        run: |
+          python tools/build-dist.py
+          rm -rf _site
+          cp -r dist _site
+          touch _site/.nojekyll
+          echo "files: $(find _site -type f | wc -l)"
+          du -sh _site
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
