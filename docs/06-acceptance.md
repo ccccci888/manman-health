@@ -192,4 +192,4 @@ node tools/tests/probe-fixes.mjs
 node tools/tests/test-matrix.mjs --shots
 ```
 
-每个脚本的 `ROOT` 都由自身路径推导（`path.dirname(fileURLToPath(import.meta.url))/../..`），不写死盘符，换机器直接能跑。端口各占一个，失败时不会互相踩。
+每个脚本的 `ROOT` 都由自身路径推导（`path.dirname(fileURLToPath(import.meta.url))/../..`），不写死盘符，换机器直接能跑；浏览器路径同理，`_browser.mjs` 按平台探测 Edge / Chrome / Chromium 的安装位置与 PATH，装在非默认位置时用 `EDGE_BIN` 覆盖，同一份脚本在 Windows、macOS、Linux 上都能跑。端口各占一个，失败时不会互相踩。

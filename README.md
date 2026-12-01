@@ -87,7 +87,7 @@ node tools/tests/test-matrix.mjs       # 108 组合矩阵，加 --shots 导出�
 node tools/tests/probe-nfr.mjs         # 首屏、渲染、存储、离线
 ```
 
-脚本通过 CDP 拉起本机浏览器，目前按 Windows 的 Edge 路径写死；在 macOS / Linux 上需要改 `tools/tests/*.mjs` 顶部的 `EDGE` 常量。完整清单与实测数据见 [docs/06-acceptance.md](docs/06-acceptance.md)。
+脚本通过 CDP 拉起本机的 Chromium 内核浏览器，按「Edge → Chrome → Chromium」的顺序自动探测安装位置与 PATH，不需要改动代码；装在非默认位置时用环境变量 `EDGE_BIN` 指定（Windows、macOS、Linux 通用）。完整清单与实测数据见 [docs/06-acceptance.md](docs/06-acceptance.md)。
 
 ## 边界
 

@@ -1,11 +1,11 @@
 # 验收脚本
 
-这十五个脚本是 04-design 12.2 / 12.3 里那些数字的来源。全部用 Chrome DevTools Protocol 直连浏览器，不依赖 npm 包、不启动服务器——脚本自己用 `file://` 打开 `index.html`，测的就是双击运行的真实路径。
+这十七个脚本是 04-design 12.2 / 12.3 里那些数字的来源。全部用 Chrome DevTools Protocol 直连浏览器，不依赖 npm 包、不启动服务器——脚本自己用 `file://` 打开 `index.html`，测的就是双击运行的真实路径。
 
 ## 运行前提
 
 - Node 18 及以上（用到内置 `fetch` 与 `WebSocket`）。
-- Microsoft Edge（Chromium 内核）。脚本顶部有一行 `EDGE`，换 Chrome 只需改这一行。
+- Edge / Chrome / Chromium 任一（Chromium 内核，脚本用 CDP 驱动无头模式）。`_browser.mjs` 按平台探测安装路径与 PATH，找不到时打印提示；装在非默认位置或想在 CI 里固定版本，用环境变量 `EDGE_BIN` 指定完整路径。
 - 每个脚本用独立的临时 `--user-data-dir`，不会碰本机浏览器的真实数据。
 
 ## 脚本清单
@@ -13,7 +13,7 @@
 | 脚本 | 覆盖内容 | 断言 / 输出 | 端口 |
 |---|---|---|---|
 | `test-views2.mjs` | 九路由切换、四类记录增删改、打卡覆盖、历史筛选与趋势、跨页编辑交接、宽度无溢出 | 36 项断言 + 截图 | 9353 |
-| `test-garden.mjs` | 花园状态机 12 条边界、阶段推进、衰减、三项上限、打卡发滴、品种切换、七档宽度 | 81 项断言 + 截图 | 9361 |
+| `test-garden.mjs` | 花园状态机 12 条边界、阶段推进、衰减、三项上限、打卡发滴、品种切换、七档宽度 | 82 项断言 + 截图 | 9361 |
 | `test-settings.mjs` | 主题切换、目标睡眠、品种、导出、清空（测 `tools/settings-preview.html`） | 断言 + 截图 | 9354 |
 | `probe-import.mjs` | 真实应用设置页的导入：非本应用备份被拒、取消不写入、确认后覆盖九键、形态不符的键跳过 | 26 项断言 | 9367 |
 | `probe-seed.mjs` | `tools/demo-seed.html` 按当天造数，跳转首页后指数与花园状态正确 | 14 项断言 | 9368 |
@@ -28,6 +28,9 @@
 | `probe-fixes.mjs` | 数据落盘与刷新后仍在、药品用量 / 次数 / 时机控件、三个品种图标、关于页无课程字样、饮食保存后右侧同步、饮食与睡眠页插画 | 61 项断言 | 9385 |
 | `probe-symptom.mjs` | 症状页侧栏插画、保存后右侧同步（双模式）、编辑态跟手、刷新回落、删空回落、移动端；顺带出 2 张截图 | 31 项断言 | 9387 |
 | `shot-medicine.mjs` | 药品表单桌面与移动端截图，用于人工确认新控件观感 | 2 张截图 | 9389 |
+| `probe-sleep-limit.mjs` | 睡眠时长三道闸门（同刻、起床早于入睡、超 24 小时）、存量超限标「时长待核对」且不进统计、品牌标记 | 断言 + 2 张截图 | 9388 |
+
+`_browser.mjs` 是共用的浏览器探测模块（`EDGE` / `BROWSER_NAME`），不计入脚本数。
 
 `test-*` 会往 `screenshots/` 写截图（`test-matrix` 只在带 `--shots` 时写 `screenshots/matrix/`）；`probe-*` 只打印指标，不落文件。
 
