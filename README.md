@@ -6,8 +6,8 @@
 
 **纯前端、零构建、零依赖、零网络请求。** 双击 `index.html` 就能用，数据只存在这台设备的浏览器里。
 
-在线试用：<https://manman-health.app.workbuddy.host/?sharecode=PV46IZOBJF>
-（末尾的 `sharecode` 是访问凭证，用完整链接打开，否则加载不到样式与脚本。）
+在线试用：<https://ccccci888.github.io/manman-health/>
+（GitHub Pages 托管的静态站，打开即用，不需要任何凭证；数据同样只存在你自己的浏览器里。）
 
 ## 30 秒上手
 
