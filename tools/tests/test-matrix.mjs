@@ -18,7 +18,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import { fileURLToPath } from 'node:url';
-import { EDGE } from './_browser.mjs';
+import { EDGE, waitForApp } from './_browser.mjs';
 
 const PORT = 9371;
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -90,6 +90,7 @@ async function route(name) {
 }
 
 await call('Page.navigate', { url: fileUrl });
+await waitForApp(call);
 await sleep(900);
 await run(`CHealth.storage.clearAll && false;`); // 不主动清库，沿用默认空库
 

@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import { fileURLToPath } from 'node:url';
-import { EDGE } from './_browser.mjs';
+import { EDGE, waitForApp } from './_browser.mjs';
 
 const PORT = 9366;
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -74,6 +74,7 @@ function check(name, value, expected) {
 }
 
 await call('Page.navigate', { url: fileUrl });
+await waitForApp(call);
 await sleep(900);
 
 /* 造数据：一条慢病 + 一条症状 + 一个药品 + 当日全勾选打卡 */

@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import { fileURLToPath } from 'node:url';
-import { EDGE } from './_browser.mjs';
+import { EDGE, waitForApp } from './_browser.mjs';
 
 const PORT = 9364;
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -66,6 +66,7 @@ async function run(expression) {
 }
 
 await call('Page.navigate', { url: fileUrl });
+await waitForApp(call);
 await sleep(1200);
 console.log('页面就绪：', await run('typeof window.CHealth'));
 

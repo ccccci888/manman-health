@@ -105,3 +105,36 @@ export const BROWSER_NAME = /edge/i.test(EDGE)
   : /chrom/i.test(EDGE) && !/chrome/i.test(EDGE)
     ? 'Chromium'
     : 'Chrome';
+
+/*
+ * 导航后的就绪等待。
+ *
+ * 早先各脚本用 sleep(700~1600) 硬等，本机够用，但 CI 的 runner 上 Edge 冷启动
+ * 加上新建 profile 的扫描，两秒还没把 47 个脚本跑完，于是求值时 CHealth 未定义。
+ * 这里改成轮询，等不到就报超时，把「环境慢」和「页面确实坏了」区分开。
+ */
+const sleepMs = (ms) => new Promise((r) => setTimeout(r, ms));
+
+export async function waitFor(call, expression, { timeoutMs = 20000, label = expression } = {}) {
+  const deadline = Date.now() + timeoutMs;
+  let last;
+  while (Date.now() < deadline) {
+    try {
+      const res = await call('Runtime.evaluate', { expression, returnByValue: true });
+      if (res && res.result && res.result.value) return true;
+      last = res && res.result ? res.result.value : res;
+    } catch (err) {
+      last = err.message;
+    }
+    await sleepMs(150);
+  }
+  throw new Error(`等待超时（${timeoutMs}ms）：${label}，最后一次求值 = ${JSON.stringify(last)}`);
+}
+
+/* 等应用本体可用：CHealth 存在且控制器层已挂上（main.js 是最后一个脚本） */
+export function waitForApp(call, opts = {}) {
+  return waitFor(call, 'typeof CHealth !== "undefined" && !!CHealth.controllers', {
+    label: 'CHealth 就绪',
+    ...opts
+  });
+}

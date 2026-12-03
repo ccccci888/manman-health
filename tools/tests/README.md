@@ -46,6 +46,8 @@ node tools/tests/run-all.mjs --list
 
 单个脚本也可以直接跑，但退出码不统一：`probe-fixes` / `probe-symptom` / `probe-sleep-limit` 失败会返回 1，其余都以 `process.exit(0)` 收尾，只能看输出里的 `FAIL 数` 或行首 `FAIL`。`run-all.mjs` 就是为这件事写的——它同时看退出码与输出，判定后汇总成一张表，任一脚本失败则整条命令返回 1。端口各不相同，可以并行跑。
 
+**导航后不要用固定 `sleep` 等就绪。** 早先脚本在 `Page.navigate` 后等 700–1600ms，本机够用，CI 的 runner 上 Edge 冷启动加新建 profile 的扫描还没跑完 47 个脚本，求值时直接 `CHealth is not defined`。现在统一 `await waitForApp(call)`（等 `CHealth.controllers` 挂上）或 `await waitFor(call, 表达式)`，超时会报出最后一次求值结果，能区分「环境慢」与「页面真坏了」。
+
 **造数时间不要写死。** 早期几个脚本把「今天」的记录写成 `今天 14:10` 这种固定时刻，白天跑没事，凌晨跑就全成了未来时间，被实体校验拒掉，表现为「今日记录数少了几条」这种莫名其妙的失败。现在统一按「此刻之前」反推分钟数，跨零点也能跑。写新脚本时请照抄这个写法，别再用固定时刻。
 
 ## 口径说明

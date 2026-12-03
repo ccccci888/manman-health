@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import { fileURLToPath } from 'node:url';
-import { EDGE } from './_browser.mjs';
+import { EDGE, waitFor } from './_browser.mjs';
 
 const PORT = 9335;
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -60,7 +60,8 @@ await call('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, dev
 
 async function open(file) {
   await call('Page.navigate', { url: 'file:///' + encodeURI(path.join(ROOT, file).replace(/\\/g, '/')) });
-  await sleep(800);
+  await waitFor(call, 'document.readyState === "complete" && document.body.children.length > 0', { label: '预览页加载完成' });
+await sleep(800);
 }
 async function run(expression) {
   const res = await call('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true });

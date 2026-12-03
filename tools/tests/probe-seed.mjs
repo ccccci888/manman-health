@@ -14,7 +14,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import { fileURLToPath } from 'node:url';
-import { EDGE } from './_browser.mjs';
+import { EDGE, waitFor } from './_browser.mjs';
 
 const PORT = 9368;
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -88,6 +88,7 @@ function check(name, value, expected) {
 
 const SEED = 'file:///' + encodeURI(path.join(ROOT, 'tools', 'demo-seed.html').replace(/\\/g, '/'));
 await call('Page.navigate', { url: SEED });
+await waitFor(call, '!!document.getElementById("seed-go")', { label: '造数页按钮就绪' });
 await sleep(700);
 
 check('生成按钮存在', await run(`!!document.getElementById('seed-go')`), true);

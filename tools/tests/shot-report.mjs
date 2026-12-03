@@ -19,7 +19,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import { fileURLToPath } from 'node:url';
-import { EDGE } from './_browser.mjs';
+import { EDGE, waitForApp } from './_browser.mjs';
 
 const PORT = 9372;
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -113,6 +113,7 @@ async function shot(name) {
 
 await viewport(1440, 1000);
 await call('Page.navigate', { url: fileUrl });
+await waitForApp(call);
 await sleep(1000);
 
 /* ---------- 演示数据 ---------- */

@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import { fileURLToPath } from 'node:url';
-import { EDGE } from './_browser.mjs';
+import { EDGE, waitForApp } from './_browser.mjs';
 
 const PORT = 9379;
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -39,6 +39,7 @@ async function run(expression) {
 await call('Page.navigate', {
   url: process.env.TARGET_URL || ('file:///' + encodeURI(path.join(ROOT, 'index.html').replace(/\\/g, '/')))
 });
+await waitForApp(call);
 await sleep(2500);
 
 console.log('plantType 默认      :', await run(`CHealth.controllers.garden.getView().plantType`));

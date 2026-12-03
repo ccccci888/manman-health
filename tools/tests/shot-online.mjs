@@ -8,7 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import { fileURLToPath } from 'node:url';
-import { EDGE } from './_browser.mjs';
+import { EDGE, waitForApp } from './_browser.mjs';
 
 const PORT = 9381;
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -64,6 +64,7 @@ async function shot(name) {
 
 await call('Emulation.setDeviceMetricsOverride', { width: 1440, height: 1000, deviceScaleFactor: 1, mobile: false });
 await call('Page.navigate', { url: TARGET });
+await waitFor(call, 'document.readyState === "complete"', { label: '线上页面加载完成' });
 await sleep(2800);
 
 /* 等页面上所有图片真正解码完再断言，否则会读到 naturalWidth = 0 的假失败 */

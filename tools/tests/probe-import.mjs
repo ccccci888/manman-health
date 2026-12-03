@@ -17,7 +17,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import { fileURLToPath } from 'node:url';
-import { EDGE } from './_browser.mjs';
+import { EDGE, waitForApp } from './_browser.mjs';
 
 const PORT = 9367;
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -159,6 +159,7 @@ const LAST_TOAST = `(function(){
 
 /* ---------- 打开真实应用 ---------- */
 await call('Page.navigate', { url: 'file:///' + encodeURI(path.join(ROOT, 'index.html').replace(/\\/g, '/')) });
+await waitForApp(call);
 await sleep(900);
 await run(`location.hash = '#/settings'`);
 await sleep(600);
