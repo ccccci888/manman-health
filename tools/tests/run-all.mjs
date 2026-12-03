@@ -90,6 +90,13 @@ function digest(out) {
   return (hit || lines[0] || '').trim().slice(0, 80);
 }
 
+/* 失败时留下证据：优先取第一条 FAIL 行，没有就取末尾三行（多为异常栈） */
+function sampleOf(out) {
+  const failLine = (out.match(/^\s*FAIL\b.*$/m) || [])[0];
+  if (failLine) return failLine.trim();
+  return out.trim().split(/\r?\n/).slice(-3).join(' / ').trim();
+}
+
 const rows = [];
 const started = Date.now();
 
@@ -120,7 +127,7 @@ for (const name of queue) {
     ? { ok: false, why: `超时 ${TIMEOUT_MS / 1000}s` }
     : judge(res.status === null ? -1 : res.status, out);
 
-  rows.push({ name, ok: verdict.ok, why: verdict.why, sec, note: digest(out) });
+  rows.push({ name, ok: verdict.ok, why: verdict.why, sec, note: digest(out), sample: sampleOf(out) });
   console.log(`--- ${name}：${verdict.ok ? 'PASS' : 'FAIL'}（${verdict.why}，${sec}s）`);
 }
 
@@ -138,6 +145,7 @@ console.log(`共 ${rows.length} 个脚本，通过 ${rows.length - fails.length}
 if (fails.length) console.log('失败：' + fails.map((r) => r.name).join(', '));
 
 /* GitHub Actions 里把总账写进任务页 */
+const inActions = !!process.env.GITHUB_ACTIONS;
 const summaryPath = process.env.GITHUB_STEP_SUMMARY;
 if (summaryPath) {
   const lines = [
@@ -149,6 +157,14 @@ if (summaryPath) {
   for (const r of rows) lines.push(`| \`${r.name}\` | ${r.ok ? 'PASS' : '**FAIL**'} | ${r.sec}s | ${r.note.replace(/\|/g, '\\|')} |`);
   if (fails.length) lines.push('', '失败：' + fails.map((r) => '`' + r.name + '`').join('、'));
   fs.appendFileSync(summaryPath, lines.join('\n') + '\n');
+}
+
+/* 失败原因写成注解：GitHub 的作业日志要仓库权限才读得到，注解是公开可读的 */
+if (inActions && fails.length) {
+  for (const r of fails) {
+    const detail = `${r.why}｜${r.sample || r.note}`.replace(/%/g, '%25').replace(/\r?\n/g, ' ').slice(0, 800);
+    console.log(`::error title=脚本失败：${r.name}::${detail}`);
+  }
 }
 
 process.exit(fails.length ? 1 : 0);
