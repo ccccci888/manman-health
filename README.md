@@ -2,6 +2,8 @@
 
 需要长期记录症状、饮食、睡眠与服药的人，通常会在三四个 App 之间来回切换，或者过一阵就不记了。这个项目把这些内容收进一个页面：四个维度各自记账，合成一个 0–100 的健康指数；再用一株植物把「有没有坚持」变成看得见的变化——每天记录与浇水会让它长叶、开花，连续断记会枯萎。
 
+[![Tests](https://github.com/ccccci888/manman-health/actions/workflows/test.yml/badge.svg)](https://github.com/ccccci888/manman-health/actions/workflows/test.yml)
+
 <img src="screenshots/route-home.png" width="860" alt="首页：健康指数、今日概览与健康花园">
 
 **纯前端、零构建、零依赖、零网络请求。** 双击 `index.html` 就能用，数据只存在这台设备的浏览器里。
