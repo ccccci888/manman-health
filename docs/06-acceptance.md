@@ -140,13 +140,15 @@ DoD 第 6 条要求「两套主题在九页一致生效；360–1920 六档宽�
 
 | 套件 | 覆盖 | 结果 |
 |---|---|---|
+| `probe-wiring.mjs` | 结构检查，不启浏览器：47 个 js 与 13 份样式是否全部登记进 `index.html`、引用能否解析、按层成组、`tokens.css` 首 / `app.css` 尾、全相对路径、都带 `?v=` | 10 / 10 |
 | `test-views2.mjs` | 九路由、CRUD、校验文案、跨天时长、筛选、溢出 | FAIL 0，无 JS 异常 |
-| `test-garden.mjs` | 花园状态机、枯萎计数、回退、水滴上限 | 81 / 81 |
+| `test-garden.mjs` | 花园状态机、枯萎计数、回退、水滴上限 | 82 / 82 |
 | `test-settings.mjs` | 主题、目标睡眠、植物、导出、清空（测 `tools/settings-preview.html`） | 全绿 |
 | `probe-import.mjs` | 真实应用设置页的导入：非本应用备份被拒、取消不写入、确认后覆盖九键、形态不符的键跳过 | 25 / 25 |
 | `probe-seed.mjs` | `tools/demo-seed.html` 按当天造数，跳转后指数与花园状态正确 | 14 / 14 |
 | `probe-art.mjs` | 植物插画生效：DOM 为 `<img>`、12 张 WebP 全部解码出像素 | 通过 |
 | `shot-online.mjs` | 线上发布地址核验：构建号、首屏、卡皮巴拉与插画加载（含症状页）、毛玻璃生效、路由切换 | 无 JS 异常 |
+| `shot-report.mjs` | 造一套演示数据并出报告用截图 | 无 JS 异常 |
 | `probe-value-objects.mjs` | V03 / V04 / V05 冻结、原型方法、JSON 干净 | 26 / 26 |
 | `probe-nfr.mjs` | 首屏、历史渲染、单次操作、存储占用、离线 | 见下 |
 | `probe-media.mjs` | 图片压缩耗时、体积、超限拒绝 | 全绿 |
@@ -178,18 +180,17 @@ DoD 第 6 条要求「两套主题在九页一致生效；360–1920 六档宽�
 ## 6 复现方式
 
 ```bash
-# 全部断言（需本机装有 Edge，脚本自行拉起 headless）
-node tools/tests/test-views2.mjs
-node tools/tests/test-garden.mjs
-node tools/tests/test-settings.mjs
-node tools/tests/probe-value-objects.mjs
-node tools/tests/probe-nfr.mjs
-node tools/tests/probe-media.mjs
-node tools/tests/probe-quota-ui.mjs
-node tools/tests/probe-fixes.mjs
+# 全部断言（15 个脚本；需 Node 22 以上，本机装有 Edge / Chrome / Chromium 任一）
+node tools/tests/run-all.mjs
 
-# 矩阵：默认只出结论，加 --shots 顺带导出 36 张截图到 screenshots/matrix/
-node tools/tests/test-matrix.mjs --shots
+# 连 3 个出图脚本一起跑（18 个）
+node tools/tests/run-all.mjs --all
+
+# 只跑其中几个，或看清单
+node tools/tests/run-all.mjs --only test-garden,probe-nfr
+node tools/tests/run-all.mjs --list
 ```
+
+单条脚本也可以直接 `node tools/tests/test-garden.mjs`。注意多数脚本以 `process.exit(0)` 收尾，**只看退出码会把失败当成功**，判定要同时看输出（`FAIL 数` / `PASS x，FAIL N` / 行首 `FAIL`）；`run-all.mjs` 已经把这两条合在一起。矩阵脚本默认只出结论，加 `--shots` 顺带导出 36 张截图到 `screenshots/matrix/`。
 
 每个脚本的 `ROOT` 都由自身路径推导（`path.dirname(fileURLToPath(import.meta.url))/../..`），不写死盘符，换机器直接能跑；浏览器路径同理，`_browser.mjs` 按平台探测 Edge / Chrome / Chromium 的安装位置与 PATH，装在非默认位置时用 `EDGE_BIN` 覆盖，同一份脚本在 Windows、macOS、Linux 上都能跑。端口各占一个，失败时不会互相踩。
