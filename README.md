@@ -78,14 +78,16 @@ tools/                    出图脚本、版本戳印、演示数据、自动化
 
 ## 验收
 
-九页 × 六档宽度（360 / 390 / 768 / 1024 / 1440 / 1920）× 双主题，共 108 个组合，逐个检查横向溢出、文字截断、主题生效、触控目标与对比度；另有三套功能回归与九个探针脚本，覆盖导入导出、容量拦截、值对象、插画解码与性能。
+九页 × 六档宽度（360 / 390 / 768 / 1024 / 1440 / 1920）× 双主题，共 108 个组合，逐个检查横向溢出、文字截断、主题生效、触控目标与对比度；另有三套功能回归与 11 个探针脚本（含 `index.html` 登记与分层检查），覆盖导入导出、容量拦截、值对象、插画解码与性能。
 
 ```bash
-node tools/tests/test-views2.mjs       # 九路由 CRUD 与校验
-node tools/tests/test-garden.mjs       # 花园状态机（82 项）
-node tools/tests/test-matrix.mjs       # 108 组合矩阵，加 --shots 导出截图
-node tools/tests/probe-nfr.mjs         # 首屏、渲染、存储、离线
+node tools/tests/run-all.mjs          # 一条命令跑完全部断言脚本，出总账与退出码
+node tools/tests/run-all.mjs --all    # 连出图脚本一起跑（shot-online 需 TARGET_URL）
+node tools/tests/probe-wiring.mjs     # 只查登记与分层，不需要浏览器
+node tools/tests/test-garden.mjs      # 单个脚本照旧可以直接跑
 ```
+
+`main` 每次推送都会在 GitHub Actions 上跑一遍：ubuntu 做语法与登记检查，`windows-latest` 上跑全部断言脚本（runner 自带 Edge），结果写在 Actions 页与该次运行的 Summary 里。
 
 脚本通过 CDP 拉起本机的 Chromium 内核浏览器，按「Edge → Chrome → Chromium」的顺序自动探测安装位置与 PATH，不需要改动代码；装在非默认位置时用环境变量 `EDGE_BIN` 指定（Windows、macOS、Linux 通用）。完整清单与实测数据见 [docs/06-acceptance.md](docs/06-acceptance.md)。
 

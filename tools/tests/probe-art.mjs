@@ -36,7 +36,9 @@ async function run(expression) {
   if (res.exceptionDetails) return 'ERR: ' + res.exceptionDetails.text + ' ' + (res.exceptionDetails.exception?.description || '');
   return res.result.value;
 }
-await call('Page.navigate', { url: process.env.TARGET_URL });
+await call('Page.navigate', {
+  url: process.env.TARGET_URL || ('file:///' + encodeURI(path.join(ROOT, 'index.html').replace(/\\/g, '/')))
+});
 await sleep(2500);
 
 console.log('plantType 默认      :', await run(`CHealth.controllers.garden.getView().plantType`));

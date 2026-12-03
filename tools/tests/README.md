@@ -1,6 +1,6 @@
 # 验收脚本
 
-这十七个脚本是 04-design 12.2 / 12.3 里那些数字的来源。全部用 Chrome DevTools Protocol 直连浏览器，不依赖 npm 包、不启动服务器——脚本自己用 `file://` 打开 `index.html`，测的就是双击运行的真实路径。
+这十八个脚本是 04-design 12.2 / 12.3 里那些数字的来源。全部用 Chrome DevTools Protocol 直连浏览器，不依赖 npm 包、不启动服务器——脚本自己用 `file://` 打开 `index.html`，测的就是双击运行的真实路径。另有 `run-all.mjs` 作统一入口、`_browser.mjs` 作浏览器探测，两者都不算验收脚本。
 
 ## 运行前提
 
@@ -12,6 +12,7 @@
 
 | 脚本 | 覆盖内容 | 断言 / 输出 | 端口 |
 |---|---|---|---|
+| `probe-wiring.mjs` | `index.html` 登记表：js 文件全覆盖且不重复、引用能落到真实文件、按层成组、tokens 与 app.css 首尾、全相对路径、都带 `?v=` | 10 项断言（不启浏览器） | — |
 | `test-views2.mjs` | 九路由切换、四类记录增删改、打卡覆盖、历史筛选与趋势、跨页编辑交接、宽度无溢出 | 36 项断言 + 截图 | 9353 |
 | `test-garden.mjs` | 花园状态机 12 条边界、阶段推进、衰减、三项上限、打卡发滴、品种切换、七档宽度 | 82 项断言 + 截图 | 9361 |
 | `test-settings.mjs` | 主题切换、目标睡眠、品种、导出、清空（测 `tools/settings-preview.html`） | 断言 + 截图 | 9354 |
@@ -37,12 +38,13 @@
 ## 运行
 
 ```bash
-node tools/tests/test-views2.mjs
-node tools/tests/test-garden.mjs
-node tools/tests/probe-nfr.mjs
+node tools/tests/run-all.mjs          # 跑默认的 15 个断言脚本，出总账与退出码
+node tools/tests/run-all.mjs --all    # 连 3 个出图脚本一起跑
+node tools/tests/run-all.mjs --only test-garden,probe-wiring
+node tools/tests/run-all.mjs --list
 ```
 
-脚本互相独立，退出码不区分 PASS / FAIL，看最后一行的 `FAIL 数` 或指标输出。端口各不相同，可以并行跑。
+单个脚本也可以直接跑，但退出码不统一：`probe-fixes` / `probe-symptom` / `probe-sleep-limit` 失败会返回 1，其余都以 `process.exit(0)` 收尾，只能看输出里的 `FAIL 数` 或行首 `FAIL`。`run-all.mjs` 就是为这件事写的——它同时看退出码与输出，判定后汇总成一张表，任一脚本失败则整条命令返回 1。端口各不相同，可以并行跑。
 
 **造数时间不要写死。** 早期几个脚本把「今天」的记录写成 `今天 14:10` 这种固定时刻，白天跑没事，凌晨跑就全成了未来时间，被实体校验拒掉，表现为「今日记录数少了几条」这种莫名其妙的失败。现在统一按「此刻之前」反推分钟数，跨零点也能跑。写新脚本时请照抄这个写法，别再用固定时刻。
 
