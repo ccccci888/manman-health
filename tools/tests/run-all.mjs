@@ -90,10 +90,12 @@ function digest(out) {
   return (hit || lines[0] || '').trim().slice(0, 80);
 }
 
-/* 失败时留下证据：优先取第一条 FAIL 行，没有就取末尾三行（多为异常栈） */
+/* 失败时留下证据：优先取第一条 FAIL 行，其次取异常行，都没有就取末尾三行 */
 function sampleOf(out) {
   const failLine = (out.match(/^\s*FAIL\b.*$/m) || [])[0];
   if (failLine) return failLine.trim();
+  const errLine = (out.match(/^.*(?:ReferenceError|TypeError|SyntaxError|Error:).*$/m) || [])[0];
+  if (errLine) return errLine.trim();
   return out.trim().split(/\r?\n/).slice(-3).join(' / ').trim();
 }
 

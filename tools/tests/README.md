@@ -4,7 +4,7 @@
 
 ## 运行前提
 
-- Node 18 及以上（用到内置 `fetch` 与 `WebSocket`）。
+- Node 22 及以上。脚本用的是全局 `fetch` 与 `WebSocket`，后者在 Node 20 上默认不可用，会以 `WebSocket is not defined` 直接崩在入口。
 - Edge / Chrome / Chromium 任一（Chromium 内核，脚本用 CDP 驱动无头模式）。`_browser.mjs` 按平台探测安装路径与 PATH，找不到时打印提示；装在非默认位置或想在 CI 里固定版本，用环境变量 `EDGE_BIN` 指定完整路径。
 - 每个脚本用独立的临时 `--user-data-dir`，不会碰本机浏览器的真实数据。
 

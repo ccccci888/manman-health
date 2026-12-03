@@ -17,12 +17,12 @@ jobs:
     timeout-minutes: 10
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
-          node-version: '20'
+          node-version: '22'
 
       - name: 语法检查
         run: |
@@ -42,16 +42,18 @@ jobs:
     timeout-minutes: 60
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
-          node-version: '20'
+          node-version: '22'
 
       - name: 确认浏览器
         shell: bash
-        run: node -e "import('./tools/tests/_browser.mjs').then(m => console.log(m.BROWSER_NAME + ' → ' + m.EDGE))"
+        run: |
+          node --version
+          node -e "import('./tools/tests/_browser.mjs').then(m => console.log(m.BROWSER_NAME + ' → ' + m.EDGE))"
 
       - name: 运行验收脚本
         shell: bash
