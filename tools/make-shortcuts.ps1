@@ -12,6 +12,7 @@ $desktop = [Environment]::GetFolderPath('Desktop')
 $icon = Join-Path $root 'assets\brand\brand-mark.ico'
 $index = Join-Path $root 'index.html'
 $pet = Join-Path $root 'pet\capybara_pet.pyw'
+$petExe = Join-Path $root '卡皮小医生.exe'
 
 if (-not (Test-Path $index)) { throw "找不到 index.html：$index" }
 
@@ -56,19 +57,28 @@ foreach ($dir in $targets) {
 }
 
 Write-Output '卡皮小医生'
-$pythonw = Find-Pythonw
-if (-not $pythonw) {
-    Write-Output '  没找到 pythonw.exe，跳过桌宠快捷方式'
-} elseif (-not (Test-Path $pet)) {
-    Write-Output "  找不到 $pet"
-} else {
+if (Test-Path $petExe) {
     foreach ($dir in $targets) {
         if (-not (Test-Path $dir)) { continue }
-        New-Shortcut -Path (Join-Path $dir '卡皮小医生.lnk') -Target $pythonw `
-            -Arguments ('"' + $pet + '"') -WorkDir (Split-Path -Parent $pet) `
-            -Desc '桌面宠物：按时段提醒记录'
+        New-Shortcut -Path (Join-Path $dir '卡皮小医生.lnk') -Target $petExe `
+            -Arguments '' -WorkDir $root -Desc '桌面宠物：按时段提醒记录'
     }
-    Write-Output ("  使用 " + $pythonw)
+    Write-Output '  使用独立版 exe（无需 Python）'
+} else {
+    $pythonw = Find-Pythonw
+    if (-not $pythonw) {
+        Write-Output '  没找到 pythonw.exe，跳过桌宠快捷方式'
+    } elseif (-not (Test-Path $pet)) {
+        Write-Output "  找不到 $pet"
+    } else {
+        foreach ($dir in $targets) {
+            if (-not (Test-Path $dir)) { continue }
+            New-Shortcut -Path (Join-Path $dir '卡皮小医生.lnk') -Target $pythonw `
+                -Arguments ('"' + $pet + '"') -WorkDir (Split-Path -Parent $pet) `
+                -Desc '桌面宠物：按时段提醒记录'
+        }
+        Write-Output ("  使用 " + $pythonw)
+    }
 }
 
 Write-Output '完成'

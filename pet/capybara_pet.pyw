@@ -68,8 +68,30 @@ BUBBLE_FILL = 0xFFFDFCF7
 BUBBLE_LINE = 0xFFDED7C7
 INK = 0xFF3E4641
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ASSETS = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'assets')
+if getattr(sys, 'frozen', False):
+    # PyInstaller 单文件 exe：图片随包解到 _MEIPASS，网页在 exe 所在目录（或上一级）。
+    BUNDLE = getattr(sys, '_MEIPASS', os.path.dirname(os.path.abspath(sys.executable)))
+    ASSETS = os.path.join(BUNDLE, 'assets')
+    ROOT = os.path.dirname(os.path.abspath(sys.executable))
+    if not os.path.isfile(os.path.join(ROOT, 'index.html')):
+        ROOT = os.path.dirname(ROOT)
+else:
+    ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    ASSETS = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'assets')
+
+ONLINE_APP = 'https://ccccci888.github.io/manman-health/'
+
+
+def app_url(suffix=''):
+    """本地有 index.html 就用离线版；单独安装的 exe 回退到线上版。"""
+    target = os.path.join(ROOT, 'index.html')
+    if os.path.isfile(target):
+        try:
+            from pathlib import Path
+            return Path(target).as_uri() + suffix
+        except Exception:
+            return 'file:///' + target.replace('\\', '/') + suffix
+    return ONLINE_APP + suffix
 
 SCENES = {
     'doctor': 'capybara-doctor.png',
@@ -1046,20 +1068,12 @@ class Pet(object):
             self.say('已经开着啦，把它提到前面了。', 'doctor')
             return
 
-        target = os.path.join(ROOT, 'index.html')
-        if not os.path.exists(target):
-            self.say('找不到 index.html，项目文件夹是不是挪位置了？', 'doctor')
-            return
         browser = find_browser()
         if not browser:
             self.say('没找到浏览器，双击项目里的 index.html 吧。', 'doctor')
             return
 
-        try:
-            from pathlib import Path
-            url = Path(target).as_uri()
-        except Exception:
-            url = 'file:///' + target.replace('\\', '/')
+        url = app_url()
 
         # 只传 --app。带上 --window-position 时 Edge 会把新窗口丢成最小化，
         # 位置改为窗口出来以后自己摆。
@@ -1134,20 +1148,12 @@ class Pet(object):
             focus_window(hwnd)
             return
 
-        target = os.path.join(ROOT, 'index.html')
-        if not os.path.exists(target):
-            self.say('找不到 index.html，项目文件夹是不是挪位置了？', 'doctor')
-            return
         browser = find_browser()
         if not browser:
             self.say('没找到浏览器，双击项目里的 index.html 吧。', 'doctor')
             return
 
-        try:
-            from pathlib import Path
-            url = Path(target).as_uri() + '?panel=1#/home'
-        except Exception:
-            url = 'file:///' + target.replace('\\', '/') + '?panel=1#/home'
+        url = app_url('?panel=1#/home')
 
         width = int(PANEL_CSS_W * SCALE)
         height = int(PANEL_CSS_H * SCALE)
