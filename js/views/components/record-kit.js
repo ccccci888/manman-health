@@ -77,7 +77,7 @@
     var body = dom.el('div', { class: 'empty-state' }, [
       emptyArt(opts.art),
       dom.el('h3', { class: 'empty-state__title', text: opts.title || '这里还是空的' }),
-      dom.el('p', { class: 'empty-state__desc', text: opts.desc || '' })
+      opts.desc ? dom.el('p', { class: 'empty-state__desc', text: opts.desc }) : null
     ]);
     if (opts.action) {
       body.appendChild(

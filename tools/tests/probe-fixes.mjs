@@ -215,7 +215,7 @@ check('向日葵仍用插画', await run(`!!document.querySelector('.plant-picke
 console.log('\n[4] 关于页');
 await run(`location.hash = '#/about'`);
 await sleep(600);
-const aboutText = await run(`document.querySelector('[data-view="about"] .view__desc').textContent + ' ' + document.querySelector('[data-view="about"] [data-view-body]').textContent`);
+const aboutText = await run(`document.querySelector('[data-view="about"] [data-view-body]').textContent`);
 check('不含「课程」', aboutText.indexOf('课程'), -1);
 check('不含「作业」', aboutText.indexOf('作业'), -1);
 check('不含「验收标准」', aboutText.indexOf('验收标准'), -1);

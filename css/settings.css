@@ -4,6 +4,11 @@
  * 只使用 tokens 与既有组件类；开关 .switch 在此定义，后续如需跨页复用可上提到 components.css。
  */
 
+.app-card__head--inline {
+  align-items: center;
+  margin-bottom: 0;
+}
+
 .settings-page {
   padding-bottom: var(--space-8);
 }

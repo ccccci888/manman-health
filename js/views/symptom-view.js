@@ -67,7 +67,6 @@
         root.appendChild(
           kit.emptyCard({
             title: '先添加一份慢病档案',
-            desc: '症状记录要挂在某一种慢病上，这样回看时才知道它在说什么。',
             action: { href: '#/disease', text: '去添加慢病' },
             extra: { href: '#/home', text: '回首页' }
           })

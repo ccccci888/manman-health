@@ -40,7 +40,7 @@
     }
 
     function emptyWithButton() {
-      var section = kit.emptyCard({ title: '还没有慢病档案', desc: '症状要挂在某一种慢病上，饮食的忌口标签也从这里来。先加上第一种吧。' });
+      var section = kit.emptyCard({ title: '还没有慢病档案' });
       var holder = section.querySelector('.empty-state');
       var button = dom.el('button', { class: 'btn btn--primary', type: 'button', text: '新增第一种慢病' });
       button.addEventListener('click', function () { openForm(null); });

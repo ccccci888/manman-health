@@ -72,7 +72,7 @@
         render();
       });
 
-      return card('外观', '', [group]);
+      return card('外观', '', [], null, group);
     }
 
     /* 植物品种：五个品种卡片，悬停/聚焦出现「看生长过程」按钮，点开看该品种的六个形态 */
@@ -450,12 +450,13 @@
         });
     }
 
-    function card(title, sub, children, extras) {
-      var head = dom.el('div', { class: 'app-card__head' }, [
+    function card(title, sub, children, extras, headRight) {
+      var head = dom.el('div', { class: 'app-card__head' + (headRight ? ' app-card__head--inline' : '') }, [
         dom.el('div', {}, [
           dom.el('h3', { class: 'app-card__title', text: title }),
           sub ? dom.el('span', { class: 'app-card__sub', text: sub }) : null
-        ])
+        ]),
+        headRight || null
       ]);
       var node = dom.el('section', { class: 'app-card glass glass--card' }, [head].concat(children || [], extras || []));
       return node;
