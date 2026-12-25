@@ -40,10 +40,9 @@
           dom.el('div', { class: 'app-stack' }, [
             themeCard(current),
             plantCard(current),
-            targetCard(current),
-            dataCard(usage)
+            targetCard(current)
           ]),
-          dom.el('div', { class: 'app-stack' }, [summaryCard(current, usage), aboutCard()])
+          dom.el('div', { class: 'app-stack' }, [summaryCard(current, usage), dataCard(usage)])
         ])
       );
     }
@@ -283,14 +282,6 @@
           kv('目标睡眠', Number(current.sleepTargetHours).toFixed(1) + ' 小时'),
           kv('品种', C.controllers.settings.plantLabel(current.plantType)),
           kv('占用', C.storage.formatBytes(usage.bytes))
-        ])
-      ]);
-    }
-
-    function aboutCard() {
-      return card('更多', '', [
-        dom.el('div', { class: 'app-actions' }, [
-          dom.el('a', { class: 'btn btn--ghost', href: '#/about', text: '关于本应用' })
         ])
       ]);
     }
