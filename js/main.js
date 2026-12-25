@@ -9,6 +9,34 @@
   var C = (global.CHealth = global.CHealth || {});
   var root = document.documentElement;
 
+  /*
+   * 桌宠小窗：index.html?panel=1。
+   * 窗口的标题栏由桌宠那边裁掉，页面自己顶上一条细栏（名字 + 关闭），
+   * 标题也换成不带页名的短标题，任务栏与 Alt+Tab 里就不会像一张网页。
+   */
+  var panelMode = /(?:^|[?&])panel=1(?:&|$)/.test(global.location.search);
+  var PANEL_TITLE = '慢慢健康 · 小窗';
+  /*
+   * 小窗什么时候算「可以露出来了」：DOM 建好还不够，得等这一帧真的画出去，
+   * 否则桌宠在标题一变就把窗口亮出来，用户先看到的是一块空白。
+   * 两帧之后标题才带上「小窗」标记，桌宠认这个标记。
+   */
+  function markPanelReady() {
+    if (!panelMode) return;
+    var done = false;
+    function ready() {
+      if (done) return;
+      done = true;
+      C.app.panelReady = true;
+      document.title = PANEL_TITLE;
+    }
+    global.requestAnimationFrame(function () {
+      global.requestAnimationFrame(ready);
+    });
+    /* 兜底：窗口还没露出来时浏览器可能不给 rAF，别让桌宠一直等不到标记 */
+    global.setTimeout(ready, 160);
+  }
+
   function currentSettings() {
     try {
       return C.controllers.settings.get();
@@ -130,6 +158,41 @@
     });
   }
 
+  /*
+   * 小医生面板挂在 body 上，跨路由常驻。
+   * 挂不上只影响对话，记录与导航照常，所以单独包一层 try。
+   */
+  function mountAssistant() {
+    if (!C.views || !C.views.assistantPanel || !C.views.assistantPanel.mount) return;
+    try {
+      C.views.assistantPanel.mount();
+    } catch (err) {
+      if (global.console) console.error('[CHealth] 小医生没能挂载', err);
+    }
+  }
+
+  /*
+   * 小窗顶栏：一个名字加一个关闭按钮。
+   * window.close() 对 --app 打开的窗口是有效的，关掉就是真的关掉。
+   */
+  function mountPanelBar() {
+    root.classList.add('is-panel');
+    var close = C.utils.dom.el('button', {
+      class: 'panel-bar__close',
+      type: 'button',
+      'aria-label': '关闭小窗',
+      'data-panel-close': 'true'
+    }, ['✕']);
+    var bar = C.utils.dom.el('div', { class: 'panel-bar' }, [
+      C.utils.dom.el('span', { class: 'panel-bar__title', text: '慢慢健康' }),
+      close
+    ]);
+    document.body.appendChild(bar);
+    close.addEventListener('click', function () {
+      global.close();
+    });
+  }
+
   function boot() {
     var bootError = null;
     try {
@@ -140,9 +203,11 @@
 
     var settings = currentSettings();
     applyTheme(settings.theme);
+    if (panelMode) mountPanelBar();
     bindTheme();
     bindSheet();
     bindStorageGuard();
+    mountAssistant();
 
     C.router.start();
     bindDayWatcher();
@@ -155,6 +220,7 @@
         C.ui.toast('有 ' + recovered.length + ' 个键的数据异常，已用默认值恢复', { danger: true, duration: 6000 });
       }
     }
+    markPanelReady();
   }
 
   /*
@@ -183,6 +249,9 @@
   }
 
   C.app = {
+    panelMode: panelMode,
+    panelReady: false,
+    panelTitle: PANEL_TITLE,
     applyTheme: applyTheme,
     toggleTheme: toggleTheme,
     requestEdit: requestEdit,

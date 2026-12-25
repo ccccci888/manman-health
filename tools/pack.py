@@ -1,63 +1,61 @@
-#!/usr/bin/env python
-# -*- coding: utf-8 -*-
-"""
-打成提交用的 zip。
+#!/usr/bin/env python3
+"""Package the portable application or the course source files."""
 
-排除项：
-  .workbuddy/   项目内的协作记忆，不属于交付内容
-  dist/         打包输出目录本身
-  __pycache__/  字节码
-  plantsfigures/ 待接入的植物美术素材（35MB PNG），页面当前用内联 SVG，未引用
-  作业介绍.pdf   课程提供的材料，不是本项目产出
-
-用法：python tools/pack.py [输出路径]
-默认输出到项目上一级目录：../慢慢健康_CodingAgent项目作业.zip
-"""
-
-import sys
+import argparse
+import tempfile
 import zipfile
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-SKIP_DIRS = {'.workbuddy', 'node_modules', '.git', 'dist', '__pycache__', 'plantsfigures'}
-SKIP_FILES = {'Coding Agent项目作业介绍.pdf'}
-SKIP_SUFFIX = {'.pyc', '.tmp'}
+from build_dist_paths import ROOT, runtime_files
 
 
-def collect():
-    out = []
-    for f in sorted(ROOT.rglob('*')):
-        if not f.is_file():
-            continue
-        rel = f.relative_to(ROOT)
-        if set(rel.parts) & SKIP_DIRS:
-            continue
-        if f.name in SKIP_FILES or f.suffix in SKIP_SUFFIX:
-            continue
-        out.append((f, rel))
-    return out
+PORTABLE = '慢慢健康-便携版'
+COURSE = '慢慢健康_CodingAgent项目作业'
+
+
+def collect(portable):
+    files = set(runtime_files())
+    files.update(ROOT / name for name in (
+        'README.md', 'LICENSE', 'tools/demo-seed.html', 'tools/demo-data.json',
+        'tools/make-shortcuts.ps1', 'pet/capybara_pet.pyw',
+    ))
+    files.update((ROOT / 'pet/assets').glob('*.png'))
+    if not portable:
+        files.update((ROOT / 'OO').glob('*.md'))
+        files.update(path for path in (ROOT / 'docs').rglob('*')
+                     if path.suffix in {'.md', '.png', '.svg', '.puml', '.mmd'}
+                     and not path.name.startswith(('08-course-report', '_')))
+        files.update((ROOT / 'tools/tests').glob('*.mjs'))
+        files.update(ROOT / name for name in (
+            'tools/tests/README.md', 'tools/settings-preview.html', 'tools/about-preview.html', 'tools/pack.py',
+            'tools/build-dist.py', 'tools/build_dist_paths.py', 'tools/bump-version.py',
+        ))
+    return sorted(files)
 
 
 def main():
-    target = Path(sys.argv[1]) if len(sys.argv) > 1 else \
-        ROOT.parent / '慢慢健康_CodingAgent项目作业.zip'
-    items = collect()
-    with zipfile.ZipFile(target, 'w', zipfile.ZIP_DEFLATED, compresslevel=6) as z:
-        for f, rel in items:
-            z.write(f, arcname=str(Path('慢慢健康') / rel))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--portable', action='store_true', help='打包可直接运行的便携版')
+    parser.add_argument('output', type=Path, nargs='?')
+    args = parser.parse_args()
+    name = PORTABLE if args.portable else COURSE
+    output_base = ROOT if args.portable else ROOT.parent
+    target = (args.output or output_base / (name + '.zip')).resolve()
+    files = collect(args.portable)
 
-    size = target.stat().st_size / 1024 / 1024
-    raw = sum(f.stat().st_size for f, _ in items) / 1024 / 1024
-    print(f'{target}')
-    print(f'  文件 {len(items)} 个　原始 {raw:.1f} MB　压缩后 {size:.1f} MB')
+    # 先写临时文件并验证，成功后原子替换目标 ZIP。
+    with tempfile.TemporaryDirectory(dir=target.parent) as temp:
+        archive = Path(temp) / 'package.zip'
+        with zipfile.ZipFile(archive, 'w', zipfile.ZIP_DEFLATED, compresslevel=6) as package:
+            for path in files:
+                package.write(path, (Path(name) / path.relative_to(ROOT)).as_posix())
+        with zipfile.ZipFile(archive) as package:
+            broken = package.testzip()
+            if broken:
+                raise RuntimeError(f'压缩包校验失败：{broken}')
+        archive.replace(target)
 
-    # 分层统计，便于核对有没有漏打
-    from collections import Counter
-    c = Counter()
-    for f, rel in items:
-        c[rel.parts[0] if len(rel.parts) > 1 else '(根目录)'] += 1
-    for k, v in c.most_common():
-        print(f'    {k:14s} {v:4d} 个')
+    print(f'{target}\n文件 {len(files)} 个，压缩后 {target.stat().st_size / 1024 / 1024:.1f} MB')
 
 
 if __name__ == '__main__':

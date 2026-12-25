@@ -40,6 +40,8 @@ const ASSERT = [
   'probe-media',
   'probe-seed',
   'test-garden',
+  'probe-plant-gallery',
+  'probe-assistant',
   'probe-nfr',
   'test-matrix'
 ];

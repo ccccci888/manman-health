@@ -101,7 +101,7 @@ await open();
 
 check('首页存在 .home', await run(`!!document.querySelector('[data-view="home"] .home')`), true);
 check('植物场景已渲染', await run(`!!document.querySelector('.plant-scene__svg')`), true);
-/* 向日葵与多肉是插画（<img>），没有 SVG 叶片节点；这里只要求「有可见的植株图形」 */
+/* 五个品种现均为插画（<img>），没有 SVG 叶片节点；这里只要求「有可见的植株图形」 */
 check('植物有可见形态', await run(`(function(){
   var scene = document.querySelector('.plant-scene');
   if (!scene) return false;
@@ -304,8 +304,7 @@ const shapes = await run(`(function(){
   CHealth.constants.ENUMS.PLANT.forEach(function (type) {
     out[type] = CHealth.views.plant.STAGES.map(function (stage) {
       var figure = CHealth.views.plantSprite(type, stage, 'healthy', '');
-      /* 向日葵与多肉改用手绘插画：元素是 <img>，看图是否真的加载出来；
-         其余品种仍是内联 SVG，看结构部件在不在。 */
+      /* 五个品种都改用手绘插画：元素是 <img>，看图是否真的加载出来。 */
       if (figure.tagName === 'IMG') {
         return figure.getAttribute('src').indexOf(type) >= 0 && figure.getAttribute('src').length > 0;
       }
@@ -324,7 +323,7 @@ const artLoad = await run(`(function(){
   box.style.cssText = 'position:fixed;left:-9999px;top:0';
   document.body.appendChild(box);
   var list = [];
-  ['sunflower', 'succulent'].forEach(function (type) {
+  ['sunflower', 'succulent', 'pothos', 'mint', 'daisy'].forEach(function (type) {
     CHealth.views.plant.STAGES.forEach(function (stage) {
       list.push(CHealth.views.plantSprite(type, stage, 'healthy', ''));
     });
@@ -341,7 +340,7 @@ const artLoad = await run(`(function(){
     });
   }));
 })()`);
-check('插画全部加载成功（2 品种 × 6 形态）', artLoad.filter(Boolean).length, 12);
+check('插画全部加载成功（5 品种 × 6 形态）', artLoad.filter(Boolean).length, 30);
 
 /* —— 13. 多断点无横向溢出 —— */
 await route('home');
@@ -431,7 +430,6 @@ for (const condition of ['healthy', 'thirsty', 'sick', 'wilted']) {
 
 /* —— 16. 五品种 × 四阶段总览：一次看清 20 种组合 —— */
 await run(`(function(){
-  var labels = { seed:'种子', sprout:'幼苗', bud:'花苞', bloom:'盛开' };
   var wrap = document.createElement('div');
   wrap.id = 'sprite-matrix';
   wrap.style.cssText = 'position:fixed;inset:0;z-index:9999;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:14px 20px;background:#FBF8F3;overflow:hidden';
@@ -444,7 +442,7 @@ await run(`(function(){
       svg.style.height = '118px';
       cell.appendChild(svg);
       var cap = document.createElement('span');
-      cap.textContent = CHealth.constants.ENUMS.PLANT_LABEL[type] + ' · ' + labels[stage];
+      cap.textContent = CHealth.constants.ENUMS.PLANT_LABEL[type] + ' · ' + CHealth.entities.garden.stageLabelFor(type, stage);
       cell.appendChild(cap);
       wrap.appendChild(cell);
     });

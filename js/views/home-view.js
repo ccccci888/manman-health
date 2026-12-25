@@ -71,10 +71,9 @@
             height: '173',
             decoding: 'async'
           }),
-          dom.el('span', {
-            class: 'home__hero-note',
-            text: streak > 0 ? '已连续达标 ' + streak + ' 天' : '今天达标后，连续天数会重新开始'
-          })
+          streak > 0
+            ? dom.el('span', { class: 'home__hero-note', text: '已连续达标 ' + streak + ' 天' })
+            : null
         ])
       ]);
     }
@@ -130,7 +129,7 @@
             : '记录一条之后，分数才会开始变化。')
       });
 
-      var card = dom.el('section', { class: 'home__card glass glass--card' }, [
+      var card = dom.el('section', { class: 'home__index home__card glass glass--card' }, [
         dom.el('div', { class: 'home__card-head' }, [
           dom.el('div', {}, [
             dom.el('h2', { class: 'home__card-title', text: '今日健康指数' }),
@@ -187,7 +186,7 @@
         stat(
           '成长值',
           String(view.growthPoints),
-          view.growthToNext === null ? '已盛开' : '还差 ' + Math.max(0, view.growthToNext - view.growthPoints)
+          view.growthToNext === null ? view.doneLabel : '还差 ' + Math.max(0, view.growthToNext - view.growthPoints)
         ),
         stat('可用水滴', String(view.walletBalance), '上限 ' + view.walletMax),
         stat('连续浇水', view.waterStreak ? view.waterStreak + ' 天' : '—', '今日 ' + view.waterCountToday + ' / 3 次')
@@ -264,14 +263,14 @@
 
     /* —— 今日打卡 —— */
     function checkinCard(today, meds) {
-      var card = dom.el('section', { class: 'home__card glass glass--card' });
+      var card = dom.el('section', { class: 'home__checkin home__card glass glass--card' });
       card.appendChild(
         dom.el('div', { class: 'home__card-head' }, [
           dom.el('div', {}, [
             dom.el('h2', { class: 'home__card-title', text: '今日用药打卡' }),
             dom.el('span', {
               class: 'home__card-subtitle',
-              text: meds.length ? '勾选后记得保存，补录会覆盖同日记录' : '在服药品为空时，这里不会有打卡任务'
+              text: meds.length ? '勾选后记得保存' : ''
             })
           ]),
           dom.el('span', { class: 'home__quiet-label', text: date.formatKeyCN(today) })
@@ -279,9 +278,11 @@
       );
 
       if (!meds.length) {
+        /* 空状态：给一张可行动的卡，而不是两行小字悬在一张大卡中间 */
         card.appendChild(
           dom.el('div', { class: 'empty-state empty-state--inline' }, [
-            dom.el('p', { class: 'empty-state__desc', text: '还没有在服的药品。添加之后，每天就会出现在这里。' }),
+            dom.el('span', { class: 'empty-state__badge', 'aria-hidden': 'true' }, [dom.icon('i-pill')]),
+            dom.el('p', { class: 'empty-state__desc', text: '还没有添加药品。' }),
             dom.el('a', { class: 'btn btn--secondary btn--small', href: '#/medicine', text: '去添加药品' })
           ])
         );
@@ -451,7 +452,7 @@
         dom.el('div', { class: 'app-card__head' }, [
           dom.el('div', {}, [
             dom.el('h3', { class: 'app-card__title', text: '快捷入口' }),
-            dom.el('span', { class: 'app-card__sub', text: '九个页面都在本机，切换不会丢数据' })
+            dom.el('span', { class: 'app-card__sub', text: '' })
           ])
         ]),
         grid

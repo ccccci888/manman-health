@@ -1,0 +1,453 @@
+/* 卡皮小医生：浮在右下角的按钮与对话面板（不占路由、不进侧栏） */
+
+.assistant-fab {
+  position: fixed;
+  z-index: 40;
+  right: 24px;
+  bottom: 24px;
+  display: grid;
+  width: 60px;
+  height: 60px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--border-soft);
+  border-radius: 50%;
+  background: var(--surface-solid);
+  box-shadow: var(--shadow-float);
+  cursor: pointer;
+  transition:
+    transform var(--duration-fast) var(--ease-gentle),
+    box-shadow var(--duration-fast) var(--ease-gentle);
+}
+
+.assistant-fab:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 22px 60px rgba(67, 60, 48, 0.14);
+}
+
+.assistant-fab:focus-visible {
+  outline: 2px solid var(--accent-strong);
+  outline-offset: 3px;
+}
+
+.assistant-fab__img {
+  display: block;
+  width: 46px;
+  height: 46px;
+  object-fit: contain;
+}
+
+/* ---------------- 面板 ---------------- */
+
+.assistant {
+  position: fixed;
+  z-index: 45;
+  right: 24px;
+  bottom: 96px;
+  display: flex;
+  width: 372px;
+  max-height: min(560px, calc(100vh - 140px));
+  flex-direction: column;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-card-lg);
+  /* 对话要读字，这里不叠毛玻璃：半透明会让底下的卡片文字透上来 */
+  background: var(--surface-solid);
+  box-shadow: var(--shadow-float);
+  overflow: hidden;
+  animation: assistant-in var(--duration-normal) var(--ease-gentle);
+}
+
+.assistant[hidden] {
+  display: none;
+}
+
+@keyframes assistant-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.assistant__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 12px 12px 14px;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.assistant__avatar {
+  display: block;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--accent-faint);
+  object-fit: contain;
+}
+
+.assistant__id {
+  display: grid;
+  gap: 1px;
+  flex: 1;
+  min-width: 0;
+}
+
+.assistant__name {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: 0.01em;
+}
+
+.assistant__status {
+  font-size: 13.5px;
+  color: var(--text-faint);
+}
+
+.assistant__status[data-mode='remote'] {
+  color: var(--accent-strong);
+}
+
+.assistant__status[data-mode='remote']::before {
+  content: '· ';
+  color: var(--accent-strong);
+}
+
+.assistant__icon-btn {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  place-items: center;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-gentle);
+}
+
+.assistant__icon-btn:hover {
+  background: var(--surface-muted);
+}
+
+.assistant__icon-btn:focus-visible {
+  outline: 2px solid var(--accent-strong);
+  outline-offset: 1px;
+}
+
+.assistant__icon {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------------- 消息 ---------------- */
+
+.assistant__log {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 9px;
+  padding: 14px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-behavior: smooth;
+}
+
+.assistant__msg {
+  max-width: 86%;
+  padding: 9px 13px;
+  border-radius: 16px;
+  animation: assistant-msg-in var(--duration-fast) var(--ease-gentle);
+}
+
+@keyframes assistant-msg-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.assistant__msg--bot {
+  align-self: flex-start;
+  border-bottom-left-radius: 6px;
+  background: var(--surface-muted);
+}
+
+.assistant__msg--user {
+  align-self: flex-end;
+  border-bottom-right-radius: 6px;
+  background: var(--accent-soft);
+}
+
+.assistant__text {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.75;
+  color: var(--text-primary);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.assistant__note {
+  align-self: flex-start;
+  margin: -3px 2px 0;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--text-faint);
+}
+
+.assistant__typing {
+  display: flex;
+  gap: 4px;
+  padding: 13px;
+}
+
+.assistant__typing span {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--text-faint);
+  animation: assistant-dot 1.1s var(--ease-gentle) infinite;
+}
+
+.assistant__typing span:nth-child(2) {
+  animation-delay: 0.16s;
+}
+
+.assistant__typing span:nth-child(3) {
+  animation-delay: 0.32s;
+}
+
+@keyframes assistant-dot {
+  0%, 60%, 100% {
+    opacity: 0.3;
+    transform: translateY(0);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+
+/* ---------------- 快捷问句 ---------------- */
+
+.assistant__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0 14px 10px;
+}
+
+.assistant__chips[hidden] {
+  display: none;
+}
+
+.assistant__chip {
+  padding: 6px 11px;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-gentle),
+    border-color var(--duration-fast) var(--ease-gentle);
+}
+
+.assistant__chip:hover {
+  border-color: var(--accent);
+  background: var(--accent-faint);
+}
+
+.assistant__chip:focus-visible {
+  outline: 2px solid var(--accent-strong);
+  outline-offset: 1px;
+}
+
+/* ---------------- 输入 ---------------- */
+
+.assistant__compose {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 10px 12px;
+  border-top: 1px solid var(--border-soft);
+}
+
+.assistant__input {
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-pill);
+  background: var(--surface-soft);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 15.5px;
+}
+
+.assistant__input::placeholder {
+  color: var(--text-faint);
+}
+
+.assistant__input:focus {
+  border-color: var(--accent);
+  outline: none;
+  box-shadow: var(--shadow-focus);
+}
+
+.assistant__send {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  place-items: center;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--text-on-accent);
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-gentle);
+}
+
+.assistant__send:hover {
+  background: var(--accent-strong);
+}
+
+.assistant__send:focus-visible {
+  outline: 2px solid var(--accent-strong);
+  outline-offset: 2px;
+}
+
+.assistant__send-icon {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------------- 模型设置 ---------------- */
+
+.assistant__config {
+  display: grid;
+  gap: 9px;
+  padding: 12px 14px 14px;
+  border-top: 1px solid var(--border-soft);
+  background: var(--surface-muted);
+}
+
+.assistant__config[hidden] {
+  display: none;
+}
+
+.assistant__config-title {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+.assistant__field {
+  display: grid;
+  gap: 4px;
+}
+
+.assistant__field-label {
+  font-size: 13.5px;
+  color: var(--text-faint);
+}
+
+.assistant__field-input {
+  height: 34px;
+  padding: 0 10px;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  background: var(--surface-solid);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 14.5px;
+}
+
+.assistant__field-input:focus {
+  border-color: var(--accent);
+  outline: none;
+  box-shadow: var(--shadow-focus);
+}
+
+.assistant__config-hint {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-faint);
+}
+
+.assistant__config-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+/* ---------------- 窄屏：贴着底部导航往上放 ---------------- */
+
+@media (max-width: 1023px) {
+  .assistant-fab {
+    right: 16px;
+    bottom: calc(94px + env(safe-area-inset-bottom));
+    width: 54px;
+    height: 54px;
+  }
+
+  .assistant-fab__img {
+    width: 41px;
+    height: 41px;
+  }
+
+  .assistant {
+    right: 12px;
+    bottom: calc(84px + env(safe-area-inset-bottom));
+    left: 12px;
+    width: auto;
+    max-height: min(68vh, 520px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .assistant,
+  .assistant__msg,
+  .assistant__typing span {
+    animation: none;
+  }
+
+  .assistant__log {
+    scroll-behavior: auto;
+  }
+
+  .assistant-fab,
+  .assistant__chip,
+  .assistant__send {
+    transition: none;
+  }
+}

@@ -47,6 +47,7 @@
 
       if (editingLog) fillForm(editingLog);
       refreshSummary();
+      kit.fitSide(root);
     }
 
     function briefBar() {
@@ -344,7 +345,7 @@
               dom.el('h3', { class: 'app-card__title', text: '最近记录' }),
               dom.el('span', {
                 class: 'app-card__sub',
-                text: recent.length ? '按入睡时间倒序' : '第一条记录会出现在这里'
+                text: recent.length ? '按入睡时间倒序' : ''
               })
             ])
           ]),

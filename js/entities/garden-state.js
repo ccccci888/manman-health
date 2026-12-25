@@ -21,6 +21,10 @@
 
   var STAGE = ['seed', 'sprout', 'bud', 'bloom'];
   var STAGE_LABEL = { seed: '种子', sprout: '幼苗', bud: '花苞', bloom: '盛开' };
+  /* 绿萝、薄荷、多肉不会开花：bud 是抽新叶，bloom 是整株长满，
+     用「长叶 / 繁茂」而不是「花苞 / 盛开」。 */
+  var FOLIAGE_STAGE_LABEL = { seed: '种子', sprout: '幼苗', bud: '长叶', bloom: '繁茂' };
+  var FLOWERING_PLANTS = { sunflower: true, daisy: true };
   var STAGE_START = { seed: 0, sprout: 80, bud: 200, bloom: 360 };
 
   var WATER_MAX = 100;
@@ -55,6 +59,17 @@
 
   function stageLabelOf(points) {
     return STAGE_LABEL[stageOf(points)] || STAGE_LABEL.seed;
+  }
+
+  /* 按品种取阶段名：开花品种说「花苞 / 盛开」，观叶与多肉说「长叶 / 繁茂」 */
+  function stageLabelFor(plantType, stage) {
+    var labels = FLOWERING_PLANTS[plantType] ? STAGE_LABEL : FOLIAGE_STAGE_LABEL;
+    return labels[stage] || labels.seed;
+  }
+
+  /* 长到顶之后首页那一栏的说明 */
+  function doneLabelFor(plantType) {
+    return FLOWERING_PLANTS[plantType] ? '已盛开' : '已长成';
   }
 
   function growthPercentOf(points) {
@@ -226,10 +241,13 @@
     STATUS_LABEL: STATUS_LABEL,
     STATUS_HINT: STATUS_HINT,
     STAGE_LABEL: STAGE_LABEL,
+    FOLIAGE_STAGE_LABEL: FOLIAGE_STAGE_LABEL,
     normalize: normalize,
     create: create,
     stageOf: stageOf,
     stageLabelOf: stageLabelOf,
+    stageLabelFor: stageLabelFor,
+    doneLabelFor: doneLabelFor,
     growthPercentOf: growthPercentOf,
     nextStageAt: nextStageAt
   };

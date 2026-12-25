@@ -17,8 +17,8 @@
  *
  * 产物：
  *   assets/mascot/capybara-{doctor,symptom,meal,sleep}.webp
- *   assets/plants/{sunflower,succulent}-{seed,sprout,bud,bloom,sick,wilted}.webp
- *   assets/plants/{pothos,mint,daisy}-icon.webp
+ *   assets/plants/{sunflower,succulent,pothos,mint,daisy}-{seed,sprout,bud,bloom,sick,wilted}.webp
+ *   assets/plants/{pothos,mint,daisy}-icon.webp   # 设置页品种选择器图标
  *   assets/brand/brand-mark.webp        # 侧栏与关于页的品牌标记
  *
  * 口渴（thirsty）不单独出图：沿用当前阶段图，由 CSS 降饱和表现，见 plant-scene.js。
@@ -67,7 +67,29 @@ const JOBS = [
   { src: '多肉生病.png', out: 'assets/plants/succulent-sick.webp', size: 560 },
   { src: '多肉枯萎.png', out: 'assets/plants/succulent-wilted.webp', size: 560 },
 
-  /* 三个只有成熟态素材的品种：只给设置页的品种选择器做图标，花园仍走内联 SVG */
+  /* 绿萝与薄荷：已补齐六形态手绘图，与向日葵/多肉一样进花园（成熟态复用同图的 .png） */
+  { src: '绿萝发芽.png', out: 'assets/plants/pothos-seed.webp', size: 560 },
+  { src: '绿萝生长.png', out: 'assets/plants/pothos-sprout.webp', size: 560 },
+  { src: '绿萝第三阶段.png', out: 'assets/plants/pothos-bud.webp', size: 560 },
+  { src: '绿萝成熟.png', out: 'assets/plants/pothos-bloom.webp', size: 560 },
+  { src: '绿萝生病.png', out: 'assets/plants/pothos-sick.webp', size: 560 },
+  { src: '绿萝枯萎.png', out: 'assets/plants/pothos-wilted.webp', size: 560 },
+  { src: '薄荷发芽.png', out: 'assets/plants/mint-seed.webp', size: 560 },
+  { src: '薄荷生长.png', out: 'assets/plants/mint-sprout.webp', size: 560 },
+  { src: '薄荷第三阶段.png', out: 'assets/plants/mint-bud.webp', size: 560 },
+  { src: '薄荷.png', out: 'assets/plants/mint-bloom.webp', size: 560 },
+  { src: '薄荷生病.png', out: 'assets/plants/mint-sick.webp', size: 560 },
+  { src: '薄荷枯萎.png', out: 'assets/plants/mint-wilted.webp', size: 560 },
+
+  /* 雏菊：已补齐六形态（最终形态为三朵盛开 = bloom，开花为单朵初开 = bud） */
+  { src: '雏菊发芽.png', out: 'assets/plants/daisy-seed.webp', size: 560 },
+  { src: '雏菊生长.png', out: 'assets/plants/daisy-sprout.webp', size: 560 },
+  { src: '雏菊开花.png', out: 'assets/plants/daisy-bud.webp', size: 560 },
+  { src: '雏菊最终形态.png', out: 'assets/plants/daisy-bloom.webp', size: 560 },
+  { src: '雏菊生病.png', out: 'assets/plants/daisy-sick.webp', size: 560 },
+  { src: '雏菊枯萎.png', out: 'assets/plants/daisy-wilted.webp', size: 560 },
+
+  /* 三个品种的选择器图标：绿萝/薄荷/雏菊的成熟态图各自同时供花园 bloom 用 */
   { src: '绿萝.png', out: 'assets/plants/pothos-icon.webp', size: 400 },
   { src: '薄荷.png', out: 'assets/plants/mint-icon.webp', size: 400 },
   { src: '雏菊开花.png', out: 'assets/plants/daisy-icon.webp', size: 400 },

@@ -102,6 +102,81 @@
     return meta.kind === 'list' ? Array.isArray(value) : isPlainObject(value);
   }
 
+  /* 备份只校验持久化结构。历史睡眠时长仍由原有「待核对」规则处理。 */
+  function text(value) { return typeof value === 'string'; }
+  function nonempty(value) { return text(value) && value.trim().length > 0; }
+  function optional(value, valid) { return value == null || valid(value); }
+  function number(value) { return typeof value === 'number' && isFinite(value); }
+  function flag(value) { return typeof value === 'boolean'; }
+  function texts(value) { return Array.isArray(value) && value.every(text); }
+  function day(value) {
+    var date = C.utils.date;
+    return text(value) && /^\d{4}-\d{2}-\d{2}$/.test(value) &&
+      date.fromInput(value + 'T00:00') !== null && date.addDays(value, 0) === value;
+  }
+  function time(value) {
+    return text(value) && /^\d{4}-\d{2}-\d{2}T(?:[01]\d|2[0-3]):[0-5]\d$/.test(value) &&
+      day(value.slice(0, 10));
+  }
+
+  var rows = {};
+  rows[K.DISEASES] = function (row) {
+    return nonempty(row.name) && optional(row.tabooTags, texts) && optional(row.archived, flag) &&
+      optional(row.createdAt, text);
+  };
+  rows[K.MEDICINES] = function (row) {
+    return nonempty(row.name) && optional(row.dosage, text) && optional(row.frequency, text) &&
+      optional(row.archived, flag) && optional(row.createdAt, text) && (!row.imageData || (text(row.imageData) &&
+        /^data:image\/(?:webp|png|jpeg);base64,/i.test(row.imageData)));
+  };
+  rows[K.SYMPTOM_LOGS] = function (row) {
+    return nonempty(row.diseaseId) && nonempty(row.description) && time(row.recordedAt) &&
+      Number.isInteger(row.severity) && row.severity >= 1 && row.severity <= 10;
+  };
+  rows[K.DIET_LOGS] = function (row) {
+    return ['breakfast', 'lunch', 'dinner', 'snack'].indexOf(row.mealType) !== -1 &&
+      nonempty(row.content) && time(row.recordedAt) && optional(row.tabooTags, texts) &&
+      optional(row.note, text);
+  };
+  rows[K.SLEEP_LOGS] = function (row) {
+    return time(row.bedTime) && time(row.wakeTime) && row.sleepDate === row.bedTime.slice(0, 10) &&
+      number(row.durationMinutes) && Number.isInteger(row.rating) && row.rating >= 1 &&
+      row.rating <= 5 && optional(row.note, text);
+  };
+  rows[K.CHECKINS] = function (row) {
+    return day(row.date) && Array.isArray(row.items) && row.items.every(function (item) {
+      return isPlainObject(item) && nonempty(item.medicineId) && flag(item.taken);
+    });
+  };
+
+  var fieldsByKey = {};
+  fieldsByKey[K.GARDEN] = {
+    lastSettleDate: day, lastRecordDate: day, lastWaterDate: day, status: text,
+    growthPoints: number, water: number, wiltCount: number, waterCountToday: number, waterStreak: number
+  };
+  fieldsByKey[K.WALLET] = { date: day, balance: number, earnedToday: number, sources: texts };
+  fieldsByKey[K.SETTINGS] = { theme: text, sleepTargetHours: number, plantType: text };
+
+  function backupProblem(key, value) {
+    var check = rows[key];
+    if (check) {
+      var seen = new Set();
+      var bad = value.findIndex(function (row) {
+        if (!isPlainObject(row) || !nonempty(row.id) || !check(row)) return true;
+        var identity = key === K.CHECKINS ? row.date : row.id;
+        if (seen.has(identity)) return true;
+        seen.add(identity);
+        return false;
+      });
+      return bad < 0 ? '' : '第 ' + (bad + 1) + ' 条记录';
+    }
+    var fields = fieldsByKey[key] || {};
+    var badField = Object.keys(fields).find(function (field) {
+      return !optional(value[field], fields[field]);
+    });
+    return badField || '';
+  }
+
   function read(key) {
     var raw = readRaw(key);
     if (raw === null) {
@@ -200,8 +275,7 @@
   function restore(key, snap) {
     if (!snap) return false;
     if (snap.raw === null) {
-      remove(key);
-      return true;
+      return remove(key);
     }
     writeRaw(key, snap.raw);
     return true;
@@ -269,6 +343,7 @@
   C.storage = {
     KEYS: K,
     read: read,
+    backupProblem: backupProblem,
     write: write,
     remove: remove,
     snapshot: snapshot,

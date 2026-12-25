@@ -39,19 +39,43 @@
     ]);
   }
 
-  function emptyArt() {
-    return dom.svg('empty-state__art', '0 0 120 120',
-      '<path d="M60 104V58" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>' +
-      '<path d="M58 78C39 76 27 63 29 45c19-1 31 13 29 33Z" fill="var(--accent-soft)" stroke="currentColor"/>' +
-      '<path d="M61 62c19-2 30-15 28-32-18 0-30 13-28 32Z" fill="var(--accent-soft)" stroke="currentColor"/>' +
-      '<path d="M38 92h44l-4 14H42Z" fill="var(--apricot-100)" stroke="currentColor"/>');
+  /*
+   * 空状态插画：同一套线条语言（currentColor 描边 + 淡色块面），按页面气质挑一张。
+   * plant 用于记录类页面，pill 用于药品台账。
+   */
+  var emptyArtwork = {
+    plant: function () {
+      return dom.svg('empty-state__art', '0 0 120 120',
+        '<path d="M60 104V58" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>' +
+        '<path d="M58 78C39 76 27 63 29 45c19-1 31 13 29 33Z" fill="var(--accent-soft)" stroke="currentColor"/>' +
+        '<path d="M61 62c19-2 30-15 28-32-18 0-30 13-28 32Z" fill="var(--accent-soft)" stroke="currentColor"/>' +
+        '<path d="M38 92h44l-4 14H42Z" fill="var(--apricot-100)" stroke="currentColor"/>');
+    },
+    pill: function () {
+      return dom.svg('empty-state__art', '0 0 120 120',
+        '<g transform="rotate(-38 60 56)">' +
+          '<rect x="30" y="41" width="60" height="30" rx="15" fill="var(--accent-soft)" stroke="currentColor" stroke-width="2"/>' +
+          '<path d="M60 41v30" stroke="currentColor" stroke-width="2"/>' +
+          '<path d="M60 41h15a15 15 0 0 1 0 30H60Z" fill="var(--surface-solid)" stroke="currentColor" stroke-width="2"/>' +
+        '</g>' +
+        '<g transform="rotate(24 87 89)">' +
+          '<rect x="70" y="81" width="34" height="16" rx="8" fill="var(--accent-soft)" stroke="currentColor" stroke-width="2"/>' +
+          '<path d="M87 81v16" stroke="currentColor" stroke-width="2"/>' +
+        '</g>' +
+        '<circle cx="27" cy="95" r="6.5" fill="var(--apricot-100)" stroke="currentColor" stroke-width="2"/>');
+    }
+  };
+
+  function emptyArt(kind) {
+    var draw = emptyArtwork[kind] || emptyArtwork.plant;
+    return draw();
   }
 
   /* 整页空状态：标题 + 说明 + 一个主行动 */
   function emptyCard(options) {
     var opts = options || {};
     var body = dom.el('div', { class: 'empty-state' }, [
-      emptyArt(),
+      emptyArt(opts.art),
       dom.el('h3', { class: 'empty-state__title', text: opts.title || '这里还是空的' }),
       dom.el('p', { class: 'empty-state__desc', text: opts.desc || '' })
     ]);
@@ -246,6 +270,47 @@
     return api;
   }
 
+  /*
+   * 记录页两栏等高：把右侧栏贴合左侧表单卡片高度，多出的「最近记录」在卡内滚动。
+   * 窄屏单列时恢复自然高度，由整页滚动；监听随 DOM 离场自动解绑，避免重复注册。
+   */
+  var sideFitters = new WeakMap();
+  function fitSide(root) {
+    var layout = one(root, '.record-layout');
+    if (!layout) return;
+    var form = one(layout, '.record-form-card');
+    var side = one(layout, '.record-side');
+    if (!form || !side) return;
+
+    var prev = sideFitters.get(root);
+    if (prev) window.removeEventListener('resize', prev);
+
+    function sync() {
+      if (!side.isConnected) {
+        window.removeEventListener('resize', sync);
+        sideFitters.delete(root);
+        return;
+      }
+      if (window.innerWidth <= 820) {
+        side.style.height = '';
+        return;
+      }
+      /* 取表单高度与「摘要卡 + 间距 + 最近记录下限」的较大值：
+         表单够高时严格对齐，表单偏矮时（如睡眠页）侧栏自然略高，避免卡片溢出重叠 */
+      var formH = form.getBoundingClientRect().height;
+      var aside = one(side, '.record-aside');
+      var recent = one(side, '.record-recent');
+      var minRecent = recent ? (parseFloat(getComputedStyle(recent).minHeight) || 0) : 0;
+      var gap = parseFloat(getComputedStyle(side).rowGap) || 16;
+      var floor = (aside ? aside.getBoundingClientRect().height : 0) + gap + minRecent;
+      side.style.height = Math.ceil(Math.max(formH, floor)) + 'px';
+    }
+    sideFitters.set(root, sync);
+    sync();
+    window.addEventListener('resize', sync);
+    if (typeof requestAnimationFrame === 'function') requestAnimationFrame(sync);
+  }
+
   /* 离场清理：视图注册自己的收尾动作（如移除 resize 监听），由 C01 统一调用 */
   var leaveHandlers = {};
 
@@ -277,6 +342,7 @@
     bindCounters: bindCounters,
     recordRows: recordRows,
     metaText: metaText,
+    fitSide: fitSide,
     modal: modal
   };
 }(window));

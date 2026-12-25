@@ -53,7 +53,7 @@
     { key: 'disease', title: '慢性病管理', subtitle: '先有一份档案，记录才有归属', group: '台账', icon: 'i-folder' },
     { key: 'medicine', title: '药品台账', subtitle: '固定清单，每天打卡', group: '台账', icon: 'i-pill' },
     { key: 'history', title: '历史与趋势', subtitle: '回头看看，变化是慢慢发生的', group: '回顾', icon: 'i-clock', tab: true },
-    { key: 'settings', title: '设置', subtitle: '外观、目标与本地数据', group: '系统', icon: 'i-settings', tab: true },
+    { key: 'settings', title: '设置', subtitle: '调成自己习惯的样子', group: '系统', icon: 'i-settings', tab: true },
     { key: 'about', title: '关于', subtitle: '这是一个课程作品', group: '系统', icon: 'i-info' }
   ];
 

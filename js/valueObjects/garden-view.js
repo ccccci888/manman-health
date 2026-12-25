@@ -31,7 +31,8 @@
       waterCountToday: Math.min(3, Math.max(0, Math.round(input.waterCountToday))),
       waterLimit: 3,
       waterStreak: Math.min(3, Math.max(0, Math.round(input.waterStreak || 0))),
-      stageLabel: garden.STAGE_LABEL[input.stage] || garden.STAGE_LABEL.seed,
+      stageLabel: garden.stageLabelFor(input.plantType, input.stage),
+      doneLabel: garden.doneLabelFor(input.plantType),
       statusLabel: garden.STATUS_LABEL[input.condition] || garden.STATUS_LABEL.healthy,
       statusHint: garden.STATUS_HINT[input.condition] || garden.STATUS_HINT.healthy,
       /* 不可浇水时的原因，直接当作按钮的 title 与说明文案 */

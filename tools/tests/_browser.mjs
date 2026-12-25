@@ -13,7 +13,9 @@
  *   spawn(EDGE, ['--headless=new', ...]);
  */
 import fs from 'node:fs';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawn } from 'node:child_process';
+import os from 'node:os';
+import path from 'node:path';
 
 const CANDIDATES = {
   win32: [
@@ -114,6 +116,128 @@ export const BROWSER_NAME = /edge/i.test(EDGE)
  * 这里改成轮询，等不到就报超时，把「环境慢」和「页面确实坏了」区分开。
  */
 const sleepMs = (ms) => new Promise((r) => setTimeout(r, ms));
+
+/* 从浏览器自身的启动输出取临时端口，连接已打开的页面，避开首个 Page.navigate。 */
+export async function withBrowserPage(url, test) {
+  const temp = path.resolve(os.tmpdir());
+  const profile = fs.mkdtempSync(path.join(temp, 'chealth-cdp-'));
+  const edge = spawn(EDGE, [
+    '--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`,
+    '--no-first-run', '--no-default-browser-check', '--disable-gpu', url
+  ], { stdio: ['ignore', 'ignore', 'pipe'] });
+  const pending = new Map();
+  const errors = [];
+  let socket;
+  let nextId = 0;
+  let port;
+  let stderr = '';
+  let failure;
+
+  function disconnect(error) {
+    failure ??= error;
+    for (const [id, request] of pending) {
+      clearTimeout(request.timer);
+      request.reject(new Error(`${request.method}：${failure.message}`));
+      pending.delete(id);
+    }
+  }
+
+  edge.stderr.on('data', (chunk) => {
+    stderr = (stderr + chunk.toString()).slice(-8192);
+    port ??= stderr.match(/DevTools listening on ws:\/\/127\.0\.0\.1:(\d+)/)?.[1];
+  });
+  edge.once('error', disconnect);
+  const stopped = new Promise((resolve) => {
+    edge.once('close', (code, signal) => {
+      disconnect(new Error(`浏览器已退出（${signal ?? code}）`));
+      resolve();
+    });
+  });
+
+  try {
+    let endpoint;
+    const deadline = Date.now() + 25000;
+    while (!endpoint && Date.now() < deadline) {
+      if (failure) throw failure;
+      if (port) {
+        try {
+          const response = await fetch(`http://127.0.0.1:${port}/json/list`, {
+            signal: AbortSignal.timeout(750)
+          });
+          const pages = await response.json();
+          endpoint = pages.find((page) => page.type === 'page' &&
+            page.url.split('#', 1)[0] === url.split('#', 1)[0])?.webSocketDebuggerUrl;
+        } catch {
+          // DevTools 启动期间，端口可用和页面登记有先后。
+        }
+      }
+      if (!endpoint) await sleepMs(150);
+    }
+    if (!endpoint) throw new Error(`等待浏览器测试页超时（端口：${port ?? '未就绪'}）`);
+
+    socket = new WebSocket(endpoint);
+    await new Promise((resolve, reject) => {
+      const timer = setTimeout(() => reject(new Error('连接页面 DevTools 超时')), 5000);
+      socket.addEventListener('open', () => { clearTimeout(timer); resolve(); }, { once: true });
+      socket.addEventListener('error', () => {
+        clearTimeout(timer);
+        const error = new Error('页面 DevTools WebSocket 连接错误');
+        disconnect(error);
+        reject(error);
+      }, { once: true });
+      socket.addEventListener('close', () => {
+        clearTimeout(timer);
+        const error = new Error('页面 DevTools WebSocket 已关闭');
+        disconnect(error);
+        reject(error);
+      }, { once: true });
+    });
+
+    socket.addEventListener('message', ({ data }) => {
+      const message = JSON.parse(data);
+      const request = pending.get(message.id);
+      if (request) {
+        pending.delete(message.id);
+        clearTimeout(request.timer);
+        if (message.error) request.reject(new Error(`${request.method}：${message.error.message}`));
+        else request.resolve(message.result);
+      } else if (message.method === 'Runtime.exceptionThrown') {
+        const details = message.params.exceptionDetails;
+        errors.push(details.exception?.description || details.text);
+      } else if (message.method === 'Log.entryAdded' && message.params.entry.level === 'error') {
+        errors.push(message.params.entry.text);
+      }
+    });
+
+    function call(method, params = {}) {
+      if (failure) return Promise.reject(failure);
+      const id = ++nextId;
+      return new Promise((resolve, reject) => {
+        const timer = setTimeout(() => {
+          pending.delete(id);
+          reject(new Error(`DevTools 命令无响应：${method}（10 秒）`));
+        }, 10000);
+        pending.set(id, { method, timer, resolve, reject });
+        try {
+          socket.send(JSON.stringify({ id, method, params }));
+        } catch (err) {
+          disconnect(err);
+        }
+      });
+    }
+
+    return await test(call, errors);
+  } finally {
+    socket?.close();
+    edge.kill();
+    edge.stderr.destroy();
+    await stopped;
+    // 只清理本次 mkdtemp 创建的临时 profile。
+    if (path.dirname(profile) === temp && !fs.lstatSync(profile, { throwIfNoEntry: false })?.isSymbolicLink()) {
+      await fs.promises.rm(profile, { recursive: true, force: true, maxRetries: 4 }).catch(() => {});
+    }
+  }
+}
 
 export async function waitFor(call, expression, { timeoutMs = 20000, label = expression } = {}) {
   const deadline = Date.now() + timeoutMs;

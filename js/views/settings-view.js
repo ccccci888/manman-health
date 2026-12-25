@@ -13,6 +13,12 @@
   C.views = C.views || {};
 
   C.views.settings = function (root) {
+    var galleryApi = null;
+    /* 路由离开设置页时关掉可能还开着的形态图鉴，避免弹窗挂在 body 上残留 */
+    C.views.kit.onLeave('settings', function () {
+      if (galleryApi) galleryApi.close();
+      galleryApi = null;
+    });
     render();
 
     function settings() {
@@ -67,12 +73,10 @@
         render();
       });
 
-      return card('外观', '两套低饱和主题共用一套令牌，切换即时生效', [group], [
-        dom.el('p', { class: 'app-note', text: '正文对比度都保持在 4.5:1 以上；玻璃材质在低性能设备上会退化为实心雾面。' })
-      ]);
+      return card('外观', '', [group]);
     }
 
-    /* 植物品种：五个 48px 内联 SVG，只换形象，不动成长值、水分与枯萎次数 */
+    /* 植物品种：五个品种卡片，悬停/聚焦出现「看生长过程」按钮，点开看该品种的六个形态 */
     function plantCard(current) {
       var group = dom.el('div', {
         class: 'plant-picker',
@@ -93,10 +97,24 @@
           C.views.plantIcon ? C.views.plantIcon(key) : C.views.plantSprite(key, 'bloom', 'healthy', 'plant-picker__sprite'),
           dom.el('span', { class: 'plant-picker__label', text: label })
         ]);
-        group.appendChild(button);
+        /* 详情按钮与选择按钮是兄弟节点：button 里不能再嵌 button。
+           外层 cell 负责定位，悬停/键盘聚焦/触屏常显由 CSS 控制。 */
+        var detail = dom.el('button', {
+          class: 'plant-picker__detail',
+          type: 'button',
+          'aria-label': '查看' + label + '的生长过程',
+          'data-gallery': key
+        }, [dom.icon('i-info')]);
+        group.appendChild(dom.el('div', { class: 'plant-picker__cell' }, [button, detail]));
       });
 
       group.addEventListener('click', function (event) {
+        var detail = event.target.closest('[data-gallery]');
+        if (detail) {
+          event.stopPropagation();
+          openGallery(detail.getAttribute('data-gallery'));
+          return;
+        }
         var button = event.target.closest('[data-plant]');
         if (!button) return;
         var key = button.getAttribute('data-plant');
@@ -106,9 +124,46 @@
         render();
       });
 
-      return card('植物品种', '只改变形象，成长值、水分与枯萎次数都沿用', [group], [
-        dom.el('p', { class: 'app-note', text: '品种存在 chealth.settings 里，花园实体只记生长与水分，换品种不会重置进度。' })
+      return card('植物品种', '', [group], [
+        dom.el('p', { class: 'app-note', text: '换品种不会重置成长进度。点卡片右上角的小圆钮，能看它每个阶段的样子。' })
       ]);
+    }
+
+    /* 形态图鉴：按 seed → sprout → bud → bloom → sick → wilted 排六个形态，
+       前四个是健康生长阶段，后两个是整株异常态。全部走 plantSprite，
+       与花园同一套素材与画法，不会出现图鉴和花园对不上的情况。 */
+    function openGallery(key) {
+      if (galleryApi) galleryApi.close();
+      var plant = C.views.plant;
+      var label = C.constants.ENUMS.PLANT_LABEL[key] || key;
+      var grid = dom.el('div', { class: 'plant-gallery', 'data-gallery-type': key });
+
+      /* 阶段名按品种取：开花品种是花苞 / 盛开，观叶与多肉是长叶 / 繁茂 */
+      var stageLabelOf = function (stage) {
+        return C.entities.garden.stageLabelFor(key, stage);
+      };
+
+      var stages = plant.STAGES.map(function (stage) {
+        return { stage: stage, label: stageLabelOf(stage), condition: 'healthy' };
+      });
+      var conditions = ['sick', 'wilted'].map(function (condition) {
+        return { stage: 'bloom', label: plant.CONDITION_LABEL[condition], condition: condition };
+      });
+      stages.concat(conditions).forEach(function (item) {
+        grid.appendChild(dom.el('figure', { class: 'plant-gallery__item' }, [
+          plant.sprite(key, item.stage, item.condition, 'plant-gallery__sprite'),
+          dom.el('figcaption', { class: 'plant-gallery__caption', text: item.label })
+        ]));
+      });
+
+      galleryApi = C.views.kit.modal({
+        title: label + '的生长过程',
+        desc: stages.map(function (item) { return item.label; }).join(' → ') + '，也有生病和枯萎的样子。',
+        content: grid,
+        actions: [{ label: '知道了', variant: 'primary', onClick: function (api) { api.close(); } }],
+        onClose: function () { galleryApi = null; }
+      });
+      galleryApi.panel.classList.add('modal__panel--gallery');
     }
 
     function targetCard(current) {
@@ -163,7 +218,7 @@
       var row = dom.el('div', { class: 'app-field-row' }, [
         dom.el('div', { class: 'app-field-row__text' }, [
           dom.el('strong', { text: '每日目标睡眠' }),
-          dom.el('span', { text: '0.5–14 小时，步长 0.5；指数睡眠维度按这个值算差距' })
+          dom.el('span', { text: '每次调 0.5 小时' })
         ]),
         dom.el('div', { class: 'app-stepper' }, [minus, output, plus])
       ]);
@@ -173,11 +228,11 @@
         dom.el('span', { class: 'app-range-row__scale', text: '0.5 – 14' })
       ]);
 
-      return card('每日目标', '改动立即写入 chealth.settings', [row, sliders], [
+      return card('每日目标', '', [row, sliders], [
         dom.el('p', {
           class: 'app-note',
           id: 'sleep-target-hint',
-          text: '计分口径：与目标相差 1 分钟以内得 25 分，1 小时以内得 15 分，超过 1 小时得 5 分，当天没有睡眠记录得 0 分。'
+          text: '和目标差得越小，得分越高：1 分钟内 25 分，1 小时内 15 分，超过 1 小时 5 分；当天没记录得 0 分。'
         })
       ]);
     }
@@ -207,14 +262,14 @@
       importFile.addEventListener('change', onFilePicked);
       clearBtn.addEventListener('click', clearAll);
 
-      return card('数据与存储', '九个键都在本机，不上传、不埋点', [meter], [
+      return card('数据与存储', '', [meter], [
         dom.el('p', {
           class: 'app-note',
-          text: '已用 ' + C.storage.formatBytes(usage.bytes) + ' / 5 MB（' + (usage.ratio * 100).toFixed(2) + '%）。导出会下载一份可读的 JSON；导入会覆盖同名键并需二次确认；清空需要输入「删除」二次确认。'
+          text: '已用 ' + C.storage.formatBytes(usage.bytes) + '，上限 5 MB。导入会覆盖现有记录，会再确认一次；清空要输入「删除」。'
         }),
         dom.el('p', {
           class: 'app-note',
-          text: '记录存在这台设备的浏览器里：关掉浏览器、重启电脑都还在；清理浏览器数据、换浏览器或换设备就会没有。重要记录建议定期导出一份存到别处。'
+          text: '记录只在这台设备的浏览器里：关机重启都还在，但清理浏览器数据、换浏览器或换设备就没了。重要的记录建议导出留一份。'
         }),
         dom.el('div', { class: 'app-actions' }, [exportBtn, importBtn, clearBtn]),
         importFile
@@ -222,7 +277,7 @@
     }
 
     function summaryCard(current, usage) {
-      return card('当前配置', '与 chealth.settings 同步', [
+      return card('当前配置', '', [
         dom.el('dl', { class: 'app-kv' }, [
           kv('主题', C.constants.ENUMS.THEME_LABEL[current.theme] || current.theme),
           kv('目标睡眠', Number(current.sleepTargetHours).toFixed(1) + ' 小时'),
@@ -234,7 +289,6 @@
 
     function aboutCard() {
       return card('更多', '', [
-        dom.el('p', { class: 'app-note', text: '版本记录、免责声明与使用说明都在关于页。' }),
         dom.el('div', { class: 'app-actions' }, [
           dom.el('a', { class: 'btn btn--ghost', href: '#/about', text: '关于本应用' })
         ])
@@ -243,9 +297,7 @@
 
     /*
    * 导入（设计 8.6：覆盖同名键，二次确认）
-   * 三条防线：文件要能 JSON.parse、载荷要带 app === 'CHealth' 与 keys、
-   * 每个键的形态要与 KEY_META.kind 一致。任何一条不过就停下并说明原因，
-   * 不做「能塞进去就塞」的宽松解析。
+   * 核对应用标识和键形态，逐条检查通过形态检查的数据，再让用户确认覆盖。
    * 写入沿用 C.storage.write，因此 5 MB 软上限照旧生效；
    * 中途失败按逆序回滚，避免导入一半留在库里。
    */
@@ -279,13 +331,14 @@
 
   function applyBackup(payload, fileName) {
     if (!payload || typeof payload !== 'object' || payload.app !== 'CHealth' ||
-        !payload.keys || typeof payload.keys !== 'object') {
+        !payload.keys || typeof payload.keys !== 'object' || Array.isArray(payload.keys)) {
       C.ui.toast('这不是「慢慢健康」导出的备份文件', { danger: true });
       return;
     }
 
     var plan = [];
     var skipped = [];
+    var problems = [];
     C.constants.KEY_ORDER.forEach(function (key) {
       if (!Object.prototype.hasOwnProperty.call(payload.keys, key)) return;
       var value = payload.keys[key];
@@ -297,15 +350,22 @@
         skipped.push(meta.label);
         return;
       }
+      var problem = C.storage.backupProblem(key, value);
+      if (problem) problems.push(meta.label + '的' + problem);
       plan.push({ key: key, value: value });
     });
 
-    if (!plan.length) {
-      C.ui.toast('备份里没有可识别的数据', { danger: true });
+    if (problems.length) {
+      C.ui.toast('备份格式有误，本次未导入：' + problems.join('、'), { danger: true, duration: 6000 });
       return;
     }
 
-    var desc = '将写入 ' + plan.length + ' 个键，当前数据会被替换。';
+    if (!plan.length) {
+      C.ui.toast('备份里没有可导入的数据', { danger: true });
+      return;
+    }
+
+    var desc = '将导入 ' + plan.length + ' 项数据，现有内容会被替换。';
     if (skipped.length) desc += '格式不符已跳过：' + skipped.join('、') + '。';
     desc += '这个操作不能撤销，建议先导出当前数据。';
 
@@ -319,23 +379,36 @@
       .then(function (ok) {
         if (!ok) return;
 
-        var snaps = plan.map(function (item) { return C.storage.snapshot(item.key); });
+        var written = [];
         try {
           plan.forEach(function (item) {
+            if (item.key === C.constants.STORAGE_KEYS.SETTINGS) {
+              /* 接口与授权属于当前设备，只恢复备份里的普通偏好。 */
+              delete item.value.assistant;
+              var current = C.storage.read(item.key);
+              if (current.assistant) item.value.assistant = current.assistant;
+            }
+            var snapshot = C.storage.snapshot(item.key);
             C.storage.write(item.key, item.value);
+            written.push(snapshot);
           });
         } catch (err) {
-          for (var i = snaps.length - 1; i >= 0; i -= 1) {
-            C.storage.restore(snaps[i].key, snaps[i]);
+          var restored = true;
+          for (var i = written.length - 1; i >= 0; i -= 1) {
+            try {
+              if (!C.storage.restore(written[i].key, written[i])) restored = false;
+            } catch (restoreError) {
+              restored = false;
+            }
           }
-          C.ui.toast(err.message || '导入失败，已回滚到导入前的数据', { danger: true });
+          C.ui.toast(restored ? '导入失败，原有数据已保留' : '导入与回滚未能完成，请检查当前数据', { danger: true });
           return;
         }
 
         /* 备份里的主题可能与本机不同，导入后立刻应用，避免页面停在旧配色 */
         var next = settings();
         C.app.applyTheme(next.theme);
-        C.ui.toast('已导入 ' + plan.length + ' 个键' + (fileName ? '（' + fileName + '）' : ''));
+        C.ui.toast('已导入 ' + plan.length + ' 项数据' + (fileName ? '（' + fileName + '）' : ''));
         render();
       });
   }
@@ -345,6 +418,9 @@
       C.constants.KEY_ORDER.forEach(function (key) {
         data[key] = C.storage.read(key);
       });
+      /* 小医生的接口密钥是这台设备的凭证，不进备份文件 */
+      var settingsValue = data[C.constants.STORAGE_KEYS.SETTINGS];
+      if (settingsValue && settingsValue.assistant) delete settingsValue.assistant;
       var payload = {
         app: 'CHealth',
         version: '1.0.0',
@@ -367,7 +443,7 @@
       C.ui
         .confirm({
           title: '清空全部本地数据？',
-          desc: '九个键都会被删除，然后重新写入默认值。这个操作不能撤销，建议先导出备份。',
+          desc: '所有本地记录都会被清空，设置恢复默认。这个操作不能撤销，建议先导出备份。',
           confirmText: '清空',
           danger: true,
           requireText: '删除'
@@ -375,9 +451,10 @@
         .then(function (ok) {
           if (!ok) return;
           C.storage.resetAll();
+          if (C.views.assistantPanel) C.views.assistantPanel.resetSession();
           var next = settings();
           C.app.applyTheme(next.theme);
-          C.ui.toast('已清空，九个键回到默认值');
+          C.ui.toast('已清空，设置恢复默认');
           render();
         });
     }

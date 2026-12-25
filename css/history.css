@@ -16,7 +16,7 @@
 .history-hero__eyebrow {
   margin-bottom: 6px;
   color: var(--accent-strong);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 650;
   letter-spacing: .13em;
 }
@@ -31,14 +31,14 @@
 .history-hero p {
   margin: 0;
   color: var(--text-secondary);
-  font-size: 13px;
+  font-size: 15px;
 }
 
 .history-hero__note {
   flex: 0 0 auto;
   padding-bottom: 4px;
   color: var(--text-secondary);
-  font-size: 12px;
+  font-size: 14px;
 }
 
 /* 日期与类型筛选 */
@@ -64,13 +64,13 @@
 .history-filter__dates .field__control {
   min-height: var(--touch-target);
   padding: 8px 11px;
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .history-filter__dash {
   padding-bottom: 13px;
   color: var(--text-faint);
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .history-filter__types {
@@ -81,7 +81,7 @@
 .history-filter__label {
   display: block;
   margin-bottom: 6px;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
 }
 
@@ -94,7 +94,7 @@
 .history-filter__chips .chip {
   min-height: var(--touch-target);
   padding: 0 13px;
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .history-filter__actions {
@@ -111,7 +111,7 @@
   flex-basis: 100%;
   margin: -4px 0 0;
   color: var(--danger);
-  font-size: 12px;
+  font-size: 14px;
 }
 
 /* 趋势图 */
@@ -130,7 +130,7 @@
 
 .trend-card__title {
   margin: 0;
-  font-size: 17px;
+  font-size: 19px;
   font-weight: 650;
 }
 
@@ -138,7 +138,7 @@
   display: block;
   margin-top: 4px;
   color: var(--text-secondary);
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .trend-card__legend {
@@ -147,7 +147,7 @@
   gap: 16px;
   margin-top: var(--space-4);
   color: var(--text-secondary);
-  font-size: 11px;
+  font-size: 13px;
 }
 
 .trend-legend {
@@ -184,7 +184,7 @@
 .trend-chart text {
   fill: var(--text-faint);
   font-family: var(--font-sans);
-  font-size: 10px;
+  font-size: 13px;
 }
 
 .trend-chart__grid {
@@ -194,7 +194,7 @@
 
 .trend-chart__axis-title {
   fill: var(--text-secondary);
-  font-size: 10px;
+  font-size: 13px;
 }
 
 .trend-chart__line {
@@ -251,7 +251,7 @@
   background: var(--surface-solid);
   box-shadow: var(--shadow-float);
   color: var(--text-primary);
-  font-size: 12px;
+  font-size: 14px;
   pointer-events: none;
   transform: translateX(-50%);
 }
@@ -309,21 +309,21 @@
 .trend-summary__item span {
   display: block;
   color: var(--text-secondary);
-  font-size: 11px;
+  font-size: 13px;
 }
 
 .trend-summary__item strong {
   display: block;
   margin-top: 4px;
   font-family: var(--font-rounded);
-  font-size: 18px;
+  font-size: 20px;
   font-weight: 600;
 }
 
 .trend-card__accessible-summary {
   margin: 12px 0 0;
   color: var(--text-secondary);
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.6;
 }
 
@@ -343,13 +343,13 @@
 
 .history-list-section__head h2 {
   margin: 0;
-  font-size: 17px;
+  font-size: 19px;
   font-weight: 650;
 }
 
 .history-list-section__head span {
   color: var(--text-secondary);
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .history-groups {
@@ -396,13 +396,13 @@
 
 .history-group__date strong {
   font-family: var(--font-rounded);
-  font-size: 15px;
+  font-size: 17px;
   font-weight: 650;
 }
 
 .history-group__date span {
   color: var(--text-secondary);
-  font-size: 11px;
+  font-size: 13px;
 }
 
 .history-group__index {
@@ -414,13 +414,13 @@
   border-radius: var(--radius-pill);
   background: var(--accent-soft);
   color: var(--accent-strong);
-  font-size: 11px;
+  font-size: 13px;
   white-space: nowrap;
 }
 
 .history-group__index strong {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .history-group__index--low {
@@ -430,7 +430,7 @@
 
 .history-group__checkin {
   color: var(--text-secondary);
-  font-size: 12px;
+  font-size: 14px;
   white-space: nowrap;
 }
 
@@ -529,7 +529,7 @@
 .history-record__time {
   color: var(--text-secondary);
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 13px;
 }
 
 .history-record__content {
@@ -540,7 +540,7 @@
   display: block;
   overflow: hidden;
   margin-bottom: 3px;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 600;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -550,7 +550,7 @@
   display: block;
   overflow: hidden;
   color: var(--text-secondary);
-  font-size: 11px;
+  font-size: 13px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -560,7 +560,7 @@
   border-radius: var(--radius-pill);
   background: var(--surface-muted);
   color: var(--text-secondary);
-  font-size: 10px;
+  font-size: 12px;
   white-space: nowrap;
 }
 
@@ -588,7 +588,7 @@
 .history-edit .field__count {
   color: var(--text-faint);
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 13px;
   font-variant-numeric: tabular-nums;
 }
 
@@ -605,7 +605,7 @@
   display: flex;
   justify-content: space-between;
   gap: var(--space-4);
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .history-edit__summary-row span {
@@ -664,7 +664,7 @@
   }
 
   .history-hero h1 {
-    font-size: 27px;
+    font-size: 29px;
   }
 
   .history-hero__note {
@@ -692,7 +692,7 @@
 
   .history-filter__dates .field__control {
     padding: 8px;
-    font-size: 11px;
+    font-size: 13px;
   }
 
   .history-filter__types {
@@ -756,7 +756,7 @@
 
   /* SVG 按 1000 单位视口缩放，手机上提升单位字号以保持可读 */
   .trend-chart text {
-    font-size: 26px;
+    font-size: 28px;
   }
 
   /* 字号放大后轴标题会压到第一条刻度上；手机端隐藏，单位由上方图例说明 */
@@ -787,7 +787,7 @@
   }
 
   .trend-summary__item strong {
-    font-size: 15px;
+    font-size: 17px;
   }
 
   .trend-card__accessible-summary {
@@ -846,7 +846,7 @@
     grid-column: 2;
     grid-row: 2;
     margin-top: -12px;
-    font-size: 10px;
+    font-size: 12px;
   }
 
   .history-record__content {
@@ -873,7 +873,7 @@
 
 @media (max-width: 359px) {
   .history-filter__dates .field__control {
-    font-size: 10px;
+    font-size: 12px;
   }
 
   .trend-card__head .segmented__item {

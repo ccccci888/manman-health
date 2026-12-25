@@ -16,7 +16,7 @@
 .record-hero__eyebrow {
   margin-bottom: 7px;
   color: var(--accent-strong);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 650;
   letter-spacing: .13em;
 }
@@ -32,7 +32,7 @@
   max-width: 600px;
   margin: 0;
   color: var(--text-secondary);
-  font-size: 13px;
+  font-size: 15px;
 }
 
 .record-hero__date {
@@ -41,7 +41,7 @@
   border-radius: var(--radius-pill);
   background: var(--surface-soft);
   color: var(--text-secondary);
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .record-switch {
@@ -65,7 +65,7 @@
   border-radius: 14px;
   background: transparent;
   color: var(--text-secondary);
-  font-size: 13px;
+  font-size: 15px;
   cursor: pointer;
 }
 
@@ -135,14 +135,14 @@
 
 .record-form__head h2 {
   margin: 0 0 4px;
-  font-size: 18px;
+  font-size: 20px;
   font-weight: 650;
 }
 
 .record-form__head p {
   margin: 0;
   color: var(--text-secondary);
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .record-form__grid {
@@ -165,7 +165,7 @@
 .field__count {
   color: var(--text-faint);
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 13px;
   font-variant-numeric: tabular-nums;
 }
 
@@ -215,7 +215,7 @@
 .severity__value {
   color: var(--accent-strong);
   font-family: var(--font-rounded);
-  font-size: 29px;
+  font-size: 31px;
   font-weight: 600;
   line-height: 1;
 }
@@ -223,13 +223,13 @@
 .severity__value small {
   margin-left: 3px;
   color: var(--text-secondary);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 400;
 }
 
 .severity__label {
   color: var(--text-secondary);
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .severity__range {
@@ -245,7 +245,7 @@
   justify-content: space-between;
   margin-top: 3px;
   color: var(--text-secondary);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .taboo-note,
@@ -256,7 +256,7 @@
   margin: 0;
   padding: 11px 13px;
   border-radius: var(--radius-control);
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.6;
 }
 
@@ -334,7 +334,7 @@
 .rating__text {
   margin-left: 5px;
   color: var(--text-secondary);
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .record-form__footer {
@@ -351,7 +351,7 @@
   align-items: center;
   gap: 7px;
   color: var(--text-secondary);
-  font-size: 11px;
+  font-size: 13px;
 }
 
 .record-form__privacy .btn__icon {
@@ -367,40 +367,80 @@
 
 .record-side {
   display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
   gap: var(--space-4);
+  min-height: 0;
 }
 
 .record-aside {
+  align-self: start;
   overflow: hidden;
   padding: var(--space-5);
   border-radius: var(--radius-card-lg);
 }
 
+/* 最近记录卡随左侧表单等高，多出的高度在卡内滚动消化；
+   下限保证表单较矮时（如睡眠页）仍能显示至少一条记录，不被摘要卡挤没 */
+.record-recent {
+  display: flex;
+  min-height: 208px;
+  flex-direction: column;
+}
+
+.record-recent .app-card__head {
+  flex: 0 0 auto;
+}
+
+.record-recent .list {
+  flex: 1 1 auto;
+  min-height: 0;
+  align-content: start;
+  grid-auto-rows: max-content;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--sage-300) transparent;
+  padding: 0 4px 0 0;
+}
+
+.record-recent .list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.record-recent .list::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: var(--sage-300);
+}
+
+.record-recent .list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
 .record-aside__eyebrow {
   margin-bottom: 6px;
   color: var(--accent-strong);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 650;
   letter-spacing: .11em;
 }
 
 .record-aside h2 {
   margin-bottom: 6px;
-  font-size: 16px;
+  font-size: 18px;
   font-weight: 650;
 }
 
 .record-aside__desc {
-  margin-bottom: var(--space-5);
+  margin-bottom: var(--space-4);
   color: var(--text-secondary);
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .record-aside__art {
   position: relative;
   display: grid;
   min-height: 136px;
-  margin-bottom: var(--space-5);
+  margin-bottom: var(--space-4);
   place-items: center;
   overflow: hidden;
   border-radius: var(--radius-card);
@@ -450,7 +490,7 @@
   align-items: flex-start;
   justify-content: space-between;
   gap: 14px;
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .record-summary__row span {
@@ -472,14 +512,14 @@
 .record-summary__duration strong {
   display: block;
   font-family: var(--font-rounded);
-  font-size: 36px;
+  font-size: 38px;
   font-weight: 550;
   line-height: 1.2;
 }
 
 .record-summary__duration span {
   color: var(--text-secondary);
-  font-size: 11px;
+  font-size: 13px;
 }
 
 /* 时长不合理时，原因写在这行：允许折行、用暖色，别再套浅灰让它看起来像备注 */
@@ -488,7 +528,7 @@
   max-width: 210px;
   margin: 0 auto;
   color: var(--warm-ink);
-  font-size: 11.5px;
+  font-size: 13.5px;
   font-weight: 600;
   line-height: 1.55;
   overflow-wrap: anywhere;
@@ -499,7 +539,7 @@
   padding-top: var(--space-4);
   border-top: 1px solid var(--border-soft);
   color: var(--text-secondary);
-  font-size: 11px;
+  font-size: 13px;
 }
 
 .meal-rhythm {
@@ -514,7 +554,7 @@
   border-radius: 12px;
   background: var(--surface-soft);
   color: var(--text-secondary);
-  font-size: 11px;
+  font-size: 13px;
   text-align: center;
 }
 
@@ -547,6 +587,7 @@
 
   .record-side {
     grid-template-columns: 1fr;
+    grid-template-rows: auto auto;
   }
 
   .record-aside {
@@ -582,7 +623,7 @@
   }
 
   .record-hero h1 {
-    font-size: 27px;
+    font-size: 29px;
   }
 
   .record-hero__date {
@@ -593,7 +634,7 @@
   .record-switch__item {
     gap: 6px;
     padding: 0 8px;
-    font-size: 12px;
+    font-size: 14px;
   }
 
   .record-form-card {
@@ -616,7 +657,7 @@
   .record-form .segmented__item {
     min-height: var(--touch-target);
     padding: 0 5px;
-    font-size: 12px;
+    font-size: 14px;
   }
 
   .rating {
@@ -676,15 +717,15 @@
  * 底色仍沿用 --warm-soft / --lavender-100 的柔光，插画透明背景正好落在上面。
  */
 .record-aside__art--art {
-  min-height: 172px;
-  padding: 10px 10px 4px;
+  min-height: 132px;
+  padding: 8px 10px 2px;
 }
 
 .record-aside__img {
   display: block;
   width: 100%;
   max-width: 260px;
-  height: 158px;
+  height: 120px;
   object-fit: contain;
   object-position: center bottom;
 }
@@ -716,7 +757,7 @@
   border-radius: var(--radius-pill);
   background: var(--surface-solid);
   color: var(--warm-ink);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   line-height: 13px;
@@ -731,6 +772,6 @@
 .record-aside__mode {
   margin: 0 0 var(--space-3);
   color: var(--text-secondary);
-  font-size: 11.5px;
+  font-size: 13.5px;
   letter-spacing: 0.03em;
 }

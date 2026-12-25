@@ -11,6 +11,8 @@
 # 课程交付物：含姓名、学号、指导教师。公开前需先脱敏，脱敏后可删掉这两条
 /docs/08-course-report*.md
 *.docx
+/docs/_paper-preview.pdf
+/tools/_build_paper_docx.py
 
 # 课程方下发的作业说明，不属于本项目内容
 /Coding Agent项目作业介绍.pdf
@@ -26,6 +28,9 @@
 /tools/_build_docx.py
 /tools/_sec53.md
 
+# 快捷方式是绝对路径的二进制，换机器就失效，不随仓库走
+*.lnk
+
 # 编辑器、系统与工具残留
 .DS_Store
 Thumbs.db
@@ -35,3 +40,4 @@ Thumbs.db
 
 # 依赖与缓存（当前项目零依赖，留位防止将来误提交）
 node_modules/
+__pycache__/

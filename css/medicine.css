@@ -57,7 +57,7 @@
   background: transparent;
   color: var(--text-primary);
   font-family: inherit;
-  font-size: 14px;
+  font-size: 16px;
   outline: none;
   -webkit-appearance: none;
   appearance: none;
@@ -124,14 +124,14 @@
   gap: 4px 10px;
   margin: 2px 6px 8px;
   color: var(--text-secondary);
-  font-size: 11px;
+  font-size: 13px;
 }
 
 .medicine-candidates__empty {
   margin: 0;
   padding: 10px 8px 12px;
   color: var(--text-secondary);
-  font-size: 12.5px;
+  font-size: 14.5px;
   line-height: 1.65;
 }
 
@@ -156,13 +156,13 @@
 }
 
 .medicine-candidate__name {
-  font-size: 13.5px;
+  font-size: 15.5px;
   font-weight: 600;
 }
 
 .medicine-candidate__meta {
   color: var(--text-secondary);
-  font-size: 11.5px;
+  font-size: 13.5px;
   line-height: 1.5;
 }
 
@@ -171,7 +171,7 @@
 .checkin-dates .segmented__item {
   min-height: var(--touch-target);
   padding: 0 14px;
-  font-size: 12.5px;
+  font-size: 14.5px;
 }
 
 .checkin-body {
@@ -251,14 +251,14 @@
 }
 
 .checkin-row__text strong {
-  font-size: 13.5px;
+  font-size: 15.5px;
   font-weight: 600;
   overflow-wrap: anywhere;
 }
 
 .checkin-row__text span {
   color: var(--text-secondary);
-  font-size: 11.5px;
+  font-size: 13.5px;
 }
 
 .checkin-actions {
@@ -281,7 +281,7 @@
   min-width: 46px;
   color: var(--accent-strong);
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: 15px;
   text-align: right;
 }
 
@@ -337,7 +337,7 @@
   display: -webkit-box;
   overflow: hidden;
   margin: 0 0 4px;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 650;
   line-height: 1.4;
   overflow-wrap: anywhere;
@@ -347,14 +347,14 @@
 
 .medicine-card__dosage {
   margin: 0;
-  font-size: 12.5px;
+  font-size: 14.5px;
   font-weight: 600;
 }
 
 .medicine-card__meta {
   margin: 3px 0 0;
   color: var(--text-secondary);
-  font-size: 11.5px;
+  font-size: 13.5px;
   line-height: 1.5;
 }
 
@@ -385,7 +385,7 @@
 }
 
 .medicine-archived__name {
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 600;
 }
 
@@ -393,7 +393,7 @@
   flex: 1;
   min-width: 120px;
   color: var(--text-secondary);
-  font-size: 11.5px;
+  font-size: 13.5px;
 }
 
 /* ---------- 图片上传 ---------- */
@@ -452,7 +452,7 @@
 
 .medicine-uploader__size {
   color: var(--text-secondary);
-  font-size: 11.5px;
+  font-size: 13.5px;
   line-height: 1.5;
 }
 
@@ -533,7 +533,7 @@
   flex: 0 0 96px;
   text-align: center;
   font-variant-numeric: tabular-nums;
-  font-size: 15px;
+  font-size: 17px;
   font-weight: 600;
 }
 
@@ -557,7 +557,7 @@
   border-radius: var(--radius-pill);
   background: var(--surface-solid);
   color: var(--text-primary);
-  font-size: 18px;
+  font-size: 20px;
   line-height: 1;
   cursor: pointer;
   transition:/n    background var(--duration-fast) var(--ease-gentle),
@@ -577,13 +577,13 @@
   flex: 0 0 72px;
   text-align: center;
   font-variant-numeric: tabular-nums;
-  font-size: 15px;
+  font-size: 17px;
   font-weight: 600;
 }
 
 .stepper__suffix {
   color: var(--text-secondary);
-  font-size: 12.5px;
+  font-size: 14.5px;
 }
 
 /* 实时预览句：把选好的东西拼成一句人话，减少「填完不知道写了什么」 */
@@ -593,7 +593,7 @@
   border-radius: var(--radius-control);
   background: var(--accent-faint);
   color: var(--accent-strong);
-  font-size: 12.5px;
+  font-size: 14.5px;
   line-height: 1.6;
 }
 

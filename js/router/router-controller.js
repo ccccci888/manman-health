@@ -60,7 +60,12 @@
     if (subtitle) subtitle.textContent = meta.subtitle;
     if (mobileTitle) mobileTitle.textContent = meta.title;
     if (date) date.textContent = C.utils.date.formatCN(new Date());
-    document.title = meta.title + ' · 慢慢健康';
+    /* 小窗的标题要短：桌宠按「小窗」这个标记认窗口，也别让任务栏像一张网页。
+       标记要等页面画出来之后才带（见 main.js 的 markPanelReady）：桌宠一见标记
+       就把窗口露出来，标题早一步，用户就先看到一块空白。 */
+    document.title = (C.app && C.app.panelMode && C.app.panelReady)
+      ? C.app.panelTitle
+      : meta.title + ' · 慢慢健康';
   }
 
   function announce(meta) {

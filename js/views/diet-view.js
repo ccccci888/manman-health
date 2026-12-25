@@ -53,6 +53,7 @@
       if (editingLog) fillForm(editingLog);
       else mealTouched = false;
       refreshSummary();
+      kit.fitSide(root);
     }
 
     function briefBar() {
@@ -155,7 +156,7 @@
       var note = kit.one(form, '[data-taboo-note]');
       var tags = C.controllers.disease.tabooUnion();
       if (!tags.length) {
-        note.textContent = '还没有忌口标签。添加慢病并填上忌口后，这里就能勾选。';
+        note.textContent = '还没有忌口标签，可在慢病档案里添加。';
         note.classList.add('taboo-note--empty');
         return;
       }
@@ -389,7 +390,7 @@
               dom.el('h3', { class: 'app-card__title', text: '最近记录' }),
               dom.el('span', {
                 class: 'app-card__sub',
-                text: recent.length ? '按时间倒序，点编辑可以改这一条' : '第一条记录会出现在这里'
+                text: recent.length ? '按时间倒序，点编辑可以改这一条' : ''
               })
             ])
           ]),

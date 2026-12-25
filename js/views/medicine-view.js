@@ -39,8 +39,9 @@
         wrap.appendChild(grid);
       } else {
         var empty = kit.emptyCard({
+          art: 'pill',
           title: '还没有在服药品',
-          desc: '搜索药品库，或手动录入第一种。台账为空时，打卡面板不会生成记录。'
+          desc: '搜索药品库，或手动录入第一种。'
         });
         var addFirst = dom.el('button', { class: 'btn btn--primary', type: 'button', text: '手动添加第一种' });
         addFirst.addEventListener('click', function () { openForm(null); });

@@ -11,6 +11,17 @@
   var ENUMS = C.constants.ENUMS;
   var LIMITS = C.constants.LIMITS;
 
+  /* 小医生的接口配置随偏好一起存。导出备份时会被剔除，见 settings-view 的 exportAll */
+  function normalizeAssistant(raw) {
+    var source = raw && typeof raw === 'object' ? raw : {};
+    return {
+      baseUrl: String(source.baseUrl || '').trim().slice(0, 300),
+      apiKey: String(source.apiKey || '').trim().slice(0, 400),
+      model: String(source.model || '').trim().slice(0, 80),
+      remoteConsent: source.remoteConsent === true
+    };
+  }
+
   function normalize(raw) {
     var source = raw && typeof raw === 'object' ? raw : {};
     var theme = ENUMS.THEME.indexOf(source.theme) >= 0 ? source.theme : 'green';
@@ -18,7 +29,12 @@
     var target = Number(source.sleepTargetHours);
     if (!isFinite(target)) target = 7;
     target = Math.min(LIMITS.SLEEP_TARGET_MAX, Math.max(LIMITS.SLEEP_TARGET_MIN, Math.round(target * 2) / 2));
-    return { theme: theme, sleepTargetHours: target, plantType: plant };
+    return {
+      theme: theme,
+      sleepTargetHours: target,
+      plantType: plant,
+      assistant: normalizeAssistant(source.assistant)
+    };
   }
 
   function get() {

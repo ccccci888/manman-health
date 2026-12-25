@@ -50,7 +50,7 @@
 
 .shell__brand-text {
   font-family: var(--font-rounded);
-  font-size: 18px;
+  font-size: 20px;
   font-weight: 650;
   letter-spacing: 0.02em;
 }
@@ -74,7 +74,7 @@
   display: block;
   margin: 0 12px var(--space-2);
   color: var(--text-faint);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.12em;
 }
@@ -89,7 +89,7 @@
   padding: 0 13px;
   border-radius: var(--radius-control);
   color: var(--text-secondary);
-  font-size: 14px;
+  font-size: 16px;
   text-decoration: none;
   transition:
     background-color var(--duration-fast) var(--ease-gentle),
@@ -126,7 +126,7 @@
   padding: var(--space-4) 10px 0;
   border-top: 1px solid var(--border-soft);
   color: var(--text-secondary);
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .shell__local-dot {
@@ -167,7 +167,7 @@
 
 .shell__topbar-title {
   margin: 0;
-  font-size: 16px;
+  font-size: 18px;
   font-weight: 650;
   letter-spacing: 0.01em;
 }
@@ -176,7 +176,7 @@
   display: block;
   margin-top: 1px;
   color: var(--text-secondary);
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .shell__topbar-actions {
@@ -190,7 +190,7 @@
   align-items: center;
   gap: 7px;
   color: var(--text-secondary);
-  font-size: 12px;
+  font-size: 14px;
   white-space: nowrap;
 }
 
@@ -201,7 +201,7 @@
   border-radius: var(--radius-pill);
   background: var(--surface-soft);
   color: var(--accent-strong);
-  font-size: 12px;
+  font-size: 14px;
   cursor: pointer;
 }
 
@@ -215,7 +215,7 @@
 }
 
 .shell__tabbar-label {
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1;
 }
 
@@ -279,14 +279,14 @@
 
 .shell-sheet__title {
   margin-bottom: 4px;
-  font-size: 20px;
+  font-size: 22px;
   font-weight: 650;
 }
 
 .shell-sheet__desc {
   margin-bottom: var(--space-5);
   color: var(--text-secondary);
-  font-size: 13px;
+  font-size: 15px;
 }
 
 .shell-sheet__actions {
@@ -306,7 +306,7 @@
   border-radius: var(--radius-card);
   background: var(--accent-faint);
   color: var(--accent-strong);
-  font-size: 13px;
+  font-size: 15px;
   cursor: pointer;
 }
 
@@ -363,7 +363,7 @@
     background: var(--surface-solid);
     box-shadow: var(--shadow-rest);
     color: var(--text-primary);
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 400;
     opacity: 0;
     pointer-events: none;
@@ -435,7 +435,7 @@
   }
 
   .shell__mobile-topbar .shell__brand-text {
-    font-size: 16px;
+    font-size: 18px;
   }
 
   .shell__tabbar {
@@ -507,4 +507,131 @@
   .shell-sheet {
     display: none !important;
   }
+}
+
+/*
+ * 桌宠小窗：index.html?panel=1。
+ * 窗口由桌宠裁掉了标题栏，页面自己顶上一条细栏（名字 + 关闭），
+ * 侧栏与两层页头都不再出现，内容直接从小标题开始。
+ */
+.is-panel .shell__sidebar,
+.is-panel .shell__topbar,
+.is-panel .shell__mobile-topbar {
+  display: none;
+}
+
+/* 窗口四角是圆角，内容离边框留出一圈呼吸位：上 14、左右 16、下 12
+   （下面再让出悬浮导航条的 70 + 9 + 7） */
+.is-panel .shell__main {
+  padding: 52px 16px calc(98px + env(safe-area-inset-bottom));
+}
+
+/* 小窗里滚动条收细一点，别像浏览器 */
+.is-panel ::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+.is-panel ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.is-panel ::-webkit-scrollbar-thumb {
+  border-radius: var(--radius-pill);
+  background: rgba(120, 132, 122, 0.26);
+}
+
+.is-panel ::-webkit-scrollbar-thumb:hover {
+  background: rgba(120, 132, 122, 0.42);
+}
+
+.is-panel .view__eyebrow,
+.is-panel .view__desc {
+  display: none;
+}
+
+.is-panel .view__head {
+  margin-bottom: var(--space-3);
+}
+
+.is-panel .view__title {
+  font-size: 21px;
+}
+
+/* 桌宠本身就是小医生，小窗里不再放一个入口 */
+.is-panel .assistant-fab {
+  display: none;
+}
+
+/* 悬浮导航条和内容左右对齐，别比卡片伸得更外 */
+.is-panel .shell__tabbar {
+  right: 16px;
+  left: 16px;
+}
+
+/* 小窗第一次画出来时内容淡进来。浏览器把窗口露出来的头一帧往往只有底色，
+   内容直接「啪」地弹出会像闪了一下；淡进来读起来就是小窗在打开。 */
+.is-panel .shell {
+  animation: panel-open var(--duration-normal) var(--ease-gentle) both;
+}
+
+@keyframes panel-open {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .is-panel .shell {
+    animation: none;
+  }
+}
+
+.panel-bar {
+  position: fixed;
+  z-index: var(--z-sticky);
+  top: 0;
+  right: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  height: 38px;
+  padding: 0 8px 0 16px;
+  background: var(--surface-solid);
+  box-shadow: 0 1px 0 rgba(120, 132, 122, 0.14);
+}
+
+.panel-bar__title {
+  font-family: var(--font-rounded);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--text-faint);
+}
+
+.panel-bar__close {
+  display: inline-flex;
+  width: var(--touch-target);
+  height: var(--touch-target);
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 17px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.panel-bar__close:hover,
+.panel-bar__close:focus-visible {
+  background: var(--surface-muted);
+  color: var(--text-primary);
 }

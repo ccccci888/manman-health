@@ -99,8 +99,10 @@ svg {
 
 @media (max-width: 767px) {
   :root {
-    --fs-h2: 20px;
-    --fs-h3: 16px;
+    /* 手机上标题按 26px 收：30px 会让「晚上好，今天也慢慢来」折成两行 */
+    --fs-h1: 26px;
+    --fs-h2: 22px;
+    --fs-h3: 18px;
   }
 
   body::before {

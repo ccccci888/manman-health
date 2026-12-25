@@ -45,7 +45,7 @@
 .disease-card__name {
   margin: 0;
   font-family: var(--font-rounded);
-  font-size: 17px;
+  font-size: 19px;
   font-weight: 600;
   letter-spacing: .01em;
   overflow-wrap: anywhere;
@@ -53,7 +53,7 @@
 
 .disease-card__meta {
   color: var(--text-secondary);
-  font-size: 11.5px;
+  font-size: 13.5px;
   white-space: nowrap;
 }
 
@@ -67,7 +67,7 @@
 
 .disease-card__no-tags {
   color: var(--text-secondary);
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .disease-card__actions {
@@ -104,7 +104,7 @@
   border: 0;
   background: transparent;
   color: var(--text-secondary);
-  font-size: 12.5px;
+  font-size: 14.5px;
   cursor: pointer;
 }
 

@@ -192,11 +192,33 @@ await run(`(function(){
       }
       return out.slice(0, 12);
     },
-    /* 触控目标：宽度或高度不足 44px 的可点元素 */
+    /* 触控目标：宽度或高度不足 44px 的可点元素。
+       图标按钮按约定用 ::after 把热区补到 44px（视觉仍是小圆钮），
+       这里按真实命中区算：伪元素撑开的范围要能在四边中点取到该按钮才算数。 */
     touch: function () {
       var sel = 'button, [role="button"], a[href], input:not([type="hidden"]), select, textarea, .chip, .segmented__item, .tab';
       var all = document.querySelectorAll(sel);
       var out = [];
+
+      function hitBox(el, r) {
+        var cs = getComputedStyle(el, '::after');
+        if (!cs || cs.content === 'none' || cs.position !== 'absolute') return r;
+        var top = parseFloat(cs.top), right = parseFloat(cs.right);
+        var bottom = parseFloat(cs.bottom), left = parseFloat(cs.left);
+        if (isNaN(top) || isNaN(right) || isNaN(bottom) || isNaN(left)) return r;
+        var box = { left: r.left + left, right: r.right - right, top: r.top + top, bottom: r.bottom - bottom };
+        var midX = (box.left + box.right) / 2, midY = (box.top + box.bottom) / 2;
+        var probe = [
+          [midX, box.top + 1], [midX, box.bottom - 1],
+          [box.left + 1, midY], [box.right - 1, midY]
+        ];
+        var real = probe.every(function (p) {
+          var hit = document.elementFromPoint(p[0], p[1]);
+          return hit === el || el.contains(hit);
+        });
+        return real ? box : r;
+      }
+
       for (var i = 0; i < all.length; i += 1) {
         var el = all[i];
         if (!visible(el)) continue;
@@ -205,7 +227,9 @@ await run(`(function(){
         if (isInline) continue;
         var r = el.getBoundingClientRect();
         if (r.width === 0 || r.height === 0) continue;
-        var w = Math.round(r.width), h = Math.round(r.height);
+        if (r.width >= 44 && r.height >= 44) continue;
+        var hot = hitBox(el, r);
+        var w = Math.round(hot.right - hot.left), h = Math.round(hot.bottom - hot.top);
         if (w >= 44 && h >= 44) continue;
         out.push(pathOf(el) + ' ' + w + 'x' + h);
       }

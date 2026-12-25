@@ -11,6 +11,8 @@
  *   2. 合法备份 + 用户取消    → 不写入
  *   3. 合法备份 + 确认        → 九个键被覆盖，数量与备份一致
  *   4. 部分键形态不符         → 只导入形态正确的键，其余跳过并说明
+ *   5. 记录损坏或写入中断     → 保留原库，报告位置或回滚结果
+ *   6. 接口配置留在当前设备，旧睡眠记录继续按「待核对」显示
  */
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
@@ -227,6 +229,47 @@ await clickConfirm();
 const shaped = await run(FINGERPRINT);
 check('形态正确的键已写入', shaped['chealth.diseases'], 1);
 check('形态不符的键保持原值', shaped['chealth.dietLogs'], demo.keys['chealth.dietLogs'].length);
+
+function makeBackup(file, keys) {
+  const target = path.join(TMP, file);
+  fs.writeFileSync(target, JSON.stringify({ app: 'CHealth', keys }), 'utf8');
+  return target;
+}
+
+const savedData = `JSON.stringify(CHealth.constants.KEY_ORDER.map(key=>localStorage.getItem(key)))`;
+const original = await run(savedData);
+const brokenRows = makeBackup('bad-rows.json', {
+  'chealth.diseases': [],
+  'chealth.dietLogs': [demo.keys['chealth.dietLogs'][0], null],
+  'chealth.medicationCheckins': [{ id: 'bad', date: '2026-10-01', items: [null] }]
+});
+await pickFile(brokenRows);
+check('坏记录提示数据类型及条目位置', /饮食记录的第 2 条记录.*服药打卡的第 1 条记录/.test(await run(LAST_TOAST)), true);
+check('坏记录不进入覆盖确认', await run(`document.querySelectorAll('.modal').length`), 0);
+check('坏记录整份备份不写入', (await run(savedData)) === original, true);
+
+await run(`window.__write = CHealth.storage.write;
+  CHealth.storage.write = function(key, value){
+    if(key === CHealth.constants.STORAGE_KEYS.MEDICINES) throw new Error('模拟第二键写入失败');
+    return window.__write(key, value);
+  }; true;`);
+await pickFile(DEMO);
+await clickConfirm();
+await run(`CHealth.storage.write = window.__write; true;`);
+check('中途失败提示原有数据已保留', /原有数据已保留/.test(await run(LAST_TOAST)), true);
+check('中途失败恢复已写入的键', (await run(savedData)) === original, true);
+
+await run(`CHealth.controllers.settings.save({assistant:{baseUrl:'https://local.example.invalid/v1',apiKey:'fake-local-key',remoteConsent:true}}); true;`);
+const legacySleep = { ...demo.keys['chealth.sleepLogs'][0], durationMinutes: 1900 };
+const legacy = makeBackup('legacy.json', {
+  'chealth.settings': { theme: 'blue', plantType: 'mint', sleepTargetHours: 8,
+    assistant: { baseUrl: 'https://backup.example.invalid/v1', apiKey: 'fake-imported-key', remoteConsent: true } },
+  'chealth.sleepLogs': [legacySleep]
+});
+await pickFile(legacy);
+await clickConfirm();
+check('备份偏好正常恢复并保留本机接口授权', await run(`(function(){var s=CHealth.controllers.settings.get(); return [s.theme,s.assistant.baseUrl,s.assistant.apiKey,s.assistant.remoteConsent];})()`), ['blue', 'https://local.example.invalid/v1', 'fake-local-key', true]);
+check('旧版超限睡眠仍可导入和核对', await run(`CHealth.controllers.sleep.durationText(CHealth.controllers.sleep.list()[0])`), '时长待核对');
 
 console.log(results.join('\n'));
 console.log('---');

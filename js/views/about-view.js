@@ -15,7 +15,7 @@
 
     var hero = dom.el('section', { class: 'app-hero glass glass--card' }, [
       dom.el('div', {}, [
-        dom.el('p', { class: 'view__eyebrow', text: 'ABOUT · V1.0.0' }),
+        dom.el('p', { class: 'view__eyebrow', text: 'ABOUT' }),
         dom.el('h2', { class: 'app-hero__greeting', text: '慢慢健康' }),
         dom.el('p', {
           class: 'app-hero__line',
@@ -23,7 +23,7 @@
         }),
         dom.el('p', {
           class: 'app-hero__line',
-          style: 'margin-top:10px;font-size:12.5px',
+          style: 'margin-top:10px;font-size:14.5px',
           text: '纯前端 · 本地存储 · 离线可用 · 无需账号'
         })
       ]),
@@ -44,7 +44,7 @@
       dom.el('div', { class: 'about-values' }, [
         value('安静记录，长期陪伴', '界面低饱和、动效克制，不制造紧迫感。'),
         value('先看趋势，再谈改变', '指数只做参考，不做诊断，也不替代医嘱。'),
-        value('数据只属于你', '没有账号、没有上传、没有埋点，清空即消失。')
+        value('默认本地保存', '无需账号，默认离线。开启远程问答后，健康摘要与近期会话会发送到你配置的服务。')
       ])
     ]);
 
@@ -75,9 +75,9 @@
         ])
       ]),
       dom.el('dl', { class: 'app-kv' }, [
+        kv('版本', 'v1.0.0'),
         kv('运行方式', '双击 HTML 即可使用，也可部署为纯静态站点'),
-        kv('技术栈', 'HTML + CSS + 原生 JavaScript'),
-        kv('数据存储', '浏览器本地存储，九个键，清空即消失'),
+        kv('数据存储', '日志存于当前浏览器，可在设置中备份或清空')
       ])
     ]);
 
@@ -97,40 +97,10 @@
       ])
     ]);
 
-    var a11y = dom.el('section', { class: 'app-card glass glass--card' }, [
-      dom.el('div', { class: 'app-card__head' }, [
-        dom.el('div', {}, [
-          dom.el('h3', { class: 'app-card__title', text: '无障碍' }),
-          dom.el('span', { class: 'app-card__sub', text: '键盘、读屏与低动效偏好' })
-        ])
-      ]),
-      dom.el('p', {
-        class: 'app-note',
-        text: '所有交互都可用键盘完成：Tab 顺序与视觉一致，弹窗内焦点循环、Esc 关闭、关闭后焦点回到触发处；Toast 通过 aria-live 播报；开启“减少动态效果”后，过渡会压到最短。'
-      })
-    ]);
-
-    var changelog = dom.el('section', { class: 'app-card glass glass--card' }, [
-      dom.el('div', { class: 'app-card__head' }, [
-        dom.el('div', {}, [
-          dom.el('h3', { class: 'app-card__title', text: '版本记录' }),
-          dom.el('span', { class: 'app-card__sub', text: '按迭代推进' })
-        ])
-      ]),
-      dom.el('dl', { class: 'app-kv' }, [
-        kv('v1.2 · 2026-11', '症状页加入记录症状插画，保存后右侧即时同步'),
-        kv('v1.1 · 2026-11', '健康花园接入插画、用药用量改为选择式、饮食与睡眠页加入陪伴形象'),
-        kv('v1.0 · 2026-11', '九个页面全部接真实数据，支持导出、导入与清空'),
-        kv('v0.9 · 2026-10', '首页、记录、历史、花园与设置的视觉定稿')
-      ]),
-      /* 页面打开的是哪一版，一眼能看出来——比「怎么还是老样子」好排查 */
-      dom.el('p', { class: 'app-note', text: '当前构建：' + buildLabel() })
-    ]);
-
     root.appendChild(hero);
     root.appendChild(dom.el('div', { style: 'margin-top:16px' }, [values]));
     root.appendChild(dom.el('div', { class: 'app-grid', style: 'margin-top:16px' }, [features, meta]));
-    root.appendChild(dom.el('div', { class: 'app-grid', style: 'margin-top:16px' }, [legal, dom.el('div', { class: 'app-stack' }, [a11y, changelog])]));
+    root.appendChild(dom.el('div', { style: 'margin-top:16px' }, [legal]));
 
     function value(title, desc) {
       return dom.el('div', { class: 'about-value' }, [
@@ -141,7 +111,7 @@
 
     function feature(name, desc) {
       return dom.el('li', { class: 'app-key' }, [
-        dom.el('code', { text: name, style: 'font-family:var(--font-sans);font-size:12.5px;font-weight:600' }),
+        dom.el('code', { text: name, style: 'font-family:var(--font-sans);font-size:14.5px;font-weight:600' }),
         dom.el('span', { text: desc })
       ]);
     }
@@ -151,14 +121,6 @@
         dom.el('dt', { text: label }),
         dom.el('dd', { text: value })
       ]);
-    }
-
-    /* 构建标记由 tools/bump-version.py 与资源版本号一起写进 <html data-build> */
-    function buildLabel() {
-      var stamp = document.documentElement.getAttribute('data-build') || '';
-      var m = /^(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})?$/.exec(stamp);
-      if (!m) return stamp || '本地预览';
-      return m[1] + '-' + m[2] + '-' + m[3] + ' · ' + m[4] + (m[5] ? ':' + m[5] : ' 时');
     }
   };
 }(window));

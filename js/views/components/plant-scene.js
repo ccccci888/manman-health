@@ -1,8 +1,8 @@
 /*
  * PlantScene 植物场景（首页与设置页共用）
- * 5 个品种 × 4 个阶段 × 4 种状态，全部由一段骨架按参数拼出来：
- * 品种决定叶形与花，阶段决定茎高与叶数，状态只挂 CSS 类（颜色与垂头都交给样式层）。
- * 不引图片、不引字体，离线可用。
+ * 5 个品种 × 4 个阶段 × 4 种状态。五个品种现均用手绘 WebP（本地素材，随包离线可用），
+ * 本文件保留内联 SVG 绘制骨架作为素材缺失时的兜底：品种决定叶形与花，阶段决定茎高与叶数，
+ * 状态只挂 CSS 类（颜色与垂头都交给样式层）。不引字体、不发网络请求。
  */
 (function (global) {
   'use strict';
@@ -244,20 +244,19 @@
   }
 
   /*
-   * 插画素材：向日葵与多肉改用手绘 WebP（tools/build-assets.mjs 由 plantsfigures/ 生成），
-   * 其余品种仍走下面的内联 SVG。
+   * 插画素材：五个品种全部改用手绘 WebP（tools/build-assets.mjs 由 plantsfigures/ 生成），
+   * 下面的内联 SVG 只作素材缺失时的兜底。
    *
    * 素材只有六张：seed / sprout / bud / bloom / sick / wilted。
    * 其中 sick、wilted 是整株的异常形态，覆盖阶段；thirsty 没有独立素材，
    * 沿用当前阶段图，由 CSS 降饱和表现「有点渴但还撑得住」，不另造一张假图。
    */
-  var ART_PLANTS = { sunflower: true, succulent: true };
+  var ART_PLANTS = { sunflower: true, succulent: true, pothos: true, mint: true, daisy: true };
   var ART_CONDITIONS = { sick: true, wilted: true };
 
   /*
-   * 只有一张成熟态素材的品种：绿萝、薄荷、雏菊。
-   * 这三张只用于设置页的品种选择器——花园里它们要经历四个阶段，
-   * 一张「已经开花」的图放到发芽期会跳戏，所以花园继续走内联 SVG。
+   * 品种选择器图标：三张成熟态图既供设置页选择器，也与各自花园 bloom 同源
+   * （icon 为 400px、bloom 为 560px）。保留独立入口是因为 probe-fixes 断言这三个路径。
    */
   var ART_ICONS = {
     pothos: 'assets/plants/pothos-icon.webp',
@@ -291,9 +290,15 @@
   }
 
   function describe(plantType, stage, condition) {
+    var type = normalizeType(plantType);
+    var key = normalizeStage(stage);
+    /* 阶段名按品种取：开花品种是花苞 / 盛开，观叶与多肉是长叶 / 繁茂 */
+    var stageText = C.entities && C.entities.garden && C.entities.garden.stageLabelFor
+      ? C.entities.garden.stageLabelFor(type, key)
+      : STAGE_LABEL[key];
     return (
       '一盆' + CONDITION_LABEL[normalizeCondition(condition)] + '的' +
-      PLANT_LABEL[normalizeType(plantType)] + '，处于' + STAGE_LABEL[normalizeStage(stage)] + '阶段'
+      PLANT_LABEL[type] + '，处于' + stageText + '阶段'
     );
   }
 
