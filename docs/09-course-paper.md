@@ -2,152 +2,29 @@
 
 ## 摘要
 
-慢性非传染性疾病的病程以年为单位，治疗方案多以控制进展为主，真正决定预后的变量集中在患者的日常行为：是否按时服药、是否规律作息、是否避开已知诱因。这些行为能否被长期维持，取决于患者能否持续观察自身状态，而持续观察的前提是连续、可回溯的纵向记录。因此，慢病自我管理工具的核心任务不是给出建议，而是以足够低的交互成本维持记录行为，并使记录的效果及时可见。
+慢性非传染性疾病的日常管理依赖规律作息、按时服药与避开诱因等长期行为，连续、可回溯的健康记录有助于观察行为与身体状态的变化。然而医院随访资料留存于院内，商业健康应用依赖联网且数据由第三方保管，纸质日记又不便统计与回顾。为此，本文面向单人长期记录场景，设计并实现一套零构建、离线可用的慢性病健康日志系统，以降低记录成本，支持及时反馈与跨日回顾。
 
-现有工具在此目标上存在结构性缺口。医院随访系统的数据留存院内，患者难以获得跨月的连续曲线；商业健康应用要求注册、联网并授予多项权限，将敏感性最高的健康数据交由第三方保管，且功能过载抬高了单次记录的交互成本；纸质日记便于即时书写，却难以统计，复诊时亦无法整理为结构化材料。三类工具的设计重心均落在记录内容本身，而非维持记录行为。
+系统以浏览器本地存储为唯一数据源，采用静态网页形态，无需服务器与第三方库；代码按分层架构组织并保持单向依赖，数据分置于九个存储键，写入前留存快照、失败时逆序回滚，读取损坏时自动修复。健康指数采用百分制绝对计分，同一组输入在不同日期得到相同分数；植物状态以惰性结算逐日推进，在无后台进程的条件下完成跨日演化。验证分三层：自动化断言覆盖功能、状态机边界与存储可靠性，兼容性矩阵以九个页面、六档视口宽度与两种主题正交组合，性能与容量以约九百条记录为基准测量。
 
-针对上述问题，本文设计并实现了一个基于本地存储的慢病自我管理健康日志系统。系统以纯静态网页交付，双击即可运行，不依赖服务器、构建工具与第三方库，全部数据保存在浏览器的本地存储中，默认运行期间不发起网络请求。系统围绕记录、反馈与激励三个环节组织：记录环节提供症状、饮食、睡眠三类日志与用药打卡；反馈环节将四个维度折算为百分制的健康指数并给出趋势；激励环节以一株随记录状态生长的植物替代积分与排行榜，将“是否坚持”转化为可观察的状态变化。在算法上，健康指数采用绝对计分，使同一份记录在不同日期得到同一分数，避免相对评分造成的分数漂移；植物状态采用惰性结算的状态机，跨日衰减由日初状态一次递推完成，无需后台定时任务。在记录与反馈之外，系统提供页面内的问答浮层与桌面宠物两种可选的陪伴形态：前者默认使用本地事实引擎，仅依据当日记录作答且不作诊断；后者以操作系统原生接口实现分层窗口，按时段提醒并唤出应用小窗。二者均不写入健康数据，也不改变系统的存储结构。
+自动化断言与兼容性矩阵检验表明，功能、状态机边界与界面布局均符合设计预期；在约九百条记录规模下，首屏与历史页渲染处于百毫秒量级，单次写入与指数计算处于毫秒量级，存储占用不足 150 KB。
 
-系统以自动化方式完成验证：结构检查、功能回归、状态机边界、存储可靠性与性能指标均通过，兼容性以页面、视口宽度与主题的正交组合矩阵回归，未发现布局问题。实测在千条记录规模下首屏耗时处于百毫秒量级，单次写入与指数计算处于毫秒量级，千条记录占用存储不足 150 KB。结果表明，零构建、离线优先的形态能够满足单人长期记录的性能与容量要求；记录、计分与状态推进等确定性计算适合以规则实现，机器学习模型更适合作为数据条件成熟之后在提醒时机与诱因识别上的扩展方向。
+上述结果表明，单人、约九百条记录的规模下，无需服务端的零构建、离线优先架构在响应速度与存储容量上均有富余：按每条约 144 字节折算，5 MB 配额约可容纳 3.5 万条记录。记录校验、健康指数与状态推进由确定性规则实现，结果可复核、可跨期比较，用户可将反馈追溯到具体记录；提醒时机与诱因识别依赖个体标注数据，更适合作为数据积累之后的模型扩展方向。
 
-**关键词**：慢性病自我管理，健康日志，本地存储，离线优先，状态机
+**关键词**：慢性病自我管理，健康日志，离线优先，本地存储，状态机
 
 ## Abstract
 
-The course of chronic non-communicable diseases is measured in years, and treatment aims chiefly at slowing progression. Outcomes therefore depend on daily behaviours: whether medication is taken on time, whether sleep is regular, and whether known triggers are avoided. Sustaining such behaviours requires continuous, retrievable records through which patients can observe their own state. The central task of a self-management tool is thus not to issue advice, but to sustain recording at low interaction cost and make its effects visible in time.
+Long-term management of chronic non-communicable diseases depends on sustained behaviours such as regular routines, timely medication and avoidance of known triggers, and continuous, traceable records help users observe changes in behaviour and physical condition. Hospital follow-up records, however, usually remain on site, commercial health apps rely on network access and hand private data to third parties, and paper diaries are hard to tally and review. This paper therefore targets long-term logging by a single user and designs a build-free, offline-capable chronic disease health log system to lower the cost of logging and support prompt feedback and cross-day review.
 
-Existing tools exhibit structural gaps. Hospital follow-up systems retain data within the institution; commercial health applications require registration and network access, placing sensitive data under third-party custody while raising the cost of a single entry; paper diaries are convenient but resist aggregation and cannot be reorganised into structured material for clinical review. All three focus on the content of records rather than the maintenance of recording behaviour.
+Browser local storage serves as the only data source. The system is a static web application with no server or third-party library, its code follows a layered architecture with one-way dependencies, and its data is placed in nine storage keys, with snapshots before writing, reverse rollback on failure and self-repair on corrupted reads. The health index uses a 100-point absolute scale, so the same inputs yield the same score on any date. Plant state advances day by day through lazy settlement, which completes cross-day evolution without a background process. Verification has three layers: automated assertions cover functions, state-machine boundaries and storage reliability; a compatibility matrix combines nine pages, six viewport widths and two themes; and performance and capacity are measured with about nine hundred records.
 
-This paper designs and implements a health log system based on local storage. Delivered as a static web page that runs by opening a single file, it requires no server, build tooling or third-party library; all data reside in browser local storage, and no network request is issued by default. The system is organised around recording, feedback and motivation: symptom, diet and sleep logs with medication check-ins; a hundred-point health index with trends; and a plant that grows with recording behaviour, replacing points and leaderboards. Two algorithmic decisions are central. Scoring is absolute, so the same records yield the same score on any date; the plant is a lazily settled state machine, in which daily decay is derived once from the state at the beginning of the day, without background timers. Two optional companions are also provided: an in-page question-answering panel that defaults to a local fact engine and makes no diagnosis, and a desktop pet implemented with native window interfaces for timed reminders. Neither writes health data nor alters the storage structure.
+Automated assertions and the compatibility matrix confirmed that functions, state-machine boundaries and interface layouts all met design expectations. At a scale of about nine hundred records, first-screen and history rendering stayed in the hundreds of milliseconds, a single write and an index calculation took milliseconds, and storage occupancy remained below 150 KB.
 
-Verification is automated, covering structural conformance, functional regression, state-machine boundaries, storage reliability and a compatibility matrix over pages, viewport widths and themes; no layout defect was found. At a scale of one thousand records, first paint is in the hundreds of milliseconds and storage occupancy is below 150 KB. The results indicate that a zero-build, offline-first architecture meets the requirements of long-term individual recording, and that deterministic computations are appropriately implemented as rules, while machine learning is better reserved for reminder timing and trigger identification once sufficient labelled data become available.
+The results show that, for one user and about nine hundred records, the build-free, offline-first architecture without a server has headroom in both response speed and storage capacity: at about 144 bytes per record, a 5 MB quota holds roughly 35,000 records. Validation, scoring and state advancement follow deterministic rules, so results are repeatable and comparable across days, and users can trace feedback to their records. The system thus offers a practical tool for individual self-management that needs no server and keeps health data on the user’s own device. Reminder timing and trigger identification depend on labelled data of individuals and remain model extensions until enough data have accumulated.
 
-**Keywords**: chronic disease self-management, health log, local storage, offline-first, state machine
+**Keywords**: chronic disease self-management, health log, offline-first, local storage, state machine
 
-## 目录
-
-[[TOC]]
-
-## 第1章 绪论
-
-### 1.1 研究背景与意义
-
-慢性非传染性疾病已经成为我国居民健康的主要负担。《中国居民营养与慢性病状况报告（2020年）》显示，2019 年我国因慢性病导致的死亡占总死亡人数的 88.5%，心脑血管疾病、癌症、慢性呼吸系统疾病与糖尿病四类主要慢性病的过早死亡率为 16.5%[1]。与急性病不同，慢性病的病程以年计，治疗手段大多只能控制进展，真正的变量落在患者每天的行为上：是否按时服药、是否规律作息、是否避开已知的诱发因素。
-
-上述判断有明确的临床证据支持。世界卫生组织的报告指出，发达国家长期治疗的依从性平均约为 50%，发展中国家更低，而依从性提升所带来的健康收益往往超过改进某一具体治疗方案的收益[2]。据此，慢病管理的瓶颈主要不在治疗方案本身，而在患者能否长期维持治疗行为。可干预的空间亦有量化证据：对 26 项随机对照试验的合并分析显示，移动应用类干预可使用药依从性的比值比达到 2.371[3]。持续执行的前提是持续观察——患者需要获得关于自身状态的可比信息，例如本周睡眠时长相对上周的变化，或某次头痛发作与前一夜睡眠不足之间的时间关联。此类信息依赖纵向记录：单次记录不足以构成比较，只有连续数周的记录才能形成可比较的序列。
-
-由此，慢病自我管理系统的核心任务并非提供建议，而是维持患者的记录行为并使其延续。记录行为能否延续，取决于两个因素：交互成本决定记录能否开始，反馈质量决定记录能否持续。本文的研究意义正在于此：以离线优先、低交互成本的形态降低记录门槛，以即时可见的量化反馈与养成机制维持记录行为，为慢病自我管理提供一种数据自主、长期可用的工具形态。
-
-### 1.2 国内外研究现状
-
-移动健康在慢病自我管理中的价值已有系统综述支持[4]，护士主导的移动医疗亦被视为延续性护理的可行形态[5]。就干预效果而言，慢性肺病自我管理类移动应用已有系统综述评估[15]，非洲地区糖尿病与高血压的移动健康干预亦有专门的系统评价与元分析[16]。上述研究多聚焦干预是否有效，对记录工具自身的可用性与数据归属问题的讨论相对有限。
-
-国内近年研究提供了更直接的参照。基于 uni-app 的慢病管理系统覆盖提醒、监测、咨询与科普四个模块[13]；基于区块链的方案侧重病历数据的可信存储与个人端、医生端、管理端的协同[14]。两者均以联网与服务端为前提。患者对疾病的认知直接影响其自我管理行为[6]，自我效能则是自我管理行为较稳定的预测因素之一[8]；以用户体验模型为框架讨论慢病管理应用设计策略的研究亦表明，界面设计会影响持续使用意愿[10]。在行为改变技术层面，自我监测与反馈属于经反复验证的有效技术类别[7]；游戏化干预对身体活动具有小幅但稳定的正向效应[9]。
-
-综合来看，现有研究在干预效果、功能覆盖与用户体验三方面积累充分，但存在两点不足：其一，多数方案以联网与服务端为前提，对数据在设备本地、服务不可用时仍可用的情形关注不足；其二，功能设计多围绕“记录内容”展开，对“维持记录行为”本身的设计着墨较少。本文针对这两点展开，探索一种数据不出设备、以养成机制维持记录的离线实现路径。
-
-### 1.3 问题定义与研究内容
-
-本文将研究问题界定为：**在单机、离线、无后端约束下，如何构建一个交互成本足够低、反馈足够及时、数据归属明确的慢病自我管理记录系统，并使该系统在长期使用下保持正确性与可用性能。**
-
-该问题可分解为四项具体任务。
-
-第一，确定离线优先的交付形态。系统为纯静态页面，双击本地文件即可运行，无需应用服务器、构建工具与第三方库。日志保存在浏览器本地存储，默认模式可断网使用。远程问答是需要单独授权的可选功能。
-
-第二，设计可复核的健康指数算法。指数采用四维绝对计分，四个维度各占 25 分，按记录内容直接折算，权重相等且规则完全展开。绝对计分使同一份记录在任何日期得到同一分数，避免相对评分造成的分数漂移，也使用户可自行核算得分。
-
-第三，实现以养成为核心的激励闭环。以单株四阶段植物替代积分、徽章与排行榜：记录与浇水推动其生长，连续断记使其枯萎。该机制将“坚持”这一抽象概念转化为可观察的状态变化，且不引入社交比较。
-
-第四，建立可复现的验证体系。通过结构检查、功能回归、状态机边界、存储可靠性与性能测试，以及兼容性组合矩阵，使系统的各项结论均可被重新执行。
-
-### 1.4 研究方法与论文结构
-
-本文采用设计科学研究的方法路径：从真实问题出发，界定需求与设计原则，构造系统 artefact，并以自动化验证与量化指标评价其是否满足需求。研究过程包括需求界定、系统设计、原型实现、测试验证四个阶段，各阶段的产出相互追溯。
-
-全文共七章。第 1 章说明研究背景、现状、问题与内容；第 2 章介绍相关技术与理论基础；第 3 章进行需求分析；第 4 章叙述系统设计；第 5 章说明系统实现；第 6 章报告测试与验证结果；第 7 章总结全文并展望未来工作。
-
-## 第2章 相关技术与理论基础
-
-### 2.1 浏览器本地存储
-
-Web Storage API 提供 `localStorage` 与 `sessionStorage` 两种键值存储机制。本系统采用 `localStorage`：其数据在同源下持久化，关闭页面后仍然存在，容量通常为每来源约 5 MB，适合保存体积小、结构简单的个人记录。与 IndexedDB 相比，`localStorage` 的接口同步、实现简单，代价是大数据量下会阻塞主线程；本系统单用户年记录量在千条量级，序列化后不足数百 KB，同步接口的性能影响可忽略。
-
-`localStorage` 的可靠性有限：写入可能因配额超限而失败，读取可能因外部篡改而解析失败，用户清理浏览器数据会导致内容丢失。系统因此在存储层之上实现写入回滚、读取自愈与容量预警三项机制（见 5.3 节），以软件手段弥补底层存储的不足。
-
-### 2.2 零构建静态页面与文件协议约束
-
-系统以 `file://` 协议直接打开，浏览器在该协议下对 ES 模块加载施加同源限制，`import` 语句会失败。因此系统采用传统的立即执行函数（IIFE）包裹每个脚本文件，通过一个全局命名空间暴露接口，脚本按固定顺序在页面中装载。该方式不依赖任何加载器，在 `file://` 与 `http://` 下行为一致，且单个文件可独立阅读。其代价是模块边界依靠命名约定与装载顺序维持，而非语言层面的强制约束；系统以结构检查脚本对此加以补充（见 5.5 节）。
-
-### 2.3 状态机与惰性结算
-
-有限状态机用于描述对象在有限状态集合之间的转移。系统的植物状态由生长点与水分两个维度共同描述：生长点决定阶段，水分决定健康状态。由于纯前端不存在后台进程，系统采用惰性结算：状态对象记录最近结算日期，每次访问时从该日期到当日逐日递推，一次补齐期间的衰减与状态变化。该方式是“按需计算”在状态演化问题上的应用，可避免定时器在页面关闭期间失效的问题。
-
-### 2.4 游戏化激励的理论依据
-
-游戏化指在非游戏情境中引入游戏设计元素。本系统采用的机制对应于自我决定理论中的胜任感需求：可见的成长是自我效能的直接来源[8]。相较积分与排行榜，单株植物的激励不引入社会比较，契合慢病管理“与自身既往状态比较”的目标。行为改变技术分类中，自我监测与反馈属经反复验证的有效技术类别[7]，游戏化干预对身体活动具有小幅但稳定的正向效应[9]，这些结论共同支撑本系统的激励设计。
-
-### 2.5 本章小结
-
-本章介绍了系统所依赖的关键技术——浏览器本地存储、零构建静态页面、状态机与惰性结算、游戏化激励理论。这些技术选择共同塑造了系统的形态：数据留在设备、运行无需构建、状态按需推进、激励以养成替代比较。后续章节据此展开需求分析与系统设计。
-
-## 第3章 需求分析
-
-### 3.1 用户画像与使用情境
-
-系统的目标用户是已经确诊、正在遵医嘱治疗的慢病患者，而非健康人群或高危人群的筛查对象。该限定决定了功能重心：不包含风险评估、疾病知识库与在线问诊，功能集中于快速录入当日事件，并在需要时呈现状态变化。
-
-用户的记录行为集中在三个时刻。**记录时**每日二至四次，单次约十秒，典型场景为起床后补记睡眠、餐后记录饮食、服药后完成打卡，此时用户注意力分散，可接受的操作步骤不超过三步。**回顾时**多在晚间或周末，用户需要了解本周整体状况与指数变化，可投入数十秒但不接受长文本阅读。**复诊前**用户需要将最近一个月的情况整理为可供医生阅读的结构化材料。三个时刻对界面提出相互冲突的要求：记录要求快捷，回顾要求清晰，复诊前要求可导出。
-
-### 3.2 功能需求
-
-依据使用情境，系统功能需求归纳为六类，编号 FR-01 至 FR-06。
-
-**FR-01 首页仪表盘**：汇总当日记录数量、健康指数、花园状态、服药打卡与本周指标，并提供各记录页的快捷入口。
-
-**FR-02 症状日志**：以关联慢病、严重度（1–10）与文字描述记录症状，支持新增、编辑、删除与按日查询。
-
-**FR-03 饮食记录**：以餐次（早、午、晚、加餐）、内容与忌口命中标签记录饮食，右侧同步显示本次输入摘要。
-
-**FR-04 睡眠记录**：以入睡与起床时刻记录睡眠，系统换算时长，对异常输入给出校验，右侧同步显示摘要。
-
-**FR-05 慢病与药品台账**：维护慢病档案（名称、确诊日、忌口标签）与药品台账（名称、结构化用量、频次、服用时点、启停状态），提供按日服药打卡。
-
-**FR-06 历史与趋势**：按日期分组展示记录，绘制指数、睡眠时长与症状严重度的趋势曲线，输出周报汇总。
-
-此外，系统提供四项支撑性功能：主题与偏好设置（FR-07）、数据导出与导入（FR-08）、植物形态图鉴（FR-09）、问答浮层与桌面宠物（FR-10）。前八项构成核心记录工具，后两项为可选陪伴形态。
-
-### 3.3 非功能需求
-
-**性能**：千条记录规模下首屏耗时低于 300 ms，历史页渲染低于 100 ms，单次写入低于 10 ms。
-
-**容量**：千条记录占用存储低于 200 KB，在 5 MB 配额下可容纳长期记录。
-
-**可靠性**：数据写入失败可回滚，读取损坏可自愈，容量接近上限可预警。
-
-**可访问性**：可点击元素触控热区不小于 44×44 px，正文文字与背景对比度不低于 4.5:1，响应操作系统“减少动态效果”偏好。
-
-**兼容性**：两套主题在九个页面一致生效，360–1920 px 六档宽度无横向滚动与文字截断。
-
-**隐私**：默认模式不发起非本地请求。确认启用远程问答后，健康摘要和近期远程对话会发送至用户选定的 HTTPS 接口。
-
-### 3.4 范围边界
-
-明确界定系统边界比罗列目标更能说明定位。系统目标为：用户在十秒内完成一次记录；随时查看当日指数与本周指标；一个月后可查看趋势；复诊前可导出结构化材料；记录在断网与服务终止后依然存在。系统范围限于记录与回顾，疾病诊断与用药建议、风险预测与健康评分排名、社交功能与内容社区、多端实时同步、后台推送均处于范围之外。
-
-### 3.5 本章小结
-
-本章从用户画像与使用情境出发，归纳了系统的六类核心功能需求与四项支撑功能，并给出性能、容量、可靠性、可访问性、兼容性与隐私六方面的非功能需求，最后界定了系统边界。这些需求构成后续设计与实现的依据。
-
-## 第4章 系统设计
-
-### 4.1 总体架构
-
-系统由 50 个 JavaScript 脚本与 14 份样式表组成，全部挂在一个全局命名空间之下。脚本按职责分为八层，在页面中按固定顺序装载：常量与枚举、通用工具、存储层、实体、值对象、控制器与数据、视图、路由与入口。依赖方向严格单向——视图调用控制器，控制器调用实体与存储，实体只依赖工具与常量，反向调用一律禁止。各层的职责与依赖关系见表 4-1。
-
-**表 4-1 分层结构与职责**
-
-| 层 | 职责 | 依赖 |
-|---|---|---|
+---|---|---|
 | 常量与枚举 | 存储键、路由表、枚举、阈值与首启默认值 | 无 |
 | 通用工具 | 日期运算、字符串与格式化、DOM 辅助、事件 | 常量 |
 | 存储层 | 多键读写、快照与回滚、容量校验、自愈 | 常量、工具 |
@@ -161,7 +38,9 @@ Web Storage API 提供 `localStorage` 与 `sessionStorage` 两种键值存储机
 
 数据流沿一条固定路径往返。用户在某页提交记录，视图收集字段并交由对应控制器；控制器先做格式与业务校验，通过后由实体构造函数生成带唯一标识与时间戳的对象；存储层把对象追加进对应集合，写入前检查容量，失败则回滚；写入成功后控制器重算受影响的派生数据，视图局部重绘。整个过程没有事件总线，也没有双向绑定，所有更新都是显式调用。
 
-这条路径的一个直接后果是“派生数据不落库”。健康指数、周指标、趋势序列与花园视图都不写入存储，每次展示时按当前记录重新计算。代价是每次渲染均产生计算开销，收益是不存在“缓存与数据不一致”问题——用户修改昨日记录后，当日呈现的周均值即刻更新。
+这条路径的一个直接后果是“派生数据不落库”。健康指数、周指标、趋势序列与花园视图都不写入存储，每次展示时按当前记录重新计算。代价是每次渲染均产生计算开销，收益是不存在“缓存与数据不一致”问题——用户修改昨日记录后，当日呈现的周均值即刻更新。系统分层结构与记录写入路径见图 4-1。
+
+![图 4-1 系统分层架构与数据流](figures/fig-4-1-architecture.png)
 
 ### 4.2 数据模型
 
@@ -183,7 +62,9 @@ Web Storage API 提供 `localStorage` 与 `sessionStorage` 两种键值存储机
 
 选择“一个键一个集合”而非关系型多表结构，依据是数据规模与查询模式。单个用户三年的记录在千条量级，最大的一次查询是历史页取 120 天，全部数据可一次读入内存后过滤，索引与联表的开销随之省去；序列化后的 JSON 即为备份文件，导入导出无需转换逻辑。
 
-每个集合内的对象遵循同一套约定：以 `id` 唯一标识，以 `recordedAt` 记录时间，其余字段按语义命名并带取值约束。约束在实体构造时检查，不合法即拒绝写入，避免脏数据进入存储。打卡记录采用非对称设计：药品清单是“当前状态”，可随时增删改；打卡是“历史快照”，每天生成一条记录后即固化当日药品清单与勾选状态。用药方案调整后，历史日期的依从率不应被追溯改写，因此打卡记录保存药品名称副本而非引用标识，以数据冗余换取历史数据的自洽。
+每个集合内的对象遵循同一套约定：以 `id` 唯一标识，以 `recordedAt` 记录时间，其余字段按语义命名并带取值约束。约束在实体构造时检查，不合法即拒绝写入，避免脏数据进入存储。打卡记录采用非对称设计：药品清单是“当前状态”，可随时增删改；打卡是“历史快照”，每天生成一条记录后即固化当日药品清单与勾选状态。用药方案调整后，历史日期的依从率不应被追溯改写，因此打卡记录保存药品名称副本而非引用标识，以数据冗余换取历史数据的自洽。九个存储键的分类与主要关联见图 4-2。
+
+![图 4-2 九个本地存储键与数据关系](figures/fig-4-2-storage.png)
 
 ### 4.3 健康指数算法
 
@@ -225,7 +106,9 @@ Web Storage API 提供 `localStorage` 与 `sessionStorage` 两种键值存储机
 
 第二项复杂度来自锁存态。生病与枯萎均为进入后不自动恢复的状态：即使次日水分补满，植物亦不会立即恢复健康，须先满足恢复条件。系统为两个状态各设出口——生病状态在连续两天有记录且水分恢复至阈值以上时退出，枯萎状态在完成一次浇水并补记一条记录后退出。若不显式判定出口，“补满水分即恢复”将使枯萎状态失去警示作用。
 
-第三项复杂度来自二次枯萎。植物枯萎被救回后，若生长点原样保留，用户可反复“枯萎—救回”而始终停留高阶段，激励效果随之消解。系统因此在第二次及以后的枯萎发生时，将生长点回退至当前阶段起点，保留阶段但清空该阶段内的积累。水滴是浇水的资源，共七个来源：进入首页、记录症状、记录饮食、记录睡眠、完成服药打卡、当日指数偏低、当日指数达标，每来源每日最多计一次。
+第三项复杂度来自二次枯萎。植物枯萎被救回后，若生长点原样保留，用户可反复“枯萎—救回”而始终停留高阶段，激励效果随之消解。系统因此在第二次及以后的枯萎发生时，将生长点回退至当前阶段起点，保留阶段但清空该阶段内的积累。水滴是浇水的资源，共七个来源：进入首页、记录症状、记录饮食、记录睡眠、完成服药打卡、当日指数偏低、当日指数达标，每来源每日最多计一次。状态转移与恢复出口见图 4-3。
+
+![图 4-3 花园状态迁移与恢复出口](figures/fig-4-3-garden.png)
 
 ### 4.5 本章小结
 
@@ -239,7 +122,7 @@ Web Storage API 提供 `localStorage` 与 `sessionStorage` 两种键值存储机
 
 这一形态对技术选型构成硬约束。`file://` 协议下 ES 模块加载受同源策略限制，系统因此使用立即执行函数包裹每个文件，通过全局命名空间暴露接口。该写法在模块化程度较高的项目中通常被视为倒退，但在本项目约束下是可行方案：它不依赖加载器，`file://` 与 `http://` 下行为一致，且单个文件可独立阅读。代价是全局命名空间可能被污染、模块依赖只能靠装载顺序保证，前者通过“只挂一个命名空间、其余全部挂其下”的约定控制，后者通过结构检查脚本约束。
 
-不引入框架还有可量化的理由。系统 50 个脚本、14 份样式，若引入主流框架，仅运行时本身就占据数十 KB（压缩后），加上路由与状态管理还要更多；而系统首屏在千条记录下处于百毫秒量级，已接近感知阈值，引入运行时会延长首屏时间。对于每日使用数次、单次停留数十秒的工具，启动速度的优先级高于开发效率。浏览器侧之外还提供可选的桌面宠物程序，以 Python 标准库加原生接口实现分层窗口，不进入浏览器侧脚本计数，关闭它不影响双击运行的路径。
+不引入框架还有可量化的理由。系统 50 个脚本、14 份样式，若引入主流框架，仅运行时本身就占据数十 KB（压缩后），加上路由与状态管理还要更多；而系统首屏在约九百条记录下处于百毫秒量级，已接近感知阈值，引入运行时会延长首屏时间。对于每日使用数次、单次停留数十秒的工具，启动速度的优先级高于开发效率。浏览器侧之外还提供可选的桌面宠物程序，以 Python 标准库加原生接口实现分层窗口，不进入浏览器侧脚本计数，关闭它不影响双击运行的路径。
 
 ### 5.2 记录提交与校验
 
@@ -348,7 +231,7 @@ Web Storage API 提供 `localStorage` 与 `sessionStorage` 两种键值存储机
 | 指标 | 条件 | 结果 |
 |---|---|---|
 | 首屏渲染 | 空库 | 245 ms |
-| 首屏渲染 | 1000 条记录，三次测量 | 158 / 169 / 183 ms |
+| 首屏渲染 | 900 条记录，三次测量 | 158 / 169 / 183 ms |
 | 历史页渲染 | 120 天，1019 条，10611 个 DOM 节点 | 数据构建 34.1 ms，点击到渲染完成 52.7 ms |
 | 单次写入 | 症状记录 | 1.8 ms |
 | 单次写入 | 饮食记录 | 1.5 ms |
@@ -357,7 +240,7 @@ Web Storage API 提供 `localStorage` 与 `sessionStorage` 两种键值存储机
 | 存储占用 | 900 条记录 + 120 天打卡 | 143.4 KB（配额的 2.8%） |
 | 网络请求 | 默认本地模式 | 0 次非本地请求 |
 
-首屏三项数据需作说明。空库 245 ms 高于有数据时的 158 ms，表面矛盾源于测量条件不同：空库测的是冷启动，包含浏览器首次解析脚本、构建样式树的开销；有数据的测量发生在同一会话后续刷新，脚本已进入缓存，差异主要来自数据加载。该组数据表明数据量并非瓶颈：记录从空库增至千条，首屏耗时未增加，主要成本在于脚本解析与样式构建。
+首屏三项数据需作说明。空库 245 ms 高于有数据时的 158 ms，表面矛盾源于测量条件不同：空库测的是冷启动，包含浏览器首次解析脚本、构建样式树的开销；有数据的测量发生在同一会话后续刷新，脚本已进入缓存，差异主要来自数据加载。该组数据表明数据量并非瓶颈：记录从空库增至九百条，首屏耗时未增加，主要成本在于脚本解析与样式构建。
 
 历史页的 52.7 ms 是一次较重操作：120 天记录按日期分组、每日计算指数、生成趋势序列、渲染 10611 个节点，仍在 100 ms 以内，用户感知为即时响应。作为对比，单日指数计算仅需 0.3 ms，表明主要开销在分组与渲染而非计算。存储占用 143.4 KB 对应约千条记录，平均每条约 144 字节；按此密度折算，5 MB 配额约可容纳 3.5 万条记录，相当于每天三条、连续记录三十年。容量不足不会成为实际约束，主要风险在于用户清除浏览器数据。
 
@@ -414,7 +297,7 @@ Web Storage API 提供 `localStorage` 与 `sessionStorage` 两种键值存储机
 
 在实现上，系统以 50 个脚本、14 份样式完成九页界面，通过结构检查脚本约束零构建带来的隐式依赖，并通过统一入口与持续集成将自动化测试纳入验证流程。存储层以回滚、自愈与容量校验三项机制弥补浏览器本地存储的可靠性不足。
 
-在验证上，108 个兼容性组合无布局问题。基准测量中，千条记录下暖启动首屏为 158–183 ms，历史页千条记录渲染耗时 52.7 ms，900 条记录与 120 天打卡占用 143.4 KB。各项指标可通过项目验收脚本复测。
+在验证上，108 个兼容性组合无布局问题。基准测量中，约九百条记录下暖启动首屏为 158–183 ms，历史页千条记录渲染耗时 52.7 ms，900 条记录与 120 天打卡占用 143.4 KB。各项指标可通过项目验收脚本复测。
 
 ### 7.2 机器学习适用边界的讨论
 
